@@ -1,0 +1,379 @@
+=== BLOCK 4 of 5 — COPY DECK (Bengali, verbatim) + wallets + footer ===
+Paste as the FOURTH message. Reply only "BLOCK 4 OK".
+Every Bengali string must match byte-for-byte. Never translate or "fix" spelling.
+
+--- FILE: 06_COPY_DECK.bn.json ---
+{
+  "_comment": "Copy deck — Bengali strings VERBATIM from the live site. Never translate, never edit. Keys are stable; components import from here.",
+  "brand": "DarazPlay",
+  "nav": {
+    "home": "হোম",
+    "hotGames": "হট গেম",
+    "slots": "স্লট",
+    "crash": "ক্র্যাশ",
+    "casino": "ক্যাসিনো",
+    "sport": "স্পোর্ট",
+    "arcade": "আর্কেড",
+    "table": "টেবিল",
+    "lottery": "লটারি",
+    "fishing": "ফিশিং",
+    "promotion": "প্রমোশন",
+    "winners": "বিজয়ীদের তালিকা",
+    "vip": "VIP",
+    "download": "ডাউনলোড",
+    "contact": "যোগাযোগ করুন"
+  },
+  "header": {
+    "signup": "সাইন আপ",
+    "login": "লগ ইন",
+    "logout": "লগ আউট",
+    "deposit": "ডিপোজিট",
+    "mainWallet": "মেইন ওয়ালেট",
+    "bonusWallet": "বোনাস ওয়ালেট",
+    "balance": "ব্যালেন্স",
+    "myAccount": "মাই একাউন্ট"
+  },
+  "auth": {
+    "loginTitle": "লগ ইন",
+    "userIdPlaceholder": "৪-১৫ অক্ষর নাম্বার এলাউ",
+    "passwordPlaceholder": "৬–২০টি অক্ষর এবং সংখ্যা",
+    "forgot": "পাসওয়ার্ড ভুলে গেছে",
+    "register": "নিবন্ধন করুন",
+    "registerTitle": "নিবন্ধন করুন",
+    "currency": "মুদ্রা",
+    "username": "ইউজারনেম",
+    "password": "পাসওয়ার্ড",
+    "confirmPassword": "পাসওয়ার্ড নিশ্চিত করুন",
+    "phone": "ফোন নম্বর",
+    "otp": "ওটিপি",
+    "referral": "রেফারেল কোড",
+    "terms": "শর্তাবলী ও গোপনীয়তা নীতি সম্মত",
+    "submit": "সাবমিট",
+    "passwordRules": ["৮+ অক্ষর", "বড় হাতের অক্ষর", "ছোট হাতের অক্ষর", "সংখ্যা", "বিশেষ চিহ্ন"]
+  },
+  "home": {
+    "sections": { "hot": "হট গেম", "favourite": "প্রিয়", "popular": "জনপ্রিয় গেমসমূহ" },
+    "promoStrip": "৭% আনলিমিটেড ডিপোজিট বোনাস",
+    "detail": "বিস্তারিত",
+    "playNow": "এখনই খেলুন",
+    "seeMore": "আরও দেখান"
+  },
+  "slots": {
+    "title": "স্লট",
+    "sort": "সুপারিশ করা",
+    "all": "সব",
+    "jackpot": "darazplay × JILI Jackpot",
+    "labels": { "mini": "MINI", "grand": "GRAND", "major": "MAJOR" }
+  },
+  "funds": {
+    "title": "ফান্ডস",
+    "tabs": { "deposit": "ডিপোজিট", "withdraw": "উইথড্র" },
+    "promotion": "প্রমোশন সিলেক্ট করুন",
+    "paymentMethod": "পেমেন্ট পদ্ধতি",
+    "channel": "ডিপোজিট চ্যানেল",
+    "amount": "এমাউন্ট",
+    "phoneSelect": "ফোন নম্বর নির্বাচন করুন",
+    "phoneHelper": "－Support up to 5 phone number－",
+    "addPhone": "Add Phone Number",
+    "submit": "সাবমিট",
+    "submitPay": "সাবমিট করুন",
+    "cashOut": "ক্যাশ আউট",
+    "cashOutFrom": "ক্যাশ আউট ফ্রম",
+    "trxId": "ট্রানজেকশন আইডি",
+    "timeLeft": "সময় বাকি",
+    "expired": "মেয়াদ শেষ",
+    "min": "ন্যূনতম",
+    "max": "সর্বোচ্চ",
+    "fee": "ফি",
+    "commission": "কমিশন",
+    "notification": "নোটিফিকেশন",
+    "insufficient": "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়",
+    "verificationRequired": "ভেরিফিকেশন প্রয়োজন",
+    "verifyNow": "ভেরিফাই করুন",
+    "mainWallet": "মেইন ওয়ালেট"
+  },
+  "kyc": {
+    "title": "ব্যক্তিগত তথ্য",
+    "fullName": "পুরো নাম",
+    "dob": "জন্ম তারিখ",
+    "email": "ইমেইল",
+    "nid": "এনআইডি নম্বর",
+    "front": "ডকুমেন্ট (সামনে)",
+    "back": "ডকুমেন্ট (পিছনে)",
+    "selfie": "সেলফি",
+    "submit": "জমা দিন",
+    "status": { "pending": "অপেক্ষমাণ", "approved": "অনুমোদিত", "rejected": "বাতিল" }
+  },
+  "winners": {
+    "title": "বিজয়ীদের তালিকা",
+    "tabs": { "daily": "দৈনিক", "weekly": "সাপ্তাহিক", "monthly": "মাসিক" },
+    "rank": "র‍্যাংক", "user": "ইউজার", "prize": "পুরস্কার", "time": "সময়"
+  },
+  "footer": {
+    "officialPartner": "অফিসিয়াল পার্টনার",
+    "community": "কমিউনিটি ওয়েবসাইট",
+    "payments": "মূল্য পরিশোধ পদ্ধতি",
+    "about": "আমাদের সম্পর্কে",
+    "contact": "যোগাযোগ করুন",
+    "privacy": "গোপনীয়তা নীতি",
+    "terms": "শর্তাবলী",
+    "rules": "বিধি ও প্রবিধান",
+    "responsible": "দায়িত্বশীল গেমিং",
+    "faq": "সচরাচর জিজ্ঞাস্য",
+    "affiliate": "এফিলিয়েট",
+    "quality": "Best Quality Platform",
+    "copyright": "© 2026 DarazPlay কর্তৃপক্ষ। সমস্ত অধিকার সংরক্ষিত"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "পেইজটি পাওয়া যাচ্ছেনা",
+    "home": "হোম পেইজ",
+    "support": "কাস্টমার সার্ভিসের সাথে যোগাযোগ করুন"
+  },
+  "common": {
+    "cancel": "বাতিল",
+    "confirm": "নিশ্চিত করুন",
+    "close": "বন্ধ করুন",
+    "loading": "লোড হচ্ছে",
+    "copy": "কপি",
+    "copied": "কপি হয়েছে",
+    "retry": "আবার চেষ্টা করুন"
+  }
+}
+
+
+--- FILE: 07_DATA/funds.json ---
+{
+  "deposit": {
+    "title": "ডিপোজিট",
+    "promotions": [
+      {
+        "id": "none",
+        "label": "প্রমোশন নেই"
+      },
+      {
+        "id": "bonus4_5",
+        "label": "৪.৫% [ নগদ | রকেট | উপায় ] ১x ডিপোজিট বোনাস",
+        "percent": 4.5
+      },
+      {
+        "id": "bonus7",
+        "label": "৭% আনলিমিটেড ডিপোজিট বোনাস",
+        "percent": 7
+      }
+    ],
+    "methods": [
+      {
+        "id": "nagad",
+        "label": "নগদ",
+        "logo": "/assets/payments/nagad.png",
+        "bonus": 4.5
+      },
+      {
+        "id": "bkash",
+        "label": "বিকাশ",
+        "logo": "/assets/payments/bkash.png",
+        "bonus": 0
+      },
+      {
+        "id": "rocket",
+        "label": "রকেট",
+        "logo": "/assets/payments/rocket.png",
+        "bonus": 4.5
+      },
+      {
+        "id": "upay",
+        "label": "UPay",
+        "logo": "/assets/payments/upay.png",
+        "bonus": 4.5
+      },
+      {
+        "id": "tunepay",
+        "label": "Tunepay",
+        "logo": "/assets/payments/tunepay.png",
+        "bonus": 4.5
+      }
+    ],
+    "channels": [
+      "AP-ক্যাশ আউট",
+      "SP-ক্যাশ আউট",
+      "SP-ক্যাশ আউট অটো",
+      "EP-সেন্ড মানি",
+      "SP-সেন্ড মানি",
+      "P2P-সেন্ড মানি"
+    ],
+    "amountPresets": [
+      "২,০০০",
+      "৫,০০০",
+      "১০,০০০",
+      "১৫,০০০",
+      "২০,০০০",
+      "৩০,০০০",
+      "১,০০০",
+      "১০০"
+    ],
+    "min": 100,
+    "max": 30000,
+    "rangeLabel": "৳ ২০০.০০ - ৳ ৩০,০০০.০০",
+    "notes": [
+      "২.অনুগ্রহ করে পেমেন্ট পাঠানোর জন্য ব্যবহৃত নম্বরটি নির্বাচন করুন, আপনার ট্রানজ্যাকশন আইডি প্রবেশ করান এবং সাবমিট করুন। ভুল নম্বর নির্বাচন করলে যাচাইকরণ ব্যর্থ হবে।",
+      "৩.যেকোনো ডিপোজিট করার আগে সবসময় আমাদের ডিপোজিট পেইজে নাম্বার চেক করুন ।",
+      "৪.ডিপোজিট পেন্ডিং থাকা অবস্থায় আপনি সর্বোচ্চ ২টি ডিপোজিট ট্রাই করতে পারবেন। কোনো সমস্যা হলে অনুগ্রহ করে লাইভচ্যাটের মাধ্যমে সহায়তা নিন।",
+      "৫.বাজির ODDs অবশ্যই ১.৩০-এর ওপরে হতে হবে। এর নিচের অডসে -এ রাখা বাজি উইথড্র টার্নওভারের জন্য গণনা করা হবে না।"
+    ],
+    "autopay": {
+      "countdownSec": 1200,
+      "title": "ক্যাশ আউট",
+      "fields": [
+        "ক্যাশ আউট ফ্রম",
+        "ট্রানজেকশন আইডি"
+      ],
+      "submit": "সাবমিট করুন"
+    }
+  },
+  "withdraw": {
+    "title": "উইথড্র",
+    "walletLabel": "মেইন ওয়ালেট",
+    "methods": [
+      "নগদ",
+      "বিকাশ",
+      "রকেট",
+      "UPay",
+      "Tunepay"
+    ],
+    "min": 300,
+    "max": 25000,
+    "rangeLabel": "৳ ৩০০.০০ - ৳ ২৫,০০০.০০",
+    "amountPresets": [
+      "৩০০",
+      "১,০০০",
+      "২,০০০",
+      "৫,০০০",
+      "১০,০০০",
+      "১৫,০০০",
+      "২০,০০০",
+      "২৫,০০০"
+    ],
+    "phone": {
+      "verified": "+880 1994339725",
+      "maxPhones": 5,
+      "addLabel": "+ Add Phone Number"
+    },
+    "submit": "সাবমিট",
+    "errors": {
+      "belowMin": "সর্বনিম্ন ৳ ৩০০ withdraw করতে পারবেন",
+      "aboveMax": "সর্বোচ্চ ৳ ২৫,০০০ withdraw করতে পারবেন",
+      "insufficientTitle": "নোটিফিকেশন",
+      "insufficientBody": "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়",
+      "kycRequired": "ভেরিফিকেশন প্রয়োজন"
+    },
+    "stateMachine": [
+      "idle",
+      "methodSelected",
+      "amountSelected",
+      "phoneSelected",
+      "submitting",
+      "pending",
+      "approved",
+      "rejected"
+    ]
+  },
+  "kyc": {
+    "status": "approved",
+    "fields": [
+      "fullName",
+      "dob",
+      "phone",
+      "email",
+      "nid",
+      "docFront",
+      "docBack",
+      "selfie"
+    ],
+    "maxFileMb": 5,
+    "accepted": [
+      "image/jpeg",
+      "image/png"
+    ]
+  }
+}
+
+
+--- FILE: 07_DATA/footer.json ---
+{
+  "_comment": "Footer copy — VERBATIM from the live site (desktop 01, mobile 01, iPad 02). Do not translate or reword. Hrefs marked TODO were not captured; keep '#' until real URLs exist. 'যোগাযোগ করুন' points to a page that returns 404 on the live site — keep the 404 page as its target.",
+  "layout": {
+    "columnsDesktop": 2,
+    "leftWidthPct": 58,
+    "rightWidthPct": 42,
+    "linksLayout": "single row desktop (8 links) / 2-column grid mobile",
+    "bg": "var(--bg-page)",
+    "textColor": "var(--brand-primary)",
+    "dividerColor": "#D7D7D7"
+  },
+  "officialPartner": {
+    "title": "অফিসিয়াল পার্টনার",
+    "partners": [
+      { "name": "HEYVIP", "logo": "/assets/partners/heyvip.png", "href": "TODO" }
+    ]
+  },
+  "community": {
+    "title": "কমিউনিটি ওয়েবসাইট",
+    "socials": [
+      { "id": "facebook", "label": "Facebook", "icon": "facebook", "color": "#1877F2", "href": "TODO" },
+      { "id": "telegram", "label": "Telegram", "icon": "telegram", "color": "#29A9EB", "href": "TODO" },
+      { "id": "pinterest", "label": "Pinterest", "icon": "pinterest", "color": "#E60023", "href": "TODO" },
+      { "id": "whatsapp", "label": "WhatsApp", "icon": "whatsapp", "color": "#25D366", "href": "TODO" },
+      { "id": "x", "label": "X", "icon": "x", "color": "#000000", "href": "TODO" }
+    ],
+    "iconSize": 24,
+    "iconGap": 10
+  },
+  "payments": {
+    "title": "মূল্য পরিশোধ পদ্ধতি",
+    "methods": [
+      { "id": "bank-deposit", "label": "BANK DEPOSIT", "logo": null, "style": "text-badge" },
+      { "id": "tunepay", "label": "Tunepay", "logo": "/assets/payments/tunepay.png" },
+      { "id": "bkash", "label": "বিকাশ", "logo": "/assets/payments/bkash.png" },
+      { "id": "rocket", "label": "রকেট", "logo": "/assets/payments/rocket.png" },
+      { "id": "nagad", "label": "নগদ", "logo": "/assets/payments/nagad.png" },
+      { "id": "upay", "label": "UPay", "logo": "/assets/payments/upay.png" },
+      { "id": "ok-wallet", "label": "OK", "logo": null, "style": "text-badge" },
+      { "id": "surecash", "label": "SureCash", "logo": null, "style": "text-badge" },
+      { "id": "tap", "label": "tap", "logo": null, "style": "text-badge" }
+    ],
+    "logoHeight": 22,
+    "logoGap": 8
+  },
+  "links": [
+    { "id": "about", "label": "আমাদের সম্পর্কে", "href": "TODO" },
+    { "id": "contact", "label": "যোগাযোগ করুন", "href": "/not-found", "note": "live site returns 404 for the contact page" },
+    { "id": "privacy", "label": "গোপনীয়তা নীতি", "href": "TODO" },
+    { "id": "terms", "label": "শর্তাবলী", "href": "TODO" },
+    { "id": "rules", "label": "বিধি ও প্রবিধান", "href": "TODO" },
+    { "id": "responsible", "label": "দায়িত্বশীল গেমিং", "href": "TODO" },
+    { "id": "faq", "label": "সচরাচর জিজ্ঞাস্য", "href": "TODO" },
+    { "id": "affiliate", "label": "এফিলিয়েট", "href": "TODO" }
+  ],
+  "seo": {
+    "title": "DarazPlay বাংলাদেশে #১ অনলাইন ক্রিকেট বেটিং প্ল্যাটফর্ম",
+    "paragraph": "DarazPlay ক্রিকেট বেটিং প্ল্যাটফর্মে আপনাকে স্বাগতম। শুধুমাত্র বাংলাদেশী বাজিকরদের জন্য তৈরি, এই অনলাইন ক্রিকেট বেটিং প্ল্যাটফর্মটি এমন একটি জায়গা যেখানে খেলাধুলার উত্তেজনা অনলাইন বাজির রোমাঞ্চের সাথে মিলিত হয়। আমরা আপনার হাতের মুঠোয় একটি বিস্ময়ের অনলাইন ক্রিকেট বেটিং অভিজ্ঞতা নিয়ে আসছি।",
+    "moreLabel": "আরও দেখান",
+    "collapsedLines": 2
+  },
+  "bottom": {
+    "quality": "Best Quality Platform",
+    "copyright": "© 2026 DarazPlay কর্তৃপক্ষ। সমস্ত অধিকার সংরক্ষিত",
+    "logo": "/assets/desktop/brand-logo.png"
+  },
+  "typography": {
+    "titleSize": 16,
+    "titleWeight": 600,
+    "linkSize": 14,
+    "seoTitleSize": 18,
+    "seoTitleWeight": 700,
+    "paragraphSize": 14,
+    "paragraphLineHeight": 1.6,
+    "copyrightSize": 13
+  }
+}

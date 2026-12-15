@@ -1,0 +1,3105 @@
+{
+  "generatedAt": "2026-12-12T01:20:11.517Z",
+  "name": "hoe",
+  "root": "D:\\ONLINE CASINO PLATFROM___SOURCE CODE\\REAL_LATEST_PREMIUM_SCRIPT___FROM---M\\hoe\\html",
+  "framework": "Laravel ^8.75",
+  "php": "^7.3|^8.0",
+  "composer": {
+    "name": "laravel/laravel",
+    "description": "The Laravel Framework.",
+    "require": {
+      "php": "^7.3|^8.0",
+      "fruitcake/laravel-cors": "^2.0",
+      "guzzlehttp/guzzle": "^7.0.1",
+      "iexbase/tron-api": "^4.0",
+      "intervention/image": "^2.7",
+      "jenssegers/agent": "^2.6",
+      "laravel-notification-channels/telegram": "^2.1",
+      "laravel/framework": "^8.75",
+      "laravel/sanctum": "^2.11",
+      "laravel/tinker": "^2.5",
+      "predis/predis": "^2.0",
+      "yajra/laravel-datatables-oracle": "~9.0"
+    },
+    "requireDev": {
+      "facade/ignition": "^2.5",
+      "fakerphp/faker": "^1.9.1",
+      "laravel/sail": "^1.0.1",
+      "mockery/mockery": "^1.4.4",
+      "nunomaduro/collision": "^5.10",
+      "phpunit/phpunit": "^9.5.10"
+    }
+  },
+  "counts": {
+    "files": 176,
+    "php": 151,
+    "blade": 58,
+    "vue": 0,
+    "migrations": 4,
+    "sqlDumps": 0,
+    "controllers": 7,
+    "models": 30,
+    "routes": 91,
+    "tests": 4
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "file": "routes/web.php",
+      "line": 151
+    },
+    {
+      "method": "POST",
+      "path": "/activate",
+      "file": "routes/web.php",
+      "line": 135
+    },
+    {
+      "method": "GET",
+      "path": "/aml",
+      "file": "routes/web.php",
+      "line": 14
+    },
+    {
+      "method": "GET",
+      "path": "/ban",
+      "file": "routes/web.php",
+      "line": 8
+    },
+    {
+      "method": "GET",
+      "path": "/ban/{id}/{type}",
+      "file": "routes/web.php",
+      "line": 179
+    },
+    {
+      "method": "GET",
+      "path": "/banners",
+      "file": "routes/web.php",
+      "line": 162
+    },
+    {
+      "method": "POST",
+      "path": "/bannersAjax",
+      "file": "routes/web.php",
+      "line": 253
+    },
+    {
+      "method": "POST",
+      "path": "/bindEmail",
+      "file": "routes/web.php",
+      "line": 84
+    },
+    {
+      "method": "GET",
+      "path": "/bindEmail/{code}",
+      "file": "routes/web.php",
+      "line": 39
+    },
+    {
+      "method": "GET",
+      "path": "/bots",
+      "file": "routes/web.php",
+      "line": 153
+    },
+    {
+      "method": "POST",
+      "path": "/botsAjax",
+      "file": "routes/web.php",
+      "line": 182
+    },
+    {
+      "method": "POST",
+      "path": "/callback",
+      "file": "routes/web.php",
+      "line": 109
+    },
+    {
+      "method": "POST",
+      "path": "/cancel",
+      "file": "routes/web.php",
+      "line": 131
+    },
+    {
+      "method": "POST",
+      "path": "/change",
+      "file": "routes/web.php",
+      "line": 246
+    },
+    {
+      "method": "POST",
+      "path": "/changePassword",
+      "file": "routes/web.php",
+      "line": 86
+    },
+    {
+      "method": "POST",
+      "path": "/check",
+      "file": "routes/web.php",
+      "line": 113
+    },
+    {
+      "method": "POST",
+      "path": "/claim",
+      "file": "routes/web.php",
+      "line": 77
+    },
+    {
+      "method": "GET",
+      "path": "/close",
+      "file": "routes/web.php",
+      "line": 108
+    },
+    {
+      "method": "GET",
+      "path": "/codes",
+      "file": "routes/web.php",
+      "line": 155
+    },
+    {
+      "method": "POST",
+      "path": "/codesAjax",
+      "file": "routes/web.php",
+      "line": 195
+    },
+    {
+      "method": "GET",
+      "path": "/competition",
+      "file": "routes/web.php",
+      "line": 20
+    },
+    {
+      "method": "GET",
+      "path": "/confirmation/{code}",
+      "file": "routes/web.php",
+      "line": 43
+    },
+    {
+      "method": "POST",
+      "path": "/create",
+      "file": "routes/web.php",
+      "line": 130
+    },
+    {
+      "method": "GET",
+      "path": "/delete/{id}",
+      "file": "routes/web.php",
+      "line": 257
+    },
+    {
+      "method": "GET",
+      "path": "/deposit",
+      "file": "routes/web.php",
+      "line": 34
+    },
+    {
+      "method": "POST",
+      "path": "/disable",
+      "file": "routes/web.php",
+      "line": 91
+    },
+    {
+      "method": "POST",
+      "path": "/enable",
+      "file": "routes/web.php",
+      "line": 90
+    },
+    {
+      "method": "POST",
+      "path": "/enot",
+      "file": "routes/web.php",
+      "line": 124
+    },
+    {
+      "method": "POST",
+      "path": "/enter",
+      "file": "routes/web.php",
+      "line": 114
+    },
+    {
+      "method": "POST",
+      "path": "/ezmerch",
+      "file": "routes/web.php",
+      "line": 125
+    },
+    {
+      "method": "GET",
+      "path": "/faq",
+      "file": "routes/web.php",
+      "line": 156
+    },
+    {
+      "method": "POST",
+      "path": "/faqAjax",
+      "file": "routes/web.php",
+      "line": 211
+    },
+    {
+      "method": "POST",
+      "path": "/freekassa",
+      "file": "routes/web.php",
+      "line": 121
+    },
+    {
+      "method": "GET",
+      "path": "/game/{lower}/{type}",
+      "file": "routes/web.php",
+      "line": 21
+    },
+    {
+      "method": "POST",
+      "path": "/generate",
+      "file": "routes/web.php",
+      "line": 89
+    },
+    {
+      "method": "POST",
+      "path": "/get",
+      "file": "routes/web.php",
+      "line": 177
+    },
+    {
+      "method": "POST",
+      "path": "/getBalance/{system}",
+      "file": "routes/web.php",
+      "line": 173
+    },
+    {
+      "method": "POST",
+      "path": "/giveCodesAjax",
+      "file": "routes/web.php",
+      "line": 196
+    },
+    {
+      "method": "GET",
+      "path": "/history",
+      "file": "routes/web.php",
+      "line": 139
+    },
+    {
+      "method": "POST",
+      "path": "/json",
+      "file": "routes/web.php",
+      "line": 165
+    },
+    {
+      "method": "GET",
+      "path": "/license",
+      "file": "routes/web.php",
+      "line": 12
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "file": "routes/web.php",
+      "line": 57
+    },
+    {
+      "method": "GET",
+      "path": "/logout",
+      "file": "routes/web.php",
+      "line": 38
+    },
+    {
+      "method": "POST",
+      "path": "/new",
+      "file": "routes/web.php",
+      "line": 258
+    },
+    {
+      "method": "POST",
+      "path": "/onetime",
+      "file": "routes/web.php",
+      "line": 145
+    },
+    {
+      "method": "POST",
+      "path": "/parse",
+      "file": "routes/web.php",
+      "line": 105
+    },
+    {
+      "method": "POST",
+      "path": "/payments",
+      "file": "routes/web.php",
+      "line": 169
+    },
+    {
+      "method": "GET",
+      "path": "/payments",
+      "file": "routes/web.php",
+      "line": 161
+    },
+    {
+      "method": "POST",
+      "path": "/paymentsAjax",
+      "file": "routes/web.php",
+      "line": 251
+    },
+    {
+      "method": "POST",
+      "path": "/pickup",
+      "file": "routes/web.php",
+      "line": 144
+    },
+    {
+      "method": "GET",
+      "path": "/position/{id}/{position}",
+      "file": "routes/web.php",
+      "line": 256
+    },
+    {
+      "method": "GET",
+      "path": "/privacy",
+      "file": "routes/web.php",
+      "line": 13
+    },
+    {
+      "method": "POST",
+      "path": "/qiwi",
+      "file": "routes/web.php",
+      "line": 120
+    },
+    {
+      "method": "GET",
+      "path": "/ranks",
+      "file": "routes/web.php",
+      "line": 154
+    },
+    {
+      "method": "POST",
+      "path": "/ranksAjax",
+      "file": "routes/web.php",
+      "line": 190
+    },
+    {
+      "method": "GET",
+      "path": "/recovery/{code}",
+      "file": "routes/web.php",
+      "line": 42
+    },
+    {
+      "method": "GET",
+      "path": "/referrals",
+      "file": "routes/web.php",
+      "line": 28
+    },
+    {
+      "method": "POST",
+      "path": "/refresh",
+      "file": "routes/web.php",
+      "line": 56
+    },
+    {
+      "method": "POST",
+      "path": "/register",
+      "file": "routes/web.php",
+      "line": 58
+    },
+    {
+      "method": "GET",
+      "path": "/responsibility",
+      "file": "routes/web.php",
+      "line": 16
+    },
+    {
+      "method": "POST",
+      "path": "/save",
+      "file": "routes/web.php",
+      "line": 259
+    },
+    {
+      "method": "GET",
+      "path": "/scratch",
+      "file": "routes/web.php",
+      "line": 31
+    },
+    {
+      "method": "POST",
+      "path": "/scratch",
+      "file": "routes/web.php",
+      "line": 60
+    },
+    {
+      "method": "POST",
+      "path": "/send",
+      "file": "routes/web.php",
+      "line": 205
+    },
+    {
+      "method": "POST",
+      "path": "/sendBalance",
+      "file": "routes/web.php",
+      "line": 249
+    },
+    {
+      "method": "GET",
+      "path": "/settings",
+      "file": "routes/web.php",
+      "line": 27
+    },
+    {
+      "method": "GET",
+      "path": "/slots",
+      "file": "routes/web.php",
+      "line": 157
+    },
+    {
+      "method": "POST",
+      "path": "/slotsAjax",
+      "file": "routes/web.php",
+      "line": 219
+    },
+    {
+      "method": "GET",
+      "path": "/sport",
+      "file": "routes/web.php",
+      "line": 11
+    },
+    {
+      "method": "GET",
+      "path": "/status/{id}/{status}",
+      "file": "routes/web.php",
+      "line": 199
+    },
+    {
+      "method": "GET",
+      "path": "/status/{id}/{type}",
+      "file": "routes/web.php",
+      "line": 255
+    },
+    {
+      "method": "POST",
+      "path": "/submit",
+      "file": "routes/web.php",
+      "line": 101
+    },
+    {
+      "method": "GET",
+      "path": "/support",
+      "file": "routes/web.php",
+      "line": 17
+    },
+    {
+      "method": "GET",
+      "path": "/systems",
+      "file": "routes/web.php",
+      "line": 158
+    },
+    {
+      "method": "POST",
+      "path": "/systemsAjax",
+      "file": "routes/web.php",
+      "line": 233
+    },
+    {
+      "method": "GET",
+      "path": "/table",
+      "file": "routes/web.php",
+      "line": 67
+    },
+    {
+      "method": "GET",
+      "path": "/tos",
+      "file": "routes/web.php",
+      "line": 15
+    },
+    {
+      "method": "GET",
+      "path": "/tournament",
+      "file": "routes/web.php",
+      "line": 19
+    },
+    {
+      "method": "POST",
+      "path": "/twofactor",
+      "file": "routes/web.php",
+      "line": 81
+    },
+    {
+      "method": "POST",
+      "path": "/uploadAvatar",
+      "file": "routes/web.php",
+      "line": 85
+    },
+    {
+      "method": "GET",
+      "path": "/users",
+      "file": "routes/web.php",
+      "line": 152
+    },
+    {
+      "method": "POST",
+      "path": "/users",
+      "file": "routes/web.php",
+      "line": 170
+    },
+    {
+      "method": "POST",
+      "path": "/usersAjax",
+      "file": "routes/web.php",
+      "line": 175
+    },
+    {
+      "method": "GET",
+      "path": "/verifications",
+      "file": "routes/web.php",
+      "line": 160
+    },
+    {
+      "method": "POST",
+      "path": "/verificationsAjax",
+      "file": "routes/web.php",
+      "line": 244
+    },
+    {
+      "method": "GET",
+      "path": "/vkontakte",
+      "file": "routes/web.php",
+      "line": 23
+    },
+    {
+      "method": "GET",
+      "path": "/withdraw",
+      "file": "routes/web.php",
+      "line": 35
+    },
+    {
+      "method": "GET",
+      "path": "/withdraws",
+      "file": "routes/web.php",
+      "line": 159
+    },
+    {
+      "method": "POST",
+      "path": "/withdrawsAjax/{status}",
+      "file": "routes/web.php",
+      "line": 239
+    },
+    {
+      "method": "POST",
+      "path": "/xmpay",
+      "file": "routes/web.php",
+      "line": 123
+    },
+    {
+      "method": "POST",
+      "path": "/yoomoney",
+      "file": "routes/web.php",
+      "line": 122
+    }
+  ],
+  "controllers": [
+    {
+      "class": "AdminController",
+      "file": "app/Http/Controllers/AdminController.php",
+      "methods": [
+        "index",
+        "statsJson",
+        "chartUsers",
+        "chartPayments",
+        "getBalance",
+        "curlEzmerch",
+        "bots",
+        "bannerNew",
+        "bannerSave",
+        "bannersAjax",
+        "bannerDelete",
+        "bannerChangePosition",
+        "getLastBannerPosition",
+        "banners",
+        "botsAjax",
+        "botDelete",
+        "botChangeStatus",
+        "users",
+        "usersAjax",
+        "ranks",
+        "ranksAjax",
+        "botNew",
+        "botSave",
+        "userBan",
+        "userGet",
+        "userSave",
+        "ranksSave",
+        "codes",
+        "codesAjax",
+        "giveCodesAjax",
+        "codesSave",
+        "newCodes",
+        "sendPublicCodes",
+        "sendCodes",
+        "promocodeUserMessageSend",
+        "promocodeMessageSend",
+        "promocodeMessageToBotSend",
+        "codesDelete",
+        "codesStatus",
+        "faq",
+        "faqAjax",
+        "faqSave",
+        "newFaq",
+        "faqDelete",
+        "faqStatus",
+        "slots",
+        "slotsAjax",
+        "slotStatus",
+        "slotSave",
+        "config",
+        "configSave",
+        "systems",
+        "systemsAjax",
+        "systemChangeStatus",
+        "systemSave",
+        "withdraws",
+        "withdrawsAjax",
+        "withdrawChangeStatus",
+        "getWithdrawDetails",
+        "verifications",
+        "verificationsAjax",
+        "verificationChange",
+        "sendBalance",
+        "wallets",
+        "walletsAjax",
+        "getQiwiBalance",
+        "walletDelete",
+        "walletChangeStatus",
+        "walletNew",
+        "walletSave",
+        "payments",
+        "paymentsAjax",
+        "slotsConfigSave",
+        "giveCodesChangeStatus",
+        "tbs2Save"
+      ],
+      "lines": 1109
+    },
+    {
+      "class": "ApiController",
+      "file": "app/Http/Controllers/ApiController.php",
+      "methods": [
+        "scratch",
+        "getScratchAmount",
+        "claimRepostReward",
+        "TournamentTable",
+        "CompetitionTable",
+        "getCompetitionReward",
+        "getTournamentReward",
+        "ReferralsUsersTable",
+        "ReferralsHistoryTable",
+        "enterPromocode",
+        "sendVerification",
+        "rankClaimReward",
+        "twoFactorEnter",
+        "twoFactorDisable",
+        "twoFactorEnable",
+        "twoFactorGenerate",
+        "changePassword",
+        "uploadAvatar",
+        "completeBindEmail",
+        "bindEmail",
+        "EverydayBonusPickup",
+        "ReferralsActivate",
+        "ReferralsPickup"
+      ],
+      "lines": 590
+    },
+    {
+      "class": "AuthController",
+      "file": "app/Http/Controllers/AuthController.php",
+      "methods": [
+        "refresh",
+        "loginTwofactor",
+        "recoverySend",
+        "recoverySubmit",
+        "login",
+        "register",
+        "vkontakte",
+        "logout"
+      ],
+      "lines": 249
+    },
+    {
+      "class": "Controller",
+      "file": "app/Http/Controllers/Controller.php",
+      "methods": [
+        "addTournamentPoints",
+        "getBanners",
+        "loadLive",
+        "hideLiveName",
+        "hideStars",
+        "paginate",
+        "AdditionalMetaUpdate",
+        "emit",
+        "getUserRank",
+        "getBonusLvls",
+        "getMyLvl",
+        "getLvlWithExp",
+        "getUserLvL",
+        "getUserRakebackPercent",
+        "getUserCashbackPercent",
+        "getUserRefPercent",
+        "checkUserLvlAndVip",
+        "frontNotify",
+        "getUserIP",
+        "needTwoFactorCode",
+        "needUserTwoFactorCode",
+        "initSession",
+        "ipInfo",
+        "countries",
+        "groupVkontakteCheckRepost",
+        "groupVkontakteIsMember",
+        "curl",
+        "groupTelegramIsMember",
+        "getUserPayments",
+        "execWager",
+        "sendReferralMoney",
+        "checkVkontakteRepostBonus"
+      ],
+      "lines": 554
+    },
+    {
+      "class": "PageController",
+      "file": "app/Http/Controllers/PageController.php",
+      "methods": [
+        "index",
+        "scratch",
+        "getLastScratch",
+        "confirmation",
+        "tournament",
+        "getTournamentPlace",
+        "competition",
+        "getCompetitionPlace",
+        "history",
+        "sport",
+        "game",
+        "recovery",
+        "bonus",
+        "referrals",
+        "ranks",
+        "responsibility",
+        "tos",
+        "privacy",
+        "aml",
+        "license",
+        "settings",
+        "support"
+      ],
+      "lines": 307
+    },
+    {
+      "class": "PayController",
+      "file": "app/Http/Controllers/PayController.php",
+      "methods": [
+        "sendTransfer",
+        "deposit",
+        "withdraw",
+        "firstSystem",
+        "history",
+        "createWithdraw",
+        "cancelWithdraw",
+        "createPay",
+        "resultPayEzmerch",
+        "checkPromocode",
+        "resultPay",
+        "generateEmail",
+        "ru2lat",
+        "prependTelegramPayMessageAlert",
+        "prependTelegramWithdrawMessageAlert",
+        "validatetWallet",
+        "validatePhone",
+        "startsWith",
+        "telegramAdminNotify"
+      ],
+      "lines": 469
+    },
+    {
+      "class": "SlotsController",
+      "file": "app/Http/Controllers/SlotsController.php",
+      "methods": [
+        "parse",
+        "getSlotsHistory",
+        "getSlotWithPagenate",
+        "callback",
+        "slotsSignCallback",
+        "slotClose",
+        "getSlotsWithType"
+      ],
+      "lines": 167
+    }
+  ],
+  "models": [
+    {
+      "class": "TwoFactorGoogle",
+      "file": "app/Helpers/TwoFactorGoogle.php",
+      "table": null,
+      "fillable": false,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Banners",
+      "file": "app/Models/Banners.php",
+      "table": "banners",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "BindEmail",
+      "file": "app/Models/BindEmail.php",
+      "table": "bindEmail",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Bots",
+      "file": "app/Models/Bots.php",
+      "table": "bots",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Categories",
+      "file": "app/Models/Categories.php",
+      "table": "categories",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Codes",
+      "file": "app/Models/Codes.php",
+      "table": "codes",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Competition",
+      "file": "app/Models/Competition.php",
+      "table": "competition",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Config",
+      "file": "app/Models/Config.php",
+      "table": "config",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Confirmations",
+      "file": "app/Models/Confirmations.php",
+      "table": "confirmations",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Details",
+      "file": "app/Models/Details.php",
+      "table": "details",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Faq",
+      "file": "app/Models/Faq.php",
+      "table": "faq",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Games",
+      "file": "app/Models/Games.php",
+      "table": "games",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "GiveCodes",
+      "file": "app/Models/GiveCodes.php",
+      "table": "give_codes",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Live",
+      "file": "app/Models/Live.php",
+      "table": "live",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Payments",
+      "file": "app/Models/Payments.php",
+      "table": "payments",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Profit",
+      "file": "app/Models/Profit.php",
+      "table": "profit",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Ranks",
+      "file": "app/Models/Ranks.php",
+      "table": "ranks",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "RanksHistory",
+      "file": "app/Models/RanksHistory.php",
+      "table": "ranks_history",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Recovery",
+      "file": "app/Models/Recovery.php",
+      "table": "recovery",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "ReferralsHistory",
+      "file": "app/Models/ReferralsHistory.php",
+      "table": "ref_history",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Scratch",
+      "file": "app/Models/Scratch.php",
+      "table": "scratch",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Sessions",
+      "file": "app/Models/Sessions.php",
+      "table": "sessions",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Slots",
+      "file": "app/Models/Slots.php",
+      "table": "slots",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Systems",
+      "file": "app/Models/Systems.php",
+      "table": "systems",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Tournament",
+      "file": "app/Models/Tournament.php",
+      "table": "tournament",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "User",
+      "file": "app/Models/User.php",
+      "table": null,
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Verification",
+      "file": "app/Models/Verification.php",
+      "table": "verification",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Wager",
+      "file": "app/Models/Wager.php",
+      "table": "wager",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Wallets",
+      "file": "app/Models/Wallets.php",
+      "table": "wallets",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Withdraw",
+      "file": "app/Models/Withdraw.php",
+      "table": "withdraw",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    }
+  ],
+  "migrations": [
+    {
+      "file": "database/migrations/2014_10_12_000000_create_users_table.php",
+      "table": "users",
+      "columns": [
+        "string:name",
+        "string:email",
+        "timestamp:email_verified_at",
+        "string:password"
+      ]
+    },
+    {
+      "file": "database/migrations/2014_10_12_100000_create_password_resets_table.php",
+      "table": "password_resets",
+      "columns": [
+        "string:email",
+        "string:token",
+        "timestamp:created_at"
+      ]
+    },
+    {
+      "file": "database/migrations/2019_08_19_000000_create_failed_jobs_table.php",
+      "table": "failed_jobs",
+      "columns": [
+        "string:uuid",
+        "text:connection",
+        "text:queue",
+        "longText:payload",
+        "longText:exception",
+        "timestamp:failed_at"
+      ]
+    },
+    {
+      "file": "database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php",
+      "table": "personal_access_tokens",
+      "columns": [
+        "morphs:tokenable",
+        "string:name",
+        "string:token",
+        "text:abilities",
+        "timestamp:last_used_at"
+      ]
+    }
+  ],
+  "sqlTables": [],
+  "jobs": [],
+  "commands": [],
+  "schedule": [
+    {
+      "file": "app/Console/Kernel.php",
+      "line": 16,
+      "text": "protected function schedule(Schedule $schedule)"
+    },
+    {
+      "file": "app/Console/Kernel.php",
+      "line": 18,
+      "text": "// $schedule->command('inspire')->hourly();"
+    }
+  ],
+  "events": [],
+  "listeners": [],
+  "notifications": [],
+  "features": {
+    "auth": {
+      "count": 51,
+      "evidence": [
+        {
+          "file": "app/Console/Kernel.php",
+          "sample": "Register"
+        },
+        {
+          "file": "app/Exceptions/Handler.php",
+          "sample": "password"
+        },
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "register"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Controllers/AuthController.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Controllers/SlotsController.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Kernel.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Middleware/Authenticate.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Middleware/RedirectIfAuthenticated.php",
+          "sample": "Auth::"
+        },
+        {
+          "file": "app/Http/Middleware/TrimStrings.php",
+          "sample": "password"
+        },
+        {
+          "file": "app/Http/Middleware/TwoFactor.php",
+          "sample": "login"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "password"
+        },
+        {
+          "file": "app/Models/Wallets.php",
+          "sample": "password"
+        },
+        {
+          "file": "app/Providers/AppServiceProvider.php",
+          "sample": "Register"
+        },
+        {
+          "file": "app/Providers/AuthServiceProvider.php",
+          "sample": "Register"
+        },
+        {
+          "file": "app/Providers/EventServiceProvider.php",
+          "sample": "Register"
+        },
+        {
+          "file": "app/Providers/RouteServiceProvider.php",
+          "sample": "login"
+        },
+        {
+          "file": "bootstrap/cache/services.php",
+          "sample": "Password"
+        },
+        {
+          "file": "bot/config.js",
+          "sample": "password"
+        },
+        {
+          "file": "bot/models/index.js",
+          "sample": "password"
+        },
+        {
+          "file": "bot/models/user.js",
+          "sample": "password"
+        },
+        {
+          "file": "config/app.php",
+          "sample": "Password"
+        }
+      ]
+    },
+    "jwt": {
+      "count": 0,
+      "evidence": []
+    },
+    "sanctum": {
+      "count": 8,
+      "evidence": [
+        {
+          "file": "app/Http/Kernel.php",
+          "sample": "Sanctum"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "Sanctum"
+        },
+        {
+          "file": "bootstrap/cache/packages.php",
+          "sample": "sanctum"
+        },
+        {
+          "file": "bootstrap/cache/services.php",
+          "sample": "Sanctum"
+        },
+        {
+          "file": "composer.json",
+          "sample": "sanctum"
+        },
+        {
+          "file": "config/cors.php",
+          "sample": "sanctum"
+        },
+        {
+          "file": "config/sanctum.php",
+          "sample": "SANCTUM"
+        },
+        {
+          "file": "routes/api.php",
+          "sample": "sanctum"
+        }
+      ]
+    },
+    "twofa": {
+      "count": 17,
+      "evidence": [
+        {
+          "file": "app/Helpers/TwoFactorGoogle.php",
+          "sample": "TwoFactor"
+        },
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "TwoFactor"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "TwoFactor"
+        },
+        {
+          "file": "app/Http/Controllers/AuthController.php",
+          "sample": "TwoFactor"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "TwoFactor"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "twofactor"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "twofactor"
+        },
+        {
+          "file": "app/Http/Middleware/TwoFactor.php",
+          "sample": "TwoFactor"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "twofactor"
+        },
+        {
+          "file": "bot/models/user.js",
+          "sample": "twofactor"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "2FA"
+        },
+        {
+          "file": "resources/views/modals/promocode.blade.php",
+          "sample": "2FA"
+        },
+        {
+          "file": "resources/views/modals/twofactor/create.blade.php",
+          "sample": "2FA"
+        },
+        {
+          "file": "resources/views/modals/twofactor/delete.blade.php",
+          "sample": "2FA"
+        },
+        {
+          "file": "resources/views/modals/twofactor/enter.blade.php",
+          "sample": "2FA"
+        },
+        {
+          "file": "resources/views/pages/settings.blade.php",
+          "sample": "twoFactor"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "2FA"
+        }
+      ]
+    },
+    "wallet": {
+      "count": 19,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "balance"
+        },
+        {
+          "file": "app/Http/Controllers/AuthController.php",
+          "sample": "balance"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "balance"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/SlotsController.php",
+          "sample": "Balance"
+        },
+        {
+          "file": "app/Models/GiveCodes.php",
+          "sample": "balance"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "balance"
+        },
+        {
+          "file": "app/Models/Wallets.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Models/Withdraw.php",
+          "sample": "wallet"
+        },
+        {
+          "file": "bot/models/user.js",
+          "sample": "balance"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "balance"
+        },
+        {
+          "file": "resources/views/admin/index.blade.php",
+          "sample": "balance"
+        },
+        {
+          "file": "resources/views/admin/users.blade.php",
+          "sample": "balance"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "resources/views/pages/walletDeposit.blade.php",
+          "sample": "wallet"
+        },
+        {
+          "file": "resources/views/pages/walletHistory.blade.php",
+          "sample": "wallet"
+        },
+        {
+          "file": "resources/views/pages/walletWithdraw.blade.php",
+          "sample": "wallet"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "wallet"
+        }
+      ]
+    },
+    "ledger": {
+      "count": 1,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "walletChange"
+        }
+      ]
+    },
+    "deposit": {
+      "count": 18,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Models/Codes.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Models/Ranks.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "deposit"
+        },
+        {
+          "file": "bot/models/codes.js",
+          "sample": "deposit"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "resources/views/admin/codes.blade.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "resources/views/admin/ranks.blade.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "resources/views/pages/ranks.blade.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "resources/views/pages/walletDeposit.blade.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "resources/views/pages/walletHistory.blade.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "resources/views/pages/walletWithdraw.blade.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "deposit"
+        }
+      ]
+    },
+    "withdraw": {
+      "count": 18,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Models/Withdraw.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/admin/config.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/admin/withdraws.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/pages/competition.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/pages/referrals.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/pages/tournament.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/pages/walletDeposit.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/pages/walletHistory.blade.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "resources/views/pages/walletWithdraw.blade.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "withdraw"
+        }
+      ]
+    },
+    "kyc": {
+      "count": 27,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "Verification"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "Verification"
+        },
+        {
+          "file": "app/Http/Controllers/countries.json",
+          "sample": "nid"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "Verification"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Verification"
+        },
+        {
+          "file": "app/Http/Controllers/SlotsController.php",
+          "sample": "nId"
+        },
+        {
+          "file": "app/Http/Middleware/VerifyCsrfToken.php",
+          "sample": "verification"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "verification"
+        },
+        {
+          "file": "app/Models/Verification.php",
+          "sample": "Verification"
+        },
+        {
+          "file": "app/Providers/EventServiceProvider.php",
+          "sample": "Verification"
+        },
+        {
+          "file": "bot/models/user.js",
+          "sample": "verification"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "verification"
+        },
+        {
+          "file": "resources/views/admin/banners.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/bots.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/codes.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/faq.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/index.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/ranks.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/slots.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/systems.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/users.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/admin/verifications.blade.php",
+          "sample": "verification"
+        },
+        {
+          "file": "resources/views/admin/withdraws.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "document"
+        },
+        {
+          "file": "resources/views/modals/promocode.blade.php",
+          "sample": "Nid"
+        }
+      ]
+    },
+    "bonus": {
+      "count": 30,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Models/Codes.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Models/Details.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Models/GiveCodes.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Models/Ranks.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "bonus"
+        },
+        {
+          "file": "bot/models/codes.js",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/admin/codes.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/admin/config.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/admin/ranks.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/admin/slots.blade.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/modals/bindTelegram.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/modals/promocode.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/modals/transfer.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/modals/twofactor/create.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/modals/twofactor/delete.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/modals/twofactor/enter.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/pages/bonus.blade.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "resources/views/pages/index.blade.php",
+          "sample": "bonus"
+        }
+      ]
+    },
+    "affiliate": {
+      "count": 14,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "referral"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "Referral"
+        },
+        {
+          "file": "app/Http/Controllers/AuthController.php",
+          "sample": "Referral"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Referral"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "Referral"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Referral"
+        },
+        {
+          "file": "app/Http/Controllers/SlotsController.php",
+          "sample": "Referral"
+        },
+        {
+          "file": "app/Models/ReferralsHistory.php",
+          "sample": "Referral"
+        },
+        {
+          "file": "resources/views/admin/config.blade.php",
+          "sample": "referral"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "referral"
+        },
+        {
+          "file": "resources/views/pages/competition.blade.php",
+          "sample": "referral"
+        },
+        {
+          "file": "resources/views/pages/referrals.blade.php",
+          "sample": "referral"
+        },
+        {
+          "file": "resources/views/pages/tournament.blade.php",
+          "sample": "referral"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "referral"
+        }
+      ]
+    },
+    "vip": {
+      "count": 0,
+      "evidence": []
+    },
+    "mission": {
+      "count": 3,
+      "evidence": [
+        {
+          "file": "resources/views/pages/license.blade.php",
+          "sample": "mission"
+        },
+        {
+          "file": "resources/views/pages/walletDeposit.blade.php",
+          "sample": "mission"
+        },
+        {
+          "file": "resources/views/pages/walletWithdraw.blade.php",
+          "sample": "mission"
+        }
+      ]
+    },
+    "spin": {
+      "count": 2,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "spin"
+        },
+        {
+          "file": "resources/views/admin/index.blade.php",
+          "sample": "spin"
+        }
+      ]
+    },
+    "sports": {
+      "count": 6,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "sport"
+        },
+        {
+          "file": "config/mail.php",
+          "sample": "sport"
+        },
+        {
+          "file": "config/session.php",
+          "sample": "odds"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/views/pages/sport.blade.php",
+          "sample": "sport"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "sport"
+        }
+      ]
+    },
+    "livecasino": {
+      "count": 1,
+      "evidence": [
+        {
+          "file": "resources/views/pages/license.blade.php",
+          "sample": "Pragmatic"
+        }
+      ]
+    },
+    "gameLaunch": {
+      "count": 35,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "TOKEN"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/AuthController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Kernel.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Http/Middleware/TwoFactor.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Middleware/VerifyCsrfToken.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Models/Payments.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Models/Wallets.php",
+          "sample": "token"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "TOKEN"
+        },
+        {
+          "file": "bot/models/user.js",
+          "sample": "token"
+        },
+        {
+          "file": "config/auth.php",
+          "sample": "token"
+        },
+        {
+          "file": "config/sanctum.php",
+          "sample": "token"
+        },
+        {
+          "file": "config/services.php",
+          "sample": "token"
+        },
+        {
+          "file": "database/factories/UserFactory.php",
+          "sample": "token"
+        },
+        {
+          "file": "database/migrations/2014_10_12_000000_create_users_table.php",
+          "sample": "Token"
+        },
+        {
+          "file": "database/migrations/2014_10_12_100000_create_password_resets_table.php",
+          "sample": "token"
+        },
+        {
+          "file": "database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php",
+          "sample": "Token"
+        },
+        {
+          "file": "resources/js/bootstrap.js",
+          "sample": "token"
+        },
+        {
+          "file": "resources/lang/en/passwords.php",
+          "sample": "token"
+        },
+        {
+          "file": "resources/views/ban.blade.php",
+          "sample": "token"
+        },
+        {
+          "file": "resources/views/confirmation.blade.php",
+          "sample": "token"
+        },
+        {
+          "file": "resources/views/errors/400.blade.php",
+          "sample": "token"
+        }
+      ]
+    },
+    "providers": {
+      "count": 16,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "provider"
+        },
+        {
+          "file": "app/Http/Middleware/Authenticate.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Http/Middleware/RedirectIfAuthenticated.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Http/Middleware/TwoFactor.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Providers/AppServiceProvider.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Providers/AuthServiceProvider.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Providers/BroadcastServiceProvider.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Providers/EventServiceProvider.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Providers/RouteServiceProvider.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "bootstrap/cache/packages.php",
+          "sample": "provider"
+        },
+        {
+          "file": "bootstrap/cache/services.php",
+          "sample": "provider"
+        },
+        {
+          "file": "config/app.php",
+          "sample": "provider"
+        },
+        {
+          "file": "config/auth.php",
+          "sample": "provider"
+        },
+        {
+          "file": "resources/views/pages/index.blade.php",
+          "sample": "provider"
+        },
+        {
+          "file": "resources/views/pages/slot/index.blade.php",
+          "sample": "provider"
+        },
+        {
+          "file": "routes/api.php",
+          "sample": "Provider"
+        }
+      ]
+    },
+    "gateway": {
+      "count": 15,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Models/Payments.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "payment"
+        },
+        {
+          "file": "resources/views/admin/config.blade.php",
+          "sample": "payment"
+        },
+        {
+          "file": "resources/views/admin/index.blade.php",
+          "sample": "payment"
+        },
+        {
+          "file": "resources/views/admin/payments.blade.php",
+          "sample": "payment"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "payment"
+        },
+        {
+          "file": "resources/views/pages/walletDeposit.blade.php",
+          "sample": "payment"
+        },
+        {
+          "file": "resources/views/pages/walletHistory.blade.php",
+          "sample": "payment"
+        },
+        {
+          "file": "resources/views/pages/walletWithdraw.blade.php",
+          "sample": "payment"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "payment"
+        }
+      ]
+    },
+    "pix": {
+      "count": 0,
+      "evidence": []
+    },
+    "crypto": {
+      "count": 5,
+      "evidence": [
+        {
+          "file": "app/Helpers/TwoFactorGoogle.php",
+          "sample": "crypto"
+        },
+        {
+          "file": "composer.json",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/views/pages/bonus.blade.php",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/views/pages/tournament.blade.php",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/views/pages/walletWithdraw.blade.php",
+          "sample": "crypto"
+        }
+      ]
+    },
+    "webhook": {
+      "count": 12,
+      "evidence": [
+        {
+          "file": "app/Exceptions/Handler.php",
+          "sample": "callback"
+        },
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "callback"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Notify"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Notify"
+        },
+        {
+          "file": "app/Http/Controllers/SlotsController.php",
+          "sample": "callback"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "callback"
+        },
+        {
+          "file": "config/logging.php",
+          "sample": "WEBHOOK"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "notify"
+        },
+        {
+          "file": "resources/views/admin/config.blade.php",
+          "sample": "notify"
+        },
+        {
+          "file": "resources/views/admin/index.blade.php",
+          "sample": "callback"
+        },
+        {
+          "file": "routes/channels.php",
+          "sample": "callback"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "callback"
+        }
+      ]
+    },
+    "queue": {
+      "count": 1,
+      "evidence": [
+        {
+          "file": "config/app.php",
+          "sample": "Queue::"
+        }
+      ]
+    },
+    "scheduler": {
+      "count": 2,
+      "evidence": [
+        {
+          "file": "app/Console/Kernel.php",
+          "sample": "schedule("
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "schedule("
+        }
+      ]
+    },
+    "admin": {
+      "count": 25,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "Admin"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "admin"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "admin"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Admin"
+        },
+        {
+          "file": "app/Http/Middleware/Access.php",
+          "sample": "admin"
+        },
+        {
+          "file": "app/Http/Middleware/VerifyCsrfToken.php",
+          "sample": "admin"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "admin"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "admin"
+        },
+        {
+          "file": "bot/models/user.js",
+          "sample": "admin"
+        },
+        {
+          "file": "config/session.php",
+          "sample": "backend"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/banners.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/bots.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/codes.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/config.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/faq.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/index.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/payments.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/ranks.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/slots.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/systems.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/users.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/verifications.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "resources/views/admin/withdraws.blade.php",
+          "sample": "admin"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "Admin"
+        }
+      ]
+    },
+    "cms": {
+      "count": 45,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "Faq"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "Promo"
+        },
+        {
+          "file": "app/Http/Controllers/AuthController.php",
+          "sample": "promo"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Banner"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "Faq"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "page"
+        },
+        {
+          "file": "app/Http/Controllers/SlotsController.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Models/Banners.php",
+          "sample": "Banner"
+        },
+        {
+          "file": "app/Models/Faq.php",
+          "sample": "Faq"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "promo"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "promo"
+        },
+        {
+          "file": "config/app.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/admin.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/admin/banners.blade.php",
+          "sample": "banner"
+        },
+        {
+          "file": "resources/views/admin/config.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/admin/faq.blade.php",
+          "sample": "faq"
+        },
+        {
+          "file": "resources/views/ban.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/errors/400.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/errors/403.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/errors/404.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/errors/405.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/errors/500.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/errors/502.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/errors/503.blade.php",
+          "sample": "page"
+        },
+        {
+          "file": "resources/views/errors/504.blade.php",
+          "sample": "page"
+        }
+      ]
+    },
+    "tournament": {
+      "count": 23,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "Tournament"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Tournament"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "Tournament"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Competition"
+        },
+        {
+          "file": "app/Http/Controllers/SlotsController.php",
+          "sample": "Competition"
+        },
+        {
+          "file": "app/Models/Competition.php",
+          "sample": "Competition"
+        },
+        {
+          "file": "app/Models/Tournament.php",
+          "sample": "Tournament"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "Tournament"
+        },
+        {
+          "file": "bot/database.js",
+          "sample": "tournament"
+        },
+        {
+          "file": "bot/models/competition.js",
+          "sample": "Competition"
+        },
+        {
+          "file": "bot/models/tournament.js",
+          "sample": "Tournament"
+        },
+        {
+          "file": "config/app.php",
+          "sample": "race"
+        },
+        {
+          "file": "resources/views/layout.blade.php",
+          "sample": "tournament"
+        },
+        {
+          "file": "resources/views/pages/bonus.blade.php",
+          "sample": "competition"
+        },
+        {
+          "file": "resources/views/pages/competition.blade.php",
+          "sample": "tournament"
+        },
+        {
+          "file": "resources/views/pages/index.blade.php",
+          "sample": "Competition"
+        },
+        {
+          "file": "resources/views/pages/referrals.blade.php",
+          "sample": "competition"
+        },
+        {
+          "file": "resources/views/pages/settings.blade.php",
+          "sample": "competition"
+        },
+        {
+          "file": "resources/views/pages/tournament.blade.php",
+          "sample": "tournament"
+        },
+        {
+          "file": "resources/views/pages/walletDeposit.blade.php",
+          "sample": "competition"
+        },
+        {
+          "file": "resources/views/pages/walletHistory.blade.php",
+          "sample": "competition"
+        },
+        {
+          "file": "resources/views/pages/walletWithdraw.blade.php",
+          "sample": "competition"
+        },
+        {
+          "file": "routes/web.php",
+          "sample": "tournament"
+        }
+      ]
+    },
+    "chatbot": {
+      "count": 57,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Controllers/ApiController.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Controllers/AuthController.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Controllers/PayController.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Controllers/SlotsController.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Middleware/Authenticate.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Middleware/RedirectIfAuthenticated.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Http/Middleware/TwoFactor.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "telegram"
+        },
+        {
+          "file": "app/Providers/AppServiceProvider.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Providers/AuthServiceProvider.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Providers/BroadcastServiceProvider.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Providers/EventServiceProvider.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Providers/RouteServiceProvider.php",
+          "sample": "Support"
+        },
+        {
+          "file": "bootstrap/cache/packages.php",
+          "sample": "telegram"
+        },
+        {
+          "file": "bootstrap/cache/services.php",
+          "sample": "Support"
+        },
+        {
+          "file": "bot/app.js",
+          "sample": "TELEGRAM"
+        },
+        {
+          "file": "bot/models/config.js",
+          "sample": "telegram"
+        },
+        {
+          "file": "bot/models/user.js",
+          "sample": "telegram"
+        },
+        {
+          "file": "composer.json",
+          "sample": "telegram"
+        },
+        {
+          "file": "config/app.php",
+          "sample": "support"
+        },
+        {
+          "file": "config/auth.php",
+          "sample": "Support"
+        },
+        {
+          "file": "config/broadcasting.php",
+          "sample": "Support"
+        }
+      ]
+    },
+    "i18n": {
+      "count": 10,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/AdminController.php",
+          "sample": "language"
+        },
+        {
+          "file": "app/Http/Controllers/Controller.php",
+          "sample": "Locale"
+        },
+        {
+          "file": "app/Http/Controllers/PageController.php",
+          "sample": "language"
+        },
+        {
+          "file": "bootstrap/cache/services.php",
+          "sample": "Translation"
+        },
+        {
+          "file": "config/app.php",
+          "sample": "Locale"
+        },
+        {
+          "file": "resources/lang/en/auth.php",
+          "sample": "Language"
+        },
+        {
+          "file": "resources/lang/en/pagination.php",
+          "sample": "Language"
+        },
+        {
+          "file": "resources/lang/en/passwords.php",
+          "sample": "Language"
+        },
+        {
+          "file": "resources/lang/en/validation.php",
+          "sample": "Language"
+        },
+        {
+          "file": "resources/views/pages/slot/index.blade.php",
+          "sample": "language"
+        }
+      ]
+    },
+    "bengali": {
+      "count": 1,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/countries.json",
+          "sample": "Bangla"
+        }
+      ]
+    }
+  },
+  "integrationFiles": [
+    "app/Providers/AppServiceProvider.php",
+    "app/Providers/AuthServiceProvider.php",
+    "app/Providers/BroadcastServiceProvider.php",
+    "app/Providers/EventServiceProvider.php",
+    "app/Providers/RouteServiceProvider.php"
+  ],
+  "providerNames": [
+    "AppServiceProvider",
+    "AuthServiceProvider",
+    "BroadcastServiceProvider",
+    "EventServiceProvider",
+    "RouteServiceProvider"
+  ],
+  "envKeys": [
+    {
+      "key": "APP_NAME",
+      "value": "Laravel"
+    },
+    {
+      "key": "APP_ENV",
+      "value": "local"
+    },
+    {
+      "key": "APP_KEY",
+      "value": "***"
+    },
+    {
+      "key": "APP_DEBUG",
+      "value": "true"
+    },
+    {
+      "key": "APP_URL",
+      "value": "http://localhost"
+    },
+    {
+      "key": "LOG_CHANNEL",
+      "value": "stack"
+    },
+    {
+      "key": "LOG_DEPRECATIONS_CHANNEL",
+      "value": "null"
+    },
+    {
+      "key": "LOG_LEVEL",
+      "value": "debug"
+    },
+    {
+      "key": "DB_CONNECTION",
+      "value": "mysql"
+    },
+    {
+      "key": "DB_HOST",
+      "value": "127.0.0.1"
+    },
+    {
+      "key": "DB_PORT",
+      "value": "3306"
+    },
+    {
+      "key": "DB_DATABASE",
+      "value": "laravel"
+    },
+    {
+      "key": "DB_USERNAME",
+      "value": "root"
+    },
+    {
+      "key": "DB_PASSWORD",
+      "value": "***"
+    },
+    {
+      "key": "BROADCAST_DRIVER",
+      "value": "log"
+    },
+    {
+      "key": "CACHE_DRIVER",
+      "value": "file"
+    },
+    {
+      "key": "FILESYSTEM_DRIVER",
+      "value": "local"
+    },
+    {
+      "key": "QUEUE_CONNECTION",
+      "value": "sync"
+    },
+    {
+      "key": "SESSION_DRIVER",
+      "value": "file"
+    },
+    {
+      "key": "SESSION_LIFETIME",
+      "value": "120"
+    },
+    {
+      "key": "MEMCACHED_HOST",
+      "value": "127.0.0.1"
+    },
+    {
+      "key": "REDIS_HOST",
+      "value": "127.0.0.1"
+    },
+    {
+      "key": "REDIS_PASSWORD",
+      "value": "***"
+    },
+    {
+      "key": "REDIS_PORT",
+      "value": "6379"
+    },
+    {
+      "key": "MAIL_MAILER",
+      "value": "smtp"
+    },
+    {
+      "key": "MAIL_HOST",
+      "value": "mailhog"
+    },
+    {
+      "key": "MAIL_PORT",
+      "value": "1025"
+    },
+    {
+      "key": "MAIL_USERNAME",
+      "value": "null"
+    },
+    {
+      "key": "MAIL_PASSWORD",
+      "value": "***"
+    },
+    {
+      "key": "MAIL_ENCRYPTION",
+      "value": "null"
+    },
+    {
+      "key": "MAIL_FROM_ADDRESS",
+      "value": "null"
+    },
+    {
+      "key": "MAIL_FROM_NAME",
+      "value": "\"${APP_NAME}\""
+    },
+    {
+      "key": "AWS_ACCESS_KEY_ID",
+      "value": "***"
+    },
+    {
+      "key": "AWS_SECRET_ACCESS_KEY",
+      "value": "***"
+    },
+    {
+      "key": "AWS_DEFAULT_REGION",
+      "value": "us-east-1"
+    },
+    {
+      "key": "AWS_BUCKET",
+      "value": ""
+    },
+    {
+      "key": "AWS_USE_PATH_STYLE_ENDPOINT",
+      "value": "false"
+    },
+    {
+      "key": "PUSHER_APP_ID",
+      "value": ""
+    },
+    {
+      "key": "PUSHER_APP_KEY",
+      "value": "***"
+    },
+    {
+      "key": "PUSHER_APP_SECRET",
+      "value": "***"
+    },
+    {
+      "key": "PUSHER_APP_CLUSTER",
+      "value": "mt1"
+    },
+    {
+      "key": "MIX_PUSHER_APP_KEY",
+      "value": "***"
+    },
+    {
+      "key": "MIX_PUSHER_APP_CLUSTER",
+      "value": "\"${PUSHER_APP_CLUSTER}\""
+    }
+  ],
+  "risk": {
+    "eval": [],
+    "base64": [],
+    "gzinflate": [],
+    "ioncube": [],
+    "hardcodedSecrets": [
+      "app/Helpers/TwoFactorGoogle.php"
+    ],
+    "externalDomains": [
+      "hoecasino1.com",
+      "api.qrserver.com",
+      "blog.ircmaxell.com",
+      "ezmerch.ru",
+      "api.telegram.org",
+      "fkwallet.com",
+      "xmpay.one",
+      "edge.qiwi.com",
+      "tbs2api.dark-a.com",
+      "oauth.vk.com",
+      "api.vk.com",
+      "www.geoplugin.net",
+      "int.apiforb2b.com",
+      "developer.mozilla.org",
+      "sqs.us-east-1.amazonaws.com",
+      "registry.npmjs.org",
+      "opencollective.com",
+      "tidelift.com",
+      "www.patreon.com",
+      "feross.org",
+      "paulmillr.com",
+      "raw.githubusercontent.com",
+      "travis-ci.org",
+      "img.shields.io",
+      "laracasts.com",
+      "patreon.com",
+      "vehikl.com",
+      "tighten.co",
+      "kirschbaumdevelopment.com",
+      "64robots.com",
+      "cubettech.com",
+      "cyber-duck.co.uk",
+      "www.many.co.uk",
+      "www.webdock.io",
+      "devsquad.com",
+      "www.curotec.com",
+      "op.gg",
+      "webreinvent.com",
+      "lendio.com",
+      "opensource.org",
+      "ajax.googleapis.com",
+      "use.fontawesome.com",
+      "code.jquery.com",
+      "maxcdn.bootstrapcdn.com",
+      "kit.fontawesome.com",
+      "mc.yandex.ru",
+      "www.authy.com",
+      "support.google.com",
+      "www.gamcare.org.uk",
+      "www.gamblersanonymous.org.uk",
+      "www.gamblingtherapy.org",
+      "www.netnanny.com",
+      "www.cyberpatrol.com",
+      "vk.com",
+      "hoecasino.com"
+    ],
+    "missingMigrations": false
+  },
+  "tests": [
+    "tests/CreatesApplication.php",
+    "tests/Feature/ExampleTest.php",
+    "tests/TestCase.php",
+    "tests/Unit/ExampleTest.php"
+  ],
+  "views": {
+    "bladeSample": [
+      "resources/views/admin.blade.php",
+      "resources/views/admin/banners.blade.php",
+      "resources/views/admin/bots.blade.php",
+      "resources/views/admin/codes.blade.php",
+      "resources/views/admin/config.blade.php",
+      "resources/views/admin/faq.blade.php",
+      "resources/views/admin/index.blade.php",
+      "resources/views/admin/payments.blade.php",
+      "resources/views/admin/ranks.blade.php",
+      "resources/views/admin/slots.blade.php",
+      "resources/views/admin/systems.blade.php",
+      "resources/views/admin/users.blade.php",
+      "resources/views/admin/verifications.blade.php",
+      "resources/views/admin/withdraws.blade.php",
+      "resources/views/ban.blade.php",
+      "resources/views/confirmation.blade.php",
+      "resources/views/emails/bindEmail.blade.php",
+      "resources/views/emails/confirmation.blade.php",
+      "resources/views/emails/recovery.blade.php",
+      "resources/views/errors/400.blade.php",
+      "resources/views/errors/403.blade.php",
+      "resources/views/errors/404.blade.php",
+      "resources/views/errors/405.blade.php",
+      "resources/views/errors/500.blade.php",
+      "resources/views/errors/502.blade.php",
+      "resources/views/errors/503.blade.php",
+      "resources/views/errors/504.blade.php",
+      "resources/views/includes/slot.blade.php",
+      "resources/views/layout.blade.php",
+      "resources/views/modals/auth.blade.php",
+      "resources/views/modals/bindTelegram.blade.php",
+      "resources/views/modals/promocode.blade.php",
+      "resources/views/modals/transfer.blade.php",
+      "resources/views/modals/twofactor/create.blade.php",
+      "resources/views/modals/twofactor/delete.blade.php",
+      "resources/views/modals/twofactor/enter.blade.php",
+      "resources/views/pages/aml.blade.php",
+      "resources/views/pages/bonus.blade.php",
+      "resources/views/pages/competition.blade.php",
+      "resources/views/pages/history.blade.php",
+      "resources/views/pages/index.blade.php",
+      "resources/views/pages/license.blade.php",
+      "resources/views/pages/privacy.blade.php",
+      "resources/views/pages/ranks.blade.php",
+      "resources/views/pages/referrals.blade.php",
+      "resources/views/pages/responsibility.blade.php",
+      "resources/views/pages/scratch.blade.php",
+      "resources/views/pages/settings.blade.php",
+      "resources/views/pages/slot/close.blade.php",
+      "resources/views/pages/slot/index.blade.php",
+      "resources/views/pages/sport.blade.php",
+      "resources/views/pages/support.blade.php",
+      "resources/views/pages/tos.blade.php",
+      "resources/views/pages/tournament.blade.php",
+      "resources/views/pages/walletDeposit.blade.php",
+      "resources/views/pages/walletHistory.blade.php",
+      "resources/views/pages/walletWithdraw.blade.php",
+      "resources/views/recovery.blade.php"
+    ],
+    "vueSample": []
+  }
+}

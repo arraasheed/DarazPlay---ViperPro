@@ -1,0 +1,41 @@
+[
+  {
+    "u": "/fonts/slick.eot",
+    "lp": "C:\\Users\\arraa\\Desktop\\Daraz_Play_Discribe\\mirror\\site\\cdn\\darazplay.life\\fonts\\slick.eot",
+    "from": [
+      "styles-desktop.css",
+      "styles-mobile.css"
+    ]
+  },
+  {
+    "u": "/fonts/slick.svg",
+    "lp": "C:\\Users\\arraa\\Desktop\\Daraz_Play_Discribe\\mirror\\site\\cdn\\darazplay.life\\fonts\\slick.svg",
+    "from": [
+      "styles-desktop.css",
+      "styles-mobile.css"
+    ]
+  },
+  {
+    "u": "/fonts/slick.ttf",
+    "lp": "C:\\Users\\arraa\\Desktop\\Daraz_Play_Discribe\\mirror\\site\\cdn\\darazplay.life\\fonts\\slick.ttf",
+    "from": [
+      "styles-desktop.css",
+      "styles-mobile.css"
+    ]
+  },
+  {
+    "u": "/fonts/slick.woff",
+    "lp": "C:\\Users\\arraa\\Desktop\\Daraz_Play_Discribe\\mirror\\site\\cdn\\darazplay.life\\fonts\\slick.woff",
+    "from": [
+      "styles-desktop.css",
+      "styles-mobile.css"
+    ]
+  },
+  {
+    "u": "https://img.d4040p.com/dp/h5/./assets/js/jbl.js",
+    "lp": "C:\\Users\\arraa\\Desktop\\Daraz_Play_Discribe\\mirror\\site\\cdn\\img.d4040p.com\\dp\\h5\\assets\\js\\jbl.js",
+    "from": [
+      "bd_bn.html"
+    ]
+  }
+]

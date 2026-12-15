@@ -1,0 +1,587 @@
+{
+  "_comment": "Real game names captured from the live DOM. Order matters. Thumbnails are local placeholders deriving from the name; if a real screenshot crop exists use it. Never invent extra games.",
+  "games": [
+    {
+      "id": "heyvip-super-ace",
+      "name": "HEYVIP Super Ace",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-garuda-500-jackpot",
+      "name": "Fortune Garuda 500 JACKPOT",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-elements-2",
+      "name": "Super Elements 2",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "dj-boom-boom",
+      "name": "DJ Boom Boom",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "chinese-new-year-moreways",
+      "name": "Chinese New Year Moreways",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-vip",
+      "name": "Super VIP",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "pharaoh-fortune",
+      "name": "Pharaoh Fortune",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "cricket-hero-2",
+      "name": "Cricket Hero Ⅱ",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-ace",
+      "name": "Super Ace",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-ace-deluxe",
+      "name": "Super Ace Deluxe",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-garuda-1000",
+      "name": "Fortune Garuda 1000",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "boxing-king",
+      "name": "Boxing King",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-ace-2",
+      "name": "Super Ace II",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "circus-joker-4096",
+      "name": "Circus Joker 4096",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-garuda-500",
+      "name": "Fortune Garuda 500",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-gems-500",
+      "name": "Fortune Gems 500",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "match-odds",
+      "name": "Match Odds",
+      "provider": "SBO",
+      "vendorId": "sbo",
+      "category": "sport",
+      "hot": true
+    },
+    {
+      "id": "aviator",
+      "name": "Aviator",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "crash",
+      "hot": true
+    },
+    {
+      "id": "aviax",
+      "name": "AviaX",
+      "provider": "AVIATRIX",
+      "vendorId": "aviatrix",
+      "category": "crash",
+      "hot": true
+    },
+    {
+      "id": "flyx",
+      "name": "FlyX",
+      "provider": "FLYX",
+      "vendorId": "flyx",
+      "category": "crash",
+      "hot": true
+    },
+    {
+      "id": "crazy-time",
+      "name": "Crazy Time",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "casino",
+      "hot": true
+    },
+    {
+      "id": "sexy-baccarat",
+      "name": "Sexy Baccarat",
+      "provider": "SEXY",
+      "vendorId": "sexy",
+      "category": "casino",
+      "hot": true
+    },
+    {
+      "id": "wild-bounty-showdown",
+      "name": "Wild Bounty Showdown",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot",
+      "hot": true,
+      "featured": true,
+      "gameId": "pdpdppm200023125290"
+    },
+    {
+      "id": "magic-ace-wild-lock",
+      "name": "Magic Ace Wild Lock",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "treasures-of-aztec",
+      "name": "Treasures of Aztec",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "heyvip-super-elements",
+      "name": "HEYVIP Super Elements",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "dragon-gems-wilds",
+      "name": "Dragon Gems Wilds",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "anubis-wrath",
+      "name": "Anubis Wrath",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-gems-3",
+      "name": "Fortune Gems 3",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "money-coming",
+      "name": "Money Coming",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "heyvip-gates-of-super",
+      "name": "HEYVIP Gates of Super",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "sweet-bonanza-pop",
+      "name": "Sweet Bonanza POP",
+      "provider": "PP",
+      "vendorId": "awcv2_pp",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "pg-lucky-neko",
+      "name": "Lucky Neko",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-asgardian-rising",
+      "name": "Asgardian Rising",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-cocktail-nights",
+      "name": "Cocktail Nights",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-pinata-wins",
+      "name": "Pinata Wins",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-wild-bandito",
+      "name": "Wild Bandito",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-bakery-bonanza",
+      "name": "Bakery Bonanza",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-double-fortune",
+      "name": "Double Fortune",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-fortune-rabbit",
+      "name": "Fortune Rabbit",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-mahjong-ways",
+      "name": "Mahjong Ways",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-wild-ape-3258",
+      "name": "Wild Ape #3258",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-dream-of-macau",
+      "name": "Dream of Macau",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-ganesha-fortune",
+      "name": "Ganesha Fortune",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-gemstones-gold",
+      "name": "Gemstones Gold",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-legend-of-perseus",
+      "name": "Legend of Perseus",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-mahjong-ways-2",
+      "name": "Mahjong Ways 2",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-midas-fortune",
+      "name": "Midas Fortune",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-mystic-potion",
+      "name": "Mystic Potion",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-poker-kingdom",
+      "name": "Poker Kingdom",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-alchemy-gold",
+      "name": "Alchemy Gold",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-alibabas-cave",
+      "name": "Alibaba's Cave",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-battleground-royale",
+      "name": "Battleground Royale",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-bikini-paradise",
+      "name": "Bikini Paradise",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-buffalo-win",
+      "name": "Buffalo Win",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-butterfly-blossom",
+      "name": "Butterfly Blossom",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-cash-mania",
+      "name": "Cash Mania",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-captains-bounty",
+      "name": "Captains Bounty",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-dragon-hatch",
+      "name": "Dragon Hatch",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-fortune-ox",
+      "name": "Fortune Ox",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-fortune-tiger",
+      "name": "Fortune Tiger",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-fruity-candy",
+      "name": "Fruity Candy",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-ganesha-gold",
+      "name": "Ganesha Gold",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "mines",
+      "name": "Mines",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "plinko",
+      "name": "Plinko",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "dice",
+      "name": "Dice",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "keno",
+      "name": "Keno",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "limbo",
+      "name": "Limbo",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "roulette",
+      "name": "Roulette",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "table"
+    },
+    {
+      "id": "blackjack",
+      "name": "Blackjack",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "table"
+    },
+    {
+      "id": "baccarat",
+      "name": "Baccarat",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "table"
+    },
+    {
+      "id": "poker",
+      "name": "Poker",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "table"
+    },
+    {
+      "id": "fishing-war",
+      "name": "Fishing War",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "fishing"
+    },
+    {
+      "id": "jackpot-fishing",
+      "name": "Jackpot Fishing",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "fishing"
+    },
+    {
+      "id": "dragon-fortune",
+      "name": "Dragon Fortune",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "fishing"
+    },
+    {
+      "id": "monopoly-live",
+      "name": "Monopoly Live",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "casino"
+    },
+    {
+      "id": "dream-catcher",
+      "name": "Dream Catcher",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "casino"
+    }
+  ],
+  "thumbnailRule": {
+    "pattern": "/assets/desktop/game-{order}-{id}.png",
+    "patternMobile": "/assets/mobile/game-{order}-{id}.png",
+    "patternIpad": "/assets/ipad/game-{order}-{id}.png",
+    "lookup": "07_DATA/asset_manifest.json",
+    "fallback": "solid var(--card-bg) tile + provider code watermark + centered game initials",
+    "aspect": "193 / 115",
+    "note": "order = 2-digit homeHot position (01-32). If the id is not in the manifest, use fallback."
+  }
+}

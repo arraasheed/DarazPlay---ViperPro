@@ -1,0 +1,797 @@
+{
+  "_comment": "Extracted from the 96 reference screenshots. Every entry: file, source screenshot, crop rect (px of that source). These are the ground-truth pixels for the clone.",
+  "rule": "Use these files as-is. Do not recolor, crop further, or replace with stock art. If a game has no asset, use the thumbnailRule in games.json.",
+  "brand": {
+    "desktop": {
+      "file": "desktop/brand-logo.png",
+      "source": "Screenshot Desktop View/01 - Home.jpeg",
+      "rect": [
+        426,
+        16,
+        120,
+        29
+      ]
+    },
+    "mobile": {
+      "file": "mobile/brand-logo.png",
+      "source": "Screenshot Mobile View/01 - Home.jpeg",
+      "rect": [
+        117,
+        23,
+        252,
+        59
+      ]
+    },
+    "ipad": {
+      "file": "ipad/brand-logo.png",
+      "source": "Screenshot iPad View/02 - Home (Full).jpeg",
+      "rect": [
+        245,
+        53,
+        278,
+        93
+      ]
+    }
+  },
+  "hero": {
+    "desktop": {
+      "file": "desktop/hero-01.png",
+      "source": "Screenshot Desktop View/01 - Home.jpeg",
+      "rect": [
+        392,
+        77,
+        1200,
+        301
+      ]
+    },
+    "mobile": {
+      "file": "mobile/hero-01.png",
+      "source": "Screenshot Mobile View/01 - Home.jpeg",
+      "rect": [
+        0,
+        202,
+        780,
+        218
+      ]
+    },
+    "ipad": {
+      "file": "ipad/hero-01.png",
+      "source": "Screenshot iPad View/02 - Home (Full).jpeg",
+      "rect": [
+        0,
+        415,
+        1640,
+        185
+      ],
+      "partial": true,
+      "note": "top clipped by sticky tab bar in the capture — prefer desktop hero scaled"
+    }
+  },
+  "categories": [
+    {
+      "slug": "hot-games",
+      "file": "desktop/cat-hot-games.png",
+      "note": "circular 42px icon from the category bar"
+    },
+    {
+      "slug": "slot",
+      "file": "desktop/cat-slot.png",
+      "note": "circular 42px icon from the category bar"
+    },
+    {
+      "slug": "crash",
+      "file": "desktop/cat-crash.png",
+      "note": "circular 42px icon from the category bar"
+    },
+    {
+      "slug": "casino",
+      "file": "desktop/cat-casino.png",
+      "note": "circular 42px icon from the category bar"
+    },
+    {
+      "slug": "sport",
+      "file": "desktop/cat-sport.png",
+      "note": "circular 42px icon from the category bar"
+    },
+    {
+      "slug": "arcade",
+      "file": "desktop/cat-arcade.png",
+      "note": "circular 42px icon from the category bar"
+    },
+    {
+      "slug": "table",
+      "file": "desktop/cat-table.png",
+      "note": "circular 42px icon from the category bar"
+    },
+    {
+      "slug": "lottery",
+      "file": "desktop/cat-lottery.png",
+      "note": "circular 42px icon from the category bar"
+    },
+    {
+      "slug": "fishing",
+      "file": "desktop/cat-fishing.png",
+      "note": "circular 42px icon from the category bar"
+    }
+  ],
+  "games": {
+    "desktop": [
+      {
+        "id": "heyvip-super-ace",
+        "order": 1,
+        "file": "desktop/game-01-heyvip-super-ace.png",
+        "name": "HEYVIP Super Ace",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-garuda-500-jackpot",
+        "order": 2,
+        "file": "desktop/game-02-fortune-garuda-500-jackpot.png",
+        "name": "Fortune Garuda 500 JACKPOT",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-elements-2",
+        "order": 3,
+        "file": "desktop/game-03-super-elements-2.png",
+        "name": "Super Elements 2",
+        "provider": "JILI"
+      },
+      {
+        "id": "dj-boom-boom",
+        "order": 4,
+        "file": "desktop/game-04-dj-boom-boom.png",
+        "name": "DJ Boom Boom",
+        "provider": "JILI"
+      },
+      {
+        "id": "chinese-new-year-moreways",
+        "order": 5,
+        "file": "desktop/game-05-chinese-new-year-moreways.png",
+        "name": "Chinese New Year Moreways",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-vip",
+        "order": 6,
+        "file": "desktop/game-06-super-vip.png",
+        "name": "Super VIP",
+        "provider": "JILI"
+      },
+      {
+        "id": "pharaoh-fortune",
+        "order": 7,
+        "file": "desktop/game-07-pharaoh-fortune.png",
+        "name": "Pharaoh Fortune",
+        "provider": "JILI"
+      },
+      {
+        "id": "cricket-hero-2",
+        "order": 8,
+        "file": "desktop/game-08-cricket-hero-2.png",
+        "name": "Cricket Hero Ⅱ",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-ace",
+        "order": 9,
+        "file": "desktop/game-09-super-ace.png",
+        "name": "Super Ace",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-ace-deluxe",
+        "order": 10,
+        "file": "desktop/game-10-super-ace-deluxe.png",
+        "name": "Super Ace Deluxe",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-garuda-1000",
+        "order": 11,
+        "file": "desktop/game-11-fortune-garuda-1000.png",
+        "name": "Fortune Garuda 1000",
+        "provider": "JILI"
+      },
+      {
+        "id": "boxing-king",
+        "order": 12,
+        "file": "desktop/game-12-boxing-king.png",
+        "name": "Boxing King",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-ace-2",
+        "order": 13,
+        "file": "desktop/game-13-super-ace-2.png",
+        "name": "Super Ace II",
+        "provider": "JILI"
+      },
+      {
+        "id": "circus-joker-4096",
+        "order": 14,
+        "file": "desktop/game-14-circus-joker-4096.png",
+        "name": "Circus Joker 4096",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-garuda-500",
+        "order": 15,
+        "file": "desktop/game-15-fortune-garuda-500.png",
+        "name": "Fortune Garuda 500",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-gems-500",
+        "order": 16,
+        "file": "desktop/game-16-fortune-gems-500.png",
+        "name": "Fortune Gems 500",
+        "provider": "JILI"
+      },
+      {
+        "id": "match-odds",
+        "order": 17,
+        "file": "desktop/game-17-match-odds.png",
+        "name": "Match Odds",
+        "provider": "SBO"
+      },
+      {
+        "id": "aviator",
+        "order": 18,
+        "file": "desktop/game-18-aviator.png",
+        "name": "Aviator",
+        "provider": "SPRIBE"
+      },
+      {
+        "id": "aviax",
+        "order": 19,
+        "file": "desktop/game-19-aviax.png",
+        "name": "AviaX",
+        "provider": "AVIATRIX"
+      },
+      {
+        "id": "flyx",
+        "order": 20,
+        "file": "desktop/game-20-flyx.png",
+        "name": "FlyX",
+        "provider": "FLYX"
+      },
+      {
+        "id": "crazy-time",
+        "order": 21,
+        "file": "desktop/game-21-crazy-time.png",
+        "name": "Crazy Time",
+        "provider": "EVOLUTION"
+      },
+      {
+        "id": "sexy-baccarat",
+        "order": 22,
+        "file": "desktop/game-22-sexy-baccarat.png",
+        "name": "Sexy Baccarat",
+        "provider": "SEXY"
+      },
+      {
+        "id": "wild-bounty-showdown",
+        "order": 23,
+        "file": "desktop/game-23-wild-bounty-showdown.png",
+        "name": "Wild Bounty Showdown",
+        "provider": "PG"
+      },
+      {
+        "id": "magic-ace-wild-lock",
+        "order": 24,
+        "file": "desktop/game-24-magic-ace-wild-lock.png",
+        "name": "Magic Ace Wild Lock",
+        "provider": "PG"
+      },
+      {
+        "id": "treasures-of-aztec",
+        "order": 25,
+        "file": "desktop/game-25-treasures-of-aztec.png",
+        "name": "Treasures of Aztec",
+        "provider": "PG"
+      },
+      {
+        "id": "heyvip-super-elements",
+        "order": 26,
+        "file": "desktop/game-26-heyvip-super-elements.png",
+        "name": "HEYVIP Super Elements",
+        "provider": "JILI"
+      },
+      {
+        "id": "dragon-gems-wilds",
+        "order": 27,
+        "file": "desktop/game-27-dragon-gems-wilds.png",
+        "name": "Dragon Gems Wilds",
+        "provider": "JILI"
+      },
+      {
+        "id": "anubis-wrath",
+        "order": 28,
+        "file": "desktop/game-28-anubis-wrath.png",
+        "name": "Anubis Wrath",
+        "provider": "PG"
+      },
+      {
+        "id": "fortune-gems-3",
+        "order": 29,
+        "file": "desktop/game-29-fortune-gems-3.png",
+        "name": "Fortune Gems 3",
+        "provider": "JILI"
+      },
+      {
+        "id": "money-coming",
+        "order": 30,
+        "file": "desktop/game-30-money-coming.png",
+        "name": "Money Coming",
+        "provider": "JILI"
+      },
+      {
+        "id": "heyvip-gates-of-super",
+        "order": 31,
+        "file": "desktop/game-31-heyvip-gates-of-super.png",
+        "name": "HEYVIP Gates of Super",
+        "provider": "JILI"
+      },
+      {
+        "id": "sweet-bonanza-pop",
+        "order": 32,
+        "file": "desktop/game-32-sweet-bonanza-pop.png",
+        "name": "Sweet Bonanza POP",
+        "provider": "PP"
+      }
+    ],
+    "mobile": [
+      {
+        "id": "heyvip-super-ace",
+        "order": 1,
+        "file": "mobile/game-01-heyvip-super-ace.png",
+        "name": "HEYVIP Super Ace",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-garuda-500-jackpot",
+        "order": 2,
+        "file": "mobile/game-02-fortune-garuda-500-jackpot.png",
+        "name": "Fortune Garuda 500 JACKPOT",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-elements-2",
+        "order": 3,
+        "file": "mobile/game-03-super-elements-2.png",
+        "name": "Super Elements 2",
+        "provider": "JILI"
+      },
+      {
+        "id": "dj-boom-boom",
+        "order": 4,
+        "file": "mobile/game-04-dj-boom-boom.png",
+        "name": "DJ Boom Boom",
+        "provider": "JILI"
+      },
+      {
+        "id": "chinese-new-year-moreways",
+        "order": 5,
+        "file": "mobile/game-05-chinese-new-year-moreways.png",
+        "name": "Chinese New Year Moreways",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-vip",
+        "order": 6,
+        "file": "mobile/game-06-super-vip.png",
+        "name": "Super VIP",
+        "provider": "JILI"
+      },
+      {
+        "id": "pharaoh-fortune",
+        "order": 7,
+        "file": "mobile/game-07-pharaoh-fortune.png",
+        "name": "Pharaoh Fortune",
+        "provider": "JILI"
+      },
+      {
+        "id": "cricket-hero-2",
+        "order": 8,
+        "file": "mobile/game-08-cricket-hero-2.png",
+        "name": "Cricket Hero Ⅱ",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-ace",
+        "order": 9,
+        "file": "mobile/game-09-super-ace.png",
+        "name": "Super Ace",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-ace-deluxe",
+        "order": 10,
+        "file": "mobile/game-10-super-ace-deluxe.png",
+        "name": "Super Ace Deluxe",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-garuda-1000",
+        "order": 11,
+        "file": "mobile/game-11-fortune-garuda-1000.png",
+        "name": "Fortune Garuda 1000",
+        "provider": "JILI"
+      },
+      {
+        "id": "boxing-king",
+        "order": 12,
+        "file": "mobile/game-12-boxing-king.png",
+        "name": "Boxing King",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-ace-2",
+        "order": 13,
+        "file": "mobile/game-13-super-ace-2.png",
+        "name": "Super Ace II",
+        "provider": "JILI"
+      },
+      {
+        "id": "circus-joker-4096",
+        "order": 14,
+        "file": "mobile/game-14-circus-joker-4096.png",
+        "name": "Circus Joker 4096",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-garuda-500",
+        "order": 15,
+        "file": "mobile/game-15-fortune-garuda-500.png",
+        "name": "Fortune Garuda 500",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-gems-500",
+        "order": 16,
+        "file": "mobile/game-16-fortune-gems-500.png",
+        "name": "Fortune Gems 500",
+        "provider": "JILI"
+      },
+      {
+        "id": "match-odds",
+        "order": 17,
+        "file": "mobile/game-17-match-odds.png",
+        "name": "Match Odds",
+        "provider": "SBO"
+      },
+      {
+        "id": "aviator",
+        "order": 18,
+        "file": "mobile/game-18-aviator.png",
+        "name": "Aviator",
+        "provider": "SPRIBE"
+      },
+      {
+        "id": "aviax",
+        "order": 19,
+        "file": "mobile/game-19-aviax.png",
+        "name": "AviaX",
+        "provider": "AVIATRIX"
+      },
+      {
+        "id": "flyx",
+        "order": 20,
+        "file": "mobile/game-20-flyx.png",
+        "name": "FlyX",
+        "provider": "FLYX"
+      },
+      {
+        "id": "crazy-time",
+        "order": 21,
+        "file": "mobile/game-21-crazy-time.png",
+        "name": "Crazy Time",
+        "provider": "EVOLUTION"
+      },
+      {
+        "id": "sexy-baccarat",
+        "order": 22,
+        "file": "mobile/game-22-sexy-baccarat.png",
+        "name": "Sexy Baccarat",
+        "provider": "SEXY"
+      },
+      {
+        "id": "wild-bounty-showdown",
+        "order": 23,
+        "file": "mobile/game-23-wild-bounty-showdown.png",
+        "name": "Wild Bounty Showdown",
+        "provider": "PG"
+      },
+      {
+        "id": "magic-ace-wild-lock",
+        "order": 24,
+        "file": "mobile/game-24-magic-ace-wild-lock.png",
+        "name": "Magic Ace Wild Lock",
+        "provider": "PG"
+      },
+      {
+        "id": "treasures-of-aztec",
+        "order": 25,
+        "file": "mobile/game-25-treasures-of-aztec.png",
+        "name": "Treasures of Aztec",
+        "provider": "PG"
+      },
+      {
+        "id": "heyvip-super-elements",
+        "order": 26,
+        "file": "mobile/game-26-heyvip-super-elements.png",
+        "name": "HEYVIP Super Elements",
+        "provider": "JILI"
+      },
+      {
+        "id": "dragon-gems-wilds",
+        "order": 27,
+        "file": "mobile/game-27-dragon-gems-wilds.png",
+        "name": "Dragon Gems Wilds",
+        "provider": "JILI"
+      },
+      {
+        "id": "anubis-wrath",
+        "order": 28,
+        "file": "mobile/game-28-anubis-wrath.png",
+        "name": "Anubis Wrath",
+        "provider": "PG"
+      },
+      {
+        "id": "fortune-gems-3",
+        "order": 29,
+        "file": "mobile/game-29-fortune-gems-3.png",
+        "name": "Fortune Gems 3",
+        "provider": "JILI"
+      },
+      {
+        "id": "money-coming",
+        "order": 30,
+        "file": "mobile/game-30-money-coming.png",
+        "name": "Money Coming",
+        "provider": "JILI"
+      },
+      {
+        "id": "heyvip-gates-of-super",
+        "order": 31,
+        "file": "mobile/game-31-heyvip-gates-of-super.png",
+        "name": "HEYVIP Gates of Super",
+        "provider": "JILI"
+      },
+      {
+        "id": "sweet-bonanza-pop",
+        "order": 32,
+        "file": "mobile/game-32-sweet-bonanza-pop.png",
+        "name": "Sweet Bonanza POP",
+        "provider": "PP"
+      }
+    ],
+    "ipad": [
+      {
+        "id": "heyvip-super-ace",
+        "order": 1,
+        "file": "ipad/game-01-heyvip-super-ace.png",
+        "name": "HEYVIP Super Ace",
+        "provider": "JILI"
+      },
+      {
+        "id": "fortune-garuda-500-jackpot",
+        "order": 2,
+        "file": "ipad/game-02-fortune-garuda-500-jackpot.png",
+        "name": "Fortune Garuda 500 JACKPOT",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-elements-2",
+        "order": 3,
+        "file": "ipad/game-03-super-elements-2.png",
+        "name": "Super Elements 2",
+        "provider": "JILI"
+      },
+      {
+        "id": "dj-boom-boom",
+        "order": 4,
+        "file": "ipad/game-04-dj-boom-boom.png",
+        "name": "DJ Boom Boom",
+        "provider": "JILI"
+      },
+      {
+        "id": "chinese-new-year-moreways",
+        "order": 5,
+        "file": "ipad/game-05-chinese-new-year-moreways.png",
+        "name": "Chinese New Year Moreways",
+        "provider": "JILI"
+      },
+      {
+        "id": "super-vip",
+        "order": 6,
+        "file": "ipad/game-06-super-vip.png",
+        "name": "Super VIP",
+        "provider": "JILI"
+      },
+      {
+        "id": "pharaoh-fortune",
+        "order": 7,
+        "file": "ipad/game-07-pharaoh-fortune.png",
+        "name": "Pharaoh Fortune",
+        "provider": "JILI"
+      },
+      {
+        "id": "cricket-hero-2",
+        "order": 8,
+        "file": "ipad/game-08-cricket-hero-2.png",
+        "name": "Cricket Hero Ⅱ",
+        "provider": "JILI"
+      }
+    ]
+  },
+  "payments": [
+    {
+      "slug": "bkash",
+      "file": "payments/bkash.png",
+      "source": "Screenshot Desktop View/22 - Deposit - Method & Channel.jpeg",
+      "note": "logo only; the +4.5% badge is drawn in CSS"
+    },
+    {
+      "slug": "nagad",
+      "file": "payments/nagad.png",
+      "source": "Screenshot Desktop View/22 - Deposit - Method & Channel.jpeg",
+      "note": "logo only; the +4.5% badge is drawn in CSS"
+    },
+    {
+      "slug": "rocket",
+      "file": "payments/rocket.png",
+      "source": "Screenshot Desktop View/22 - Deposit - Method & Channel.jpeg",
+      "note": "logo only; the +4.5% badge is drawn in CSS"
+    },
+    {
+      "slug": "tunepay",
+      "file": "payments/tunepay.png",
+      "source": "Screenshot Desktop View/22 - Deposit - Method & Channel.jpeg",
+      "note": "logo only; the +4.5% badge is drawn in CSS"
+    },
+    {
+      "slug": "upay",
+      "file": "payments/upay.png",
+      "source": "Screenshot Desktop View/22 - Deposit - Method & Channel.jpeg",
+      "note": "logo only; the +4.5% badge is drawn in CSS"
+    }
+  ],
+  "partners": [
+    {
+      "slug": "heyvip",
+      "file": "partners/heyvip.png",
+      "source": "Screenshot Desktop View/01 - Home.jpeg",
+      "note": "footer official-partner badge (HEYVIP)"
+    }
+  ],
+  "promotions": [
+    {
+      "slug": "promo-01",
+      "file": "promotions/promo-01.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        390,
+        220,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-02",
+      "file": "promotions/promo-02.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        795,
+        220,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-03",
+      "file": "promotions/promo-03.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        1200,
+        220,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-04",
+      "file": "promotions/promo-04.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        390,
+        497,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-05",
+      "file": "promotions/promo-05.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        795,
+        497,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-06",
+      "file": "promotions/promo-06.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        1200,
+        497,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-07",
+      "file": "promotions/promo-07.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        390,
+        774,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-08",
+      "file": "promotions/promo-08.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        795,
+        774,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-09",
+      "file": "promotions/promo-09.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        1200,
+        774,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    },
+    {
+      "slug": "promo-10",
+      "file": "promotions/promo-10.png",
+      "source": "Screenshot Desktop View/11 - Promotion.jpeg",
+      "rect": [
+        390,
+        1051,
+        390,
+        102
+      ],
+      "note": "promotion card banner art (390x102)"
+    }
+  ],
+  "notes": [
+    "Desktop cards: 8 columns, card 144x78, gap ~7px; crop keeps the top 56px (art + card bg), title is drawn by CSS.",
+    "Mobile cards: 4 columns, card 172x160 at 2x (86x80 CSS); crop keeps the top 112px.",
+    "iPad cards: 4 columns, card 358 wide at 2x; only the first 8 are in the full-page capture.",
+    "Payment logos are 26px in the source; upscale in CSS with image-rendering:auto, or re-capture at higher DPI."
+  ]
+}

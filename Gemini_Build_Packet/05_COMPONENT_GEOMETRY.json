@@ -1,0 +1,164 @@
+{
+  "_comment": "Exact geometry contract. Units are CSS px. 'verified' = measured from live DOM/screenshots; 'approx' = measured from screenshot pixels (allow +/-2px). Components must use these numbers.",
+  "breakpoints": {
+    "desktopXL": ">=1440",
+    "desktop": "1200-1439",
+    "laptop": "1024-1199",
+    "tablet": "768-1023",
+    "mobile": "<=767",
+    "shellRule": ">=1024 => DesktopShell ; <=1023 => MobileShell (includes iPad 820)"
+  },
+  "shells": {
+    "desktop": {
+      "header": { "height": 61, "position": "fixed", "left": 63, "right": 0, "top": 0, "z": 100, "verified": true },
+      "sidebar": { "widthCollapsed": 63, "widthExpanded": 250, "position": "fixed", "top": 0, "left": 0, "height": "100vh", "z": 90, "transitionMs": 220, "togglePoint": "30,30", "verified": true },
+      "body": { "marginLeft": 63, "paddingTop": 61, "scrollContainer": ".layout-desktop__body", "overflowY": "auto", "height": "100vh", "verified": true },
+      "container": { "width": 1200, "marginInline": "auto", "verified": true }
+    },
+    "mobile": {
+      "header": { "heightMobile": 56, "heightTablet": 84, "position": "fixed", "top": 0, "left": 0, "right": 0, "verifiedMobile": true, "tabletApprox": true },
+      "drawer": { "width": "84%", "maxWidth": 320, "slideFrom": "left", "z": 900 },
+      "bottomBar": { "height": 60, "heightTablet": 76, "position": "fixed", "bottom": 0, "itemsLoggedOut": 3, "itemsLoggedIn": 4 },
+      "body": { "paddingTop": 56, "paddingBottom": 60 }
+    }
+  },
+  "header": {
+    "logo": { "desktopW": 189, "desktopH": 25, "left": 24, "mobileW": 120, "mobileH": 20 },
+    "rightClusterGap": 16,
+    "walletPill": { "height": 34, "radius": 999, "paddingX": 12, "bg": "rgba(255,255,255,.12)" },
+    "depositButton": { "height": 34, "radius": 4, "paddingX": 16, "bg": "var(--brand-accent)", "color": "var(--brand-accent-ink)" },
+    "liveDot": 8,
+    "verified": true
+  },
+  "sidebar": {
+    "rowHeight": 48,
+    "iconSize": 24,
+    "labelFontSize": 14,
+    "activeBarWidth": 3,
+    "groupChevron": 12,
+    "items": ["হোম", "হট গেম", "স্লট", "ক্র্যাশ", "ক্যাসিনো", "স্পোর্ট", "আর্কেড", "টেবিল", "লটারি", "ফিশিং", "প্রমোশন", "বিজয়ীদের তালিকা", "VIP", "ডাউনলোড"],
+    "sportSubmenu": ["SBO", "SABA", "CMD", "BTI", "HORSE", "PINNACLE"],
+    "default": "collapsed",
+    "verified": true
+  },
+  "categoryBar": {
+    "height": 76,
+    "bg": "var(--bg-header)",
+    "items": 9,
+    "icon": 40,
+    "gap": 24,
+    "active": { "bg": "rgba(255,255,255,.14)", "text": "#FFFFFF", "caret": true },
+    "verified": true
+  },
+  "hero": {
+    "desktop": { "width": 1200, "height": 342, "x": 389, "y": 61, "radius": 8, "arrows": true, "dots": true, "autoplayMs": 5000 },
+    "mobile": { "width": "100vw", "aspect": "16 / 9", "radius": 0 },
+    "verified": true
+  },
+  "marquee": { "height": 36, "icon": "speaker", "speedPxPerSec": 60, "verified": true },
+  "sectionTitle": { "height": 28, "barWidth": 4, "barColor": "var(--brand-accent-2)", "fontSize": 18, "fontWeight": 700, "gap": 8, "verified": true },
+  "gameGrid": {
+    "cols": { "desktopXL": 8, "desktop": 8, "laptop": 6, "tablet": 4, "mobile": 4 },
+    "gap": { "desktop": 12, "tablet": 16, "mobile": 8 },
+    "providerPageCols": { "desktop": 6, "tablet": 4, "mobile": 2 },
+    "verified": true
+  },
+  "gameCard": {
+    "desktop": { "width": 193, "height": 156, "thumbHeight": 115, "titleFontSize": 13, "titleLines": 1, "radius": 4, "bg": "var(--card-bg)" },
+    "mobile": { "width": "fluid", "aspect": "1.24 / 1", "titleFontSize": 12 },
+    "hover": { "transform": "translateY(-2px)", "shadow": "var(--shadow-card)", "durationMs": 150 },
+    "elements": ["thumbnail", "providerWatermark", "favoriteHeart", "title"],
+    "verified": true
+  },
+  "providerTabs": {
+    "height": 44,
+    "gap": 8,
+    "paddingX": 12,
+    "fontSize": 13,
+    "active": { "bg": "var(--brand-primary)", "color": "#FFFFFF", "radius": 4 },
+    "idle": { "bg": "transparent", "color": "var(--text-primary)", "border": "1px solid var(--divider)" },
+    "scroll": "horizontal",
+    "verified": true
+  },
+  "jackpotBanner": {
+    "desktop": { "width": 1200, "height": 250, "radius": 8 },
+    "mobile": { "width": "100%", "aspect": "3 / 1" },
+    "labels": ["MINI", "GRAND", "MAJOR"],
+    "verified": true
+  },
+  "matchCard": {
+    "desktop": { "width": 285, "height": 160, "radius": 6 },
+    "elements": ["teamA", "teamB", "flags", "tournament", "date", "time"],
+    "verified": false,
+    "note": "Measure exactly from 01 - Home.jpeg favourites row."
+  },
+  "footer": {
+    "bg": "var(--bg-surface)",
+    "columns": 4,
+    "blocks": ["officialPartner", "community", "payments", "links"],
+    "seoParagraph": true,
+    "copyright": true,
+    "verified": true
+  },
+  "modal": {
+    "backdrop": "rgba(0,0,0,.55)",
+    "radius": 8,
+    "headerHeight": 48,
+    "desktop": { "loginWidth": 375, "signupWidth": 480, "winnerWidth": 720, "winnerHeight": 640, "fundsWidth": 375, "fundsHeight": 700, "fundsX": 773, "fundsY": 190 },
+    "mobile": { "width": "100vw", "height": "100dvh", "radius": 0 },
+    "closeButton": { "size": 32, "position": "top-right" },
+    "verified": true
+  },
+  "funds": {
+    "title": "ফান্ডস",
+    "tabs": ["ডিপোজিট", "উইথড্র"],
+    "tabActive": { "bg": "#F2C200", "color": "#1A1A1A", "height": 40 },
+    "tabIdle": { "bg": "#0E6436", "color": "#FFFFFF", "height": 40 },
+    "walletPanel": { "bg": "var(--brand-primary)", "label": "মেইন ওয়ালেট", "balanceFontSize": 28 },
+    "sectionCard": { "bg": "#FFFFFF", "radius": 4, "padding": 16, "marginBottom": 12 },
+    "sectionTitle": { "fontSize": 16, "fontWeight": 700, "color": "var(--brand-primary)", "barWidth": 4 },
+    "verified": true
+  },
+  "deposit": {
+    "methods": ["নগদ", "বিকাশ", "রকেট", "UPay", "Tunepay"],
+    "channels": ["AP-ক্যাশ আউট", "SP-ক্যাশ আউট", "SP-ক্যাশ আউট অটো", "EP-সেন্ড মানি", "SP-সেন্ড মানি", "P2P-সেন্ড মানি"],
+    "presets": ["২,০০০", "৫,০০০", "১০,০০০", "১৫,০০০", "২০,০০০", "৩০,০০০", "১,০০০", "১০০"],
+    "min": 100,
+    "rangeLabel": "৳ ২০০.০০ - ৳ ৩০,০০০.০০",
+    "autopayCountdownSec": 1200,
+    "verified": true
+  },
+  "withdraw": {
+    "methods": ["নগদ", "বিকাশ", "রকেট", "UPay", "Tunepay"],
+    "methodGrid": "3 + 2",
+    "min": 300,
+    "max": 25000,
+    "rangeLabel": "৳ ৩০০.০০ - ৳ ২৫,০০০.০০",
+    "presets": ["৩০০", "১,০০০", "২,০০০", "৫,০০০", "১০,০০০", "১৫,০০০", "২০,০০০", "২৫,০০০"],
+    "presetGrid": "4 x 2",
+    "phoneSection": "ফোন নম্বর নির্বাচন করুন",
+    "phoneHelper": "－Support up to 5 phone number－",
+    "addPhone": { "label": "+ Add Phone Number", "bg": "#6C63D9", "color": "#FFFFFF" },
+    "submit": "সাবমিট",
+    "errorDialog": { "title": "নোটিফিকেশন", "body": "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়" },
+    "blockedNotice": "ভেরিফিকেশন প্রয়োজন",
+    "verified": true
+  },
+  "loader": {
+    "maskBg": "#DFDBDA",
+    "videoRenderedW": 70,
+    "videoRenderedH": 73,
+    "source": "150x150 webm, 0.96s, 25fps, 24 frames, loop",
+    "fallbackTrack": { "w": 64, "h": 9, "radius": 999, "bg": "#2B2B2B" },
+    "fadeOutMs": 300,
+    "verified": true
+  },
+  "bottomBar": {
+    "height": 60,
+    "bg": "var(--brand-primary)",
+    "items": ["হোম", "প্রমোশন", "ডিপোজিট", "মাই একাউন্ট"],
+    "icon": 22,
+    "fontSize": 12,
+    "verified": true
+  }
+}

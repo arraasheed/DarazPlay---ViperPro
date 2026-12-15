@@ -1,0 +1,94 @@
+{
+  "_comment": "Category bar + routes. Order matches the live category bar.",
+  "categories": [
+    {
+      "id": 1,
+      "slug": "hot-games",
+      "nameBn": "হট গেম",
+      "route": "/hot-games",
+      "icon": "/assets/desktop/cat-hot-games.png",
+      "order": 1
+    },
+    {
+      "id": 2,
+      "slug": "slot",
+      "nameBn": "স্লট",
+      "route": "/slot",
+      "icon": "/assets/desktop/cat-slot.png",
+      "order": 2
+    },
+    {
+      "id": 3,
+      "slug": "crash",
+      "nameBn": "ক্র্যাশ",
+      "route": "/crash",
+      "icon": "/assets/desktop/cat-crash.png",
+      "order": 3
+    },
+    {
+      "id": 4,
+      "slug": "casino",
+      "nameBn": "ক্যাসিনো",
+      "route": "/casino",
+      "icon": "/assets/desktop/cat-casino.png",
+      "order": 4
+    },
+    {
+      "id": 5,
+      "slug": "sport",
+      "nameBn": "স্পোর্ট",
+      "route": "/sport",
+      "icon": "/assets/desktop/cat-sport.png",
+      "order": 5
+    },
+    {
+      "id": 6,
+      "slug": "arcade",
+      "nameBn": "আর্কেড",
+      "route": "/arcade",
+      "icon": "/assets/desktop/cat-arcade.png",
+      "order": 6
+    },
+    {
+      "id": 7,
+      "slug": "table",
+      "nameBn": "টেবিল",
+      "route": "/table",
+      "icon": "/assets/desktop/cat-table.png",
+      "order": 7
+    },
+    {
+      "id": 8,
+      "slug": "lottery",
+      "nameBn": "লটারি",
+      "route": "/lottery",
+      "icon": "/assets/desktop/cat-lottery.png",
+      "order": 8
+    },
+    {
+      "id": 9,
+      "slug": "fishing",
+      "nameBn": "ফিশিং",
+      "route": "/fishing",
+      "icon": "/assets/desktop/cat-fishing.png",
+      "order": 9
+    }
+  ],
+  "otherRoutes": [
+    {
+      "slug": "promotion",
+      "nameBn": "প্রমোশন",
+      "route": "/promotion"
+    },
+    {
+      "slug": "winner-board",
+      "nameBn": "বিজয়ীদের তালিকা",
+      "route": "/winner-board"
+    },
+    {
+      "slug": "not-found",
+      "nameBn": "404",
+      "route": "/not-found"
+    }
+  ]
+}

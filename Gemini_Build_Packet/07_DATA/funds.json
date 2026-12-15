@@ -1,0 +1,154 @@
+{
+  "deposit": {
+    "title": "ডিপোজিট",
+    "promotions": [
+      {
+        "id": "none",
+        "label": "প্রমোশন নেই"
+      },
+      {
+        "id": "bonus4_5",
+        "label": "৪.৫% [ নগদ | রকেট | উপায় ] ১x ডিপোজিট বোনাস",
+        "percent": 4.5
+      },
+      {
+        "id": "bonus7",
+        "label": "৭% আনলিমিটেড ডিপোজিট বোনাস",
+        "percent": 7
+      }
+    ],
+    "methods": [
+      {
+        "id": "nagad",
+        "label": "নগদ",
+        "logo": "/assets/payments/nagad.png",
+        "bonus": 4.5
+      },
+      {
+        "id": "bkash",
+        "label": "বিকাশ",
+        "logo": "/assets/payments/bkash.png",
+        "bonus": 0
+      },
+      {
+        "id": "rocket",
+        "label": "রকেট",
+        "logo": "/assets/payments/rocket.png",
+        "bonus": 4.5
+      },
+      {
+        "id": "upay",
+        "label": "UPay",
+        "logo": "/assets/payments/upay.png",
+        "bonus": 4.5
+      },
+      {
+        "id": "tunepay",
+        "label": "Tunepay",
+        "logo": "/assets/payments/tunepay.png",
+        "bonus": 4.5
+      }
+    ],
+    "channels": [
+      "AP-ক্যাশ আউট",
+      "SP-ক্যাশ আউট",
+      "SP-ক্যাশ আউট অটো",
+      "EP-সেন্ড মানি",
+      "SP-সেন্ড মানি",
+      "P2P-সেন্ড মানি"
+    ],
+    "amountPresets": [
+      "২,০০০",
+      "৫,০০০",
+      "১০,০০০",
+      "১৫,০০০",
+      "২০,০০০",
+      "৩০,০০০",
+      "১,০০০",
+      "১০০"
+    ],
+    "min": 100,
+    "max": 30000,
+    "rangeLabel": "৳ ২০০.০০ - ৳ ৩০,০০০.০০",
+    "notes": [
+      "২.অনুগ্রহ করে পেমেন্ট পাঠানোর জন্য ব্যবহৃত নম্বরটি নির্বাচন করুন, আপনার ট্রানজ্যাকশন আইডি প্রবেশ করান এবং সাবমিট করুন। ভুল নম্বর নির্বাচন করলে যাচাইকরণ ব্যর্থ হবে।",
+      "৩.যেকোনো ডিপোজিট করার আগে সবসময় আমাদের ডিপোজিট পেইজে নাম্বার চেক করুন ।",
+      "৪.ডিপোজিট পেন্ডিং থাকা অবস্থায় আপনি সর্বোচ্চ ২টি ডিপোজিট ট্রাই করতে পারবেন। কোনো সমস্যা হলে অনুগ্রহ করে লাইভচ্যাটের মাধ্যমে সহায়তা নিন।",
+      "৫.বাজির ODDs অবশ্যই ১.৩০-এর ওপরে হতে হবে। এর নিচের অডসে -এ রাখা বাজি উইথড্র টার্নওভারের জন্য গণনা করা হবে না।"
+    ],
+    "autopay": {
+      "countdownSec": 1200,
+      "title": "ক্যাশ আউট",
+      "fields": [
+        "ক্যাশ আউট ফ্রম",
+        "ট্রানজেকশন আইডি"
+      ],
+      "submit": "সাবমিট করুন"
+    }
+  },
+  "withdraw": {
+    "title": "উইথড্র",
+    "walletLabel": "মেইন ওয়ালেট",
+    "methods": [
+      "নগদ",
+      "বিকাশ",
+      "রকেট",
+      "UPay",
+      "Tunepay"
+    ],
+    "min": 300,
+    "max": 25000,
+    "rangeLabel": "৳ ৩০০.০০ - ৳ ২৫,০০০.০০",
+    "amountPresets": [
+      "৩০০",
+      "১,০০০",
+      "২,০০০",
+      "৫,০০০",
+      "১০,০০০",
+      "১৫,০০০",
+      "২০,০০০",
+      "২৫,০০০"
+    ],
+    "phone": {
+      "verified": "+880 1994339725",
+      "maxPhones": 5,
+      "addLabel": "+ Add Phone Number"
+    },
+    "submit": "সাবমিট",
+    "errors": {
+      "belowMin": "সর্বনিম্ন ৳ ৩০০ withdraw করতে পারবেন",
+      "aboveMax": "সর্বোচ্চ ৳ ২৫,০০০ withdraw করতে পারবেন",
+      "insufficientTitle": "নোটিফিকেশন",
+      "insufficientBody": "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়",
+      "kycRequired": "ভেরিফিকেশন প্রয়োজন"
+    },
+    "stateMachine": [
+      "idle",
+      "methodSelected",
+      "amountSelected",
+      "phoneSelected",
+      "submitting",
+      "pending",
+      "approved",
+      "rejected"
+    ]
+  },
+  "kyc": {
+    "status": "approved",
+    "fields": [
+      "fullName",
+      "dob",
+      "phone",
+      "email",
+      "nid",
+      "docFront",
+      "docBack",
+      "selfie"
+    ],
+    "maxFileMb": 5,
+    "accepted": [
+      "image/jpeg",
+      "image/png"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "_comment": "Real aggregator launch URLs. A card click must use these (or a freshly issued equivalent). Tokens are one-time and domains rotate, so treat these as DEMO seeds and replace at runtime from your backend when available.",
+  "modes": {
+    "readonly": {
+      "label": "Read-only / real-mode launch",
+      "description": "Opens the real game shell. The player cannot play (no demo credit). Shows the PG Soft splash and loads the game.",
+      "useFor": "Production-style card click when a real player session/token exists."
+    },
+    "demo": {
+      "label": "Demo launch with credit",
+      "description": "Opens the same game with a demo wallet (~US$1,000) so anyone can try it. This is what the clone should use by default in demo mode.",
+      "useFor": "Public demo / staging / screenshot capture.",
+      "verified": true,
+      "verifiedNote": "Tested 2026-12-11: splash -> GET STARTED -> game opened with $997.00 balance after one $6 spin (started at ~$1,000)."
+    }
+  },
+  "urlParams": {
+    "ot": "one-time launch token (invalid after use/reload)",
+    "btt": "1 = mobile web shell",
+    "ops": "operator+game descriptor, e.g. pdp<timestamp>-pdpdppm<gameId>-<hash> or v-<id>",
+    "l": "language (en)",
+    "f": "referrer / demo origin, e.g. https://freedemo.games/en",
+    "ao": "opaque operator payload (url-encoded)",
+    "or": "opaque origin payload (url-encoded)",
+    "__hv": "request signature (URL-encoded base64)",
+    "__sv": "session signature"
+  },
+  "domains": {
+    "observed": ["m.p6iytzsxo.com", "m.rhzzzvqpd.com", "m.u2uyu876x.com", "m.zmcyu9ypy.com", "cp1.cc1ps.com", "web.fcg666.net"],
+    "rule": "Never hardcode a single domain in production. Resolve the launch URL from the API response."
+  },
+  "providers": {
+    "pg-ot-token": {
+      "host": "m.<rotating>.com",
+      "routePattern": "/135/index.html?ot={ot}&btt=1&ops={ops}&l={lang}&ao={ao}&or={or}&__hv={hv}&__sv={sv}",
+      "tokenField": "ot",
+      "note": "Plain token in query string. Demo mode adds &f=https://freedemo.games/en"
+    },
+    "fc-params": {
+      "host": "web.fcg666.net",
+      "routePattern": "/index?Params={params}",
+      "tokenField": "Params",
+      "encoding": "base64( JSON{ iv, ciphertext } ) — AES-encrypted; NOT constructible client-side",
+      "verified": true,
+      "verifiedNote": "2026-12-11: /index?Params=eyJpdiI6Ik... opened SuperElements (2000 WAYS, DEMO, balance 2,000.00, ver.515a229). /index without Params -> /close. /index?Params=test -> /clientError 401. /game/22055/en -> 404 (old route).",
+      "note": "Each launch needs a fresh Params issued by the provider/partner API. Store the URL as an opaque string; never try to build Params."
+    }
+  },
+  "games_fc": {
+    "super-elements-fc": {
+      "name": "SuperElements (FC)",
+      "provider": "FC",
+      "gameCode": "22055",
+      "route": "/index?Params={params}",
+      "host": "web.fcg666.net",
+      "mode": "demo",
+      "demoBalance": "2000.00 (DEMO badge)",
+      "params": null,
+      "note": "Paste the full copied URL here (copy address bar) to make this a one-click demo seed."
+    }
+  },
+  "games": {
+    "wild-bounty-showdown": {
+      "name": "Wild Bounty Showdown",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "gameId": "pdpdppm200023125290",
+      "readOnlyUrl": "https://m.p6iytzsxo.com/135/index.html?ot=A-f508c9c6-cd1d-4ad1-b924-3ea622baf8af&btt=1&ops=pdp1749095274056-pdpdppm200023125290-8645ab9c848bc8c0b4446d6e0e3f5458&l=en&ao=24yng%3Ds45mus68m%3Damk&or=05xyfynh%3Du6ndyexct%3Dhtr&__hv=2fMEUCIQCinv0jr2DD6AlVHltD8nSJXfsux98e0K2HxdLSQl6jhwIgOAux3T5Mvpa%2F1EilUg5Zz9FEYTY%2BTGE5g%2BzFCkcZUXQ%3D&__sv=010601Vhlj6IXip-Zpl1u90PCVRfYI-1r_lWGDyNoYXUMKdX8",
+      "demoUrl": "https://m.rhzzzvqpd.com/135/index.html?ot=I-5a466b9ab3ae4d8884e27a200837eecd&btt=1&ops=v-15867965&l=en&f=https%3A%2F%2Ffreedemo.games%2Fen&ao=21vkd%3Da26suux7x%3Dxjh&or=16ijqjys%3Dhxppplgft%3Dsec&__hv=2fMEQCIE0s%2B9EP%2FIGx%2B3GDecE%2BlEB9S6EZiWSK%2FobO80QXmqReAiAjVwhqoGJEs70zEKFiXuD%2F1oiqahNrWZnkBQhZykk6mg%3D%3D&__sv=010601XwB8xbixid8CiCS6gMnmT690hX3_mh-i4PUPby56bEg"
+    }
+  },
+  "pending": [
+    "_আরও গেমের ডেমো লিংক এখানে যোগ করুন — key = games.json-এর id, value = demoUrl / readOnlyUrl_"
+  ],
+  "runtimeContract": {
+    "endpoint": "POST /api/games/launch",
+    "request": { "gameId": "string", "vendor": "string", "mode": "demo|real", "locale": "bn|en", "platform": "web|h5" },
+    "response": { "launchUrl": "string", "expiresInSec": 300, "token": "string" },
+    "fallback": "If no launchUrl is returned, open the demo splash overlay (src/pages/game/GameLaunch.tsx)."
+  }
+}

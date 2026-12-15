@@ -1,0 +1,45 @@
+{
+  "_comment": "Home block order. Matches 01 - Home screenshots exactly. Heroes use banner images; if crop not available keep the screenshot crop as placeholder and mark data-placeholder=true.",
+  "blocks": [
+    { "type": "hero", "id": "hero", "autoplayMs": 5000 },
+    { "type": "marquee", "id": "marquee" },
+    { "type": "categoryBar", "id": "categories" },
+    {
+      "type": "gameGrid",
+      "id": "hot-games",
+      "title": "হট গেম",
+      "columns": { "desktop": 8, "tablet": 4, "mobile": 4 },
+      "rows": 4,
+      "source": "homeHot"
+    },
+    {
+      "type": "matchCards",
+      "id": "favourite",
+      "title": "প্রিয়",
+      "items": [
+        { "teamA": "SOUTH AFRICA", "teamB": "BANGLADESH", "tournament": "Test Series", "date": "18/02", "time": "10:00 AM" },
+        { "teamA": "NEPAL", "teamB": "INDIA", "tournament": "T20 Series", "date": "19/02", "time": "2:00 PM" },
+        { "teamA": "Melbourne", "teamB": "Perth", "tournament": "BBL", "date": "20/02", "time": "4:15 PM" }
+      ]
+    },
+    {
+      "type": "gameGridLarge",
+      "id": "popular",
+      "title": "জনপ্রিয় গেমসমূহ",
+      "items": ["Lucky Jaguar 500", "Super Ace Speed", "Fortune Gems 500", "Super Ace Speed", "Gates of Olympus", "Fortune Ace"],
+      "columns": { "desktop": 3, "tablet": 2, "mobile": 2 }
+    },
+    { "type": "footer", "id": "footer" }
+  ],
+  "homeHot": [
+    "HEYVIP Super Ace", "Fortune Garuda 500 JACKPOT", "Super Elements 2", "DJ Boom Boom",
+    "Chinese New Year Moreways", "Super VIP", "Pharaoh Fortune", "Cricket Hero Ⅱ",
+    "Super Ace", "Super Ace Deluxe", "Fortune Garuda 1000", "Boxing King",
+    "Super Ace II", "Circus Joker 4096", "Fortune Garuda 500", "Fortune Gems 500",
+    "Match Odds", "Aviator", "AviaX", "FlyX",
+    "Crazy Time", "Sexy Baccarat", "Wild Bounty Showdown", "Magic Ace Wild Lock",
+    "Treasures of Aztec", "HEYVIP Super Elements", "Dragon Gems Wilds", "Anubis Wrath",
+    "Fortune Gems 3", "Money Coming", "HEYVIP Gates of Super", "Sweet Bonanza POP"
+  ],
+  "jackpot": { "mini": 2796.23, "grand": 1017498.04, "major": 77046.46, "currency": "৳" }
+}

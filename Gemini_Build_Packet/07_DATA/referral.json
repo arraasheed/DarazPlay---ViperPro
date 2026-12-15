@@ -1,0 +1,70 @@
+{
+  "_comment": "Referral page (desktop D14). Long static guide + calculator. Headings are copied; commission numbers are small in the screenshot and MUST be read from D14 before shipping. Do not invent percentages.",
+  "title": "রেফারেল বোনাস",
+  "hero": {
+    "eyebrow": "রেফারেল বোনাস",
+    "headline": "আয়ের সীমা নেই, অসীম আয়",
+    "subline": "বন্ধুকে রেফার করুন, কমিশন নিন",
+    "verified": false
+  },
+  "howTo": {
+    "title": "আপনার বন্ধুকে রেফার করুন",
+    "steps": [
+      { "n": 1, "title": "লিংক কপি করুন", "body": "আপনার রেফারেল লিংক কপি করুন", "art": "D14 step 1" },
+      { "n": 2, "title": "বন্ধুকে পাঠান", "body": "WhatsApp/Telegram-এ শেয়ার করুন", "art": "D14 step 2" },
+      { "n": 3, "title": "বন্ধু রেজিস্টার করবে", "body": "সে আপনার লিংক দিয়ে সাইন আপ করবে", "art": "D14 step 3" },
+      { "n": 4, "title": "আপনি কমিশন পাবেন", "body": "তার খেলা থেকে আপনি কমিশন পাবেন", "art": "D14 step 4" }
+    ],
+    "verified": false
+  },
+  "programs": [
+    {
+      "id": "program-1",
+      "title": "রেফারেল প্রোগ্রাম নং ১",
+      "subtitle": "আয়ের সীমা নেই, অসীম আয়",
+      "network": { "levels": 3, "labels": ["A", "B", "C"] },
+      "commissionTable": "see D14; columns: লেভেল | ডিপোজিট | রেফারেল | কমিশন",
+      "calculator": {
+        "title": "রেফারেল কমিশন ক্যালকুলেটর",
+        "inputs": ["আপনার লেভেল", "রেফারেল সংখ্যা"],
+        "cta": "ক্যালকুলেট করুন",
+        "output": "commission"
+      },
+      "verified": false
+    },
+    {
+      "id": "program-2",
+      "title": "রেফারেল প্রোগ্রাম নং ২",
+      "subtitle": "৳৫০০০ রেফারেল বোনাস",
+      "body": "নতুন ইউজারকে রেফার করলে ৳৫,০০০ পর্যন্ত বোনাস",
+      "verified": false
+    },
+    {
+      "id": "program-3",
+      "title": "রেফারেল প্রোগ্রাম নং ৩",
+      "subtitle": "সাপ্তাহিক রেফারেল বোনাস",
+      "body": "সাপ্তাহিক অ্যাক্টিভ রেফারেল অনুযায়ী বোনাস",
+      "table": "see D14; columns: সাপ্তাহিক অ্যাক্টিভ | বোনাস",
+      "verified": false
+    }
+  ],
+  "network": {
+    "title": "আপনার নেটওয়ার্ক",
+    "sample": [
+      { "id": "04", "label": "আপনি", "amount": 5000 },
+      { "id": "05", "label": "আপনি", "amount": 5000 }
+    ],
+    "verified": false
+  },
+  "terms": {
+    "title": "শর্তাবলী",
+    "items": "read verbatim from D14 bottom block",
+    "verified": false
+  },
+  "cta": { "label": "এখনই রেফার করুন", "action": "copy-link" },
+  "rules": [
+    "Copy link button uses navigator.clipboard; fallback select-all.",
+    "Calculator must use the exact table from D14, not assumed percentages.",
+    "No fake earning numbers in production; label demo data."
+  ]
+}

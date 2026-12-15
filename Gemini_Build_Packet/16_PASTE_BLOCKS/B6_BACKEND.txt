@@ -1,0 +1,1142 @@
+=== BLOCK 6 — BACKEND (SEPARATE CHAT) — CONTRACT + EVIDENCE + COMPARISON + GAP ===
+Use this in a NEW AI Studio chat. Do NOT paste it into the frontend chat.
+The base is already selected with evidence: viperpro (local modified).
+Do not re-litigate the choice, do not invent features, do not hardcode aggregator domains or secrets.
+Money is always a decimal string. Every wallet mutation uses DB::transaction + lockForUpdate + Idempotency-Key.
+Reply only "BLOCK 6 OK" after reading. Then wait for the first slice instruction.
+
+--- FILE: 18_BACKEND_INTEGRATION_CONTRACT.md ---
+# 18 — Backend Integration Contract (Laravel)
+
+> **STATUS: PROVISIONAL — আপনার ৩–৪টি Laravel স্ক্রিপ্ট দেখার আগে লেখা।**
+> এখানে "আমাদের ফ্রন্টএন্ড কী চায়" সেটা চুক্তি (contract) হিসেবে লেখা আছে। কোনটা আপনার স্ক্রিপ্টে আছে, কোনটা নেই — সেটা পরে ম্যাপ করব।
+>
+> এই ফাইলটি **কোনো নির্দিষ্ট স্ক্রিপ্টের সত্যতা দাবি করে না**। প্রতিটি ব্লকে `VERIFY` চিহ্ন আছে; আপনার কোড দেখে নিশ্চিত করতে হবে।
+
+---
+
+## ১. উদ্দেশ্য
+
+DarazPlay ক্লোনের ফ্রন্টএন্ড (React + Vite) যেন **একটি Laravel ব্যাকএন্ডের সাথে** কথা বলতে পারে, এবং পরে আপনার ৩–৪টি স্ক্রিপ্টের মধ্যে **সবচেয়ে উপযুক্তটি** বেছে নিয়ে বাকিগুলোর ভালো অংশ পোর্ট করা যায়।
+
+এই ডকুমেন্ট = **frontend → backend চাহিদার তালিকা**।
+`19_BACKEND_COMPARISON_TEMPLATE.md` = **আপনার স্ক্রিপ্টগুলোর তুলনা করার ফর্ম**।
+`20_BACKEND_GEMINI_PROMPT.md` = **Gemini-কে দেওয়ার প্রম্পট**।
+
+---
+
+## ২. Non-negotiables (যা যেভাবেই হোক লাগবে)
+
+| # | নিয়ম | কারণ |
+|---|---|---|
+| B1 | একই ডোমেইনে API (`/api/*`) অথবা CORS-সহ সাবডোমেইন | কুকি/সেশন, CSRF, cookie `SameSite` |
+| B2 | সব টাকা **integer minor unit**-এ নয়, **decimal(18,2)**-এ; response-এ string | floating point error এড়াতে |
+| B3 | প্রতিটি wallet mutation **ledger entry** তৈরি করবে | ব্যালেন্স audit + withdraw calculation |
+| B4 | deposit/withdraw **idempotency key** | ডাবল ক্লিক/রিট্রাইতে ডাবল টাকা নয় |
+| B5 | game launch URL **per-request token**, কখনো DB-তে স্ট্যাটিক ডোমেইন নয় | টোকেন একবারই কাজ করে |
+| B6 | সব state transition **server-side**; client শুধু দেখায় | টাকা/স্টেটাস জাল করা যাবে না |
+| B7 | প্রতিটি API-তে consistent error envelope | frontend একভাবে হ্যান্ডেল করবে |
+| B8 | Bengali copy **DB/settings** থেকে আসবে, hardcode নয় | ৫ ব্র্যান্ড + অনুবাদ |
+| B9 | admin panel-এ deposit/withdraw/KYC approve/reject | ম্যানুয়াল অপারেশন লাগবে |
+| B10 | rate limit + audit log | নিরাপত্তা ও বিরোধ নিষ্পত্তি |
+
+---
+
+## ৩. Runtime অনুমান (VERIFY)
+
+| জিনিস | প্রস্তাবিত |
+|---|---|
+| Framework | Laravel 10/11 (আপনার স্ক্রিপ্টে যা আছে) |
+| PHP | 8.2+ |
+| DB | MySQL 8 / MariaDB 10.6+ |
+| Cache/Queue | Redis + queue worker |
+| Auth | Laravel Sanctum (SPA cookie) **অথবা** Passport/JWT — স্ক্রিপ্ট অনুযায়ী |
+| Storage | S3-compatible বা local `storage/app/public` |
+| Realtime | polling (প্রথম版本); পরে Pusher/Reverb |
+| Timezone | `Asia/Dhaka`, DB UTC |
+| Currency | BDT only (আপাতত) |
+
+---
+
+## ৪. Auth contract
+
+### 4.1 SPA session (preferred)
+- `GET /sanctum/csrf-cookie`
+- `POST /api/auth/login` `{ username, password, remember? }`
+- `POST /api/auth/register` `{ username, password, password_confirmation, phone?, currency, referral? }`
+- `POST /api/auth/logout`
+- `GET /api/auth/me` → user + wallets + kyc status + vip level
+
+### 4.2 Response
+```json
+{
+  "user": { "id": 1, "username": "arabir", "phone": "+8801...", "currency": "BDT", "status": "active" },
+  "wallets": [
+    { "id": 1, "type": "main", "balance": "0.00", "currency": "BDT" },
+    { "id": 2, "type": "bonus", "balance": "0.00", "currency": "BDT" }
+  ],
+  "kyc": { "status": "approved" },
+  "vip": { "level": "bronze", "points": 0 }
+}
+```
+
+### 4.3 নিয়ম
+- পাসওয়ার্ড mínimo ৮, হ্যাশ bcrypt/argon2।
+- লগইন rate limit: 5/মিনিট/IP + 10/ঘণ্টা/ইউজার।
+- সেশন ফিক্সেশন প্রতিরোধ: লগইনের পরে `session()->regenerate()`।
+- "remember me" থাকলে আলাদা token।
+- ইউজারনেম case-insensitive unique।
+- logout → session invalidate + CSRF regenerate।
+
+> **VERIFY:** আপনার স্ক্রিপ্টে Sanctum নাকি JWT? কোনো 2FA/OTP আছে?
+
+---
+
+## ৫. API envelope
+
+### সফল
+```json
+{ "ok": true, "data": { }, "meta": { "page": 1, "perPage": 20, "total": 100 } }
+```
+
+### ত্রুটি
+```json
+{
+  "ok": false,
+  "error": {
+    "code": "INSUFFICIENT_BALANCE",
+    "message": "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়",
+    "field": "amount",
+    "details": {}
+  }
+}
+```
+
+HTTP status: 200/201/204 সফল; 401 auth; 403 permission; 404 not found; 409 state conflict; 422 validation; 429 rate limit; 500 server.
+
+### পেজিনেশন
+`?page=1&per_page=20&sort=-created_at` — max `per_page=100`.
+
+### Idempotency
+`Idempotency-Key: <uuid>` header — deposit/withdraw/game-launch-এ বাধ্যতামূলক। একই key-তে একই response ফেরত, নতুন অপারেশন নয়।
+
+---
+
+## ৬. Endpoint map (প্রস্তাবিত)
+
+| Method | Path | কাজ | Auth |
+|---|---|---|---|
+| GET | `/api/settings` | brand, currency, min/max, footer, socials | public |
+| GET | `/api/categories` | ৯ ক্যাটাগরি | public |
+| GET | `/api/providers` | প্রোভাইডার তালিকা | public |
+| GET | `/api/games` | filter: category, vendor, q, page | public |
+| GET | `/api/games/{id}` | গেম detail | public |
+| POST | `/api/games/{id}/launch` | এককালীন launch URL | user |
+| GET | `/api/home` | hero, sections, promos | public |
+| GET | `/api/promotions` | প্রমোশন কার্ড | public |
+| GET | `/api/winners` | winner board + period | public |
+| GET | `/api/vip` | level table, benefits | public |
+| GET | `/api/referral` | program config (public অংশ) | public |
+| GET | `/api/referral/me` | আমার link, tree, earning | user |
+| POST | `/api/auth/login` | লগইন | guest |
+| POST | `/api/auth/register` | রেজিস্টার | guest |
+| POST | `/api/auth/logout` | লগআউট | user |
+| GET | `/api/auth/me` | profile + wallets | user |
+| GET | `/api/wallet` | balances | user |
+| GET | `/api/wallet/transactions` | ledger | user |
+| GET | `/api/deposit/methods` | method + channel + bonus | user |
+| POST | `/api/deposit` | deposit তৈরি | user |
+| GET | `/api/deposit/{id}` | status + countdown | user |
+| POST | `/api/deposit/{id}/proof` | trxId / sender number | user |
+| GET | `/api/withdraw/methods` | method + limits | user |
+| POST | `/api/withdraw` | withdraw অনুরোধ | user |
+| GET | `/api/withdraw/{id}` | status | user |
+| GET | `/api/kyc` | status + fields | user |
+| POST | `/api/kyc` | документ আপলোড | user |
+| GET | `/api/notifications` | in-app | user |
+| POST | `/api/support/chat` | chat (পরে) | user |
+
+> **VERIFY:** আপনার স্ক্রিপ্টে route গুলো ভিন্ন হতে পারে; নাম নয়, **ক্ষমতা** মেলাব।
+
+---
+
+## ৭. ডেটা মডেল (প্রস্তাবিত টেবিল)
+
+```
+users               id, username, phone, email, password, currency, status, vip_level_id, referred_by, timestamps
+wallets             id, user_id, type(main|bonus), balance, currency, timestamps
+wallet_ledger       id, wallet_id, direction(credit|debit), amount, balance_after,
+                    reference_type, reference_id, description, created_at
+deposits            id, user_id, method, channel, amount, bonus, payable_amount,
+                    sender_number, trx_id, status, expires_at, approved_by, approved_at
+withdrawals         id, user_id, method, amount, phone, status, approved_by, approved_at, note
+kyc_verifications   id, user_id, full_name, dob, nid, doc_front, doc_back, selfie, status, reviewed_by
+games               id, slug, name, provider_id, category, thumb, status, sort
+providers           id, slug, name, logo, status, sort
+categories          id, slug, name_bn, name_en, icon, sort
+promotions          id, title_bn, type, art, terms, start_at, end_at, status, sort
+banners             id, placement, art, link, start_at, end_at, status, sort
+winner_boards       id, title_bn, period, starts_at, ends_at, status
+winner_entries      id, board_id, rank, user_label, score, prize, avatar
+vip_levels          id, slug, name_bn, min_deposit, points, benefits_json
+referral_programs   id, name_bn, commission_json, terms, status
+referral_earnings   id, user_id, from_user_id, level, amount, status
+settings            key, value_json
+translations        key, locale, value
+audit_logs          id, actor_id, action, subject_type, subject_id, meta, ip, created_at
+```
+
+> **VERIFY:** আপনার স্ক্রিপ্টে wallet কি single balance নাকি main+bonus? Ledger আছে কি? Deposit method গুলো DB-তে না config-এ?
+
+---
+
+## ৮. টাকা ও লেজার নিয়ম
+
+1. সব amount **string decimal** হিসেবে API-তে; client কখনো float arithmetic করবে না।
+2. Deposit:
+   `payable = amount - bonus` (bonus নগদে যোগ হয় না, bonus wallet-এ যায়) — **VERIFY** আপনার নিয়ম।
+3. Withdraw শুধু **main wallet** থেকে; bonus আলাদা।
+4. Turnover requirement থাকলে `wagering_required`, `wagered` ফিল্ড।
+5. প্রতিটি debit-এর আগে row lock:
+   ```php
+   DB::transaction(function () {
+       $wallet = Wallet::where('user_id', $userId)->lockForUpdate()->first();
+       if (bccomp($wallet->balance, $amount, 2) < 0) throw new InsufficientBalance();
+       // ledger + balance update
+   });
+   ```
+6. Negative balance কখনো নয়; DB check constraint।
+7. কর/ফি থাকলে আলাদা লাইনে দেখাবে।
+
+---
+
+## ৯. Deposit state machine
+
+```
+created → pending → (proof_submitted) → reviewing → approved
+                                      ↘ rejected
+created/pending → expired
+```
+
+| State | কে বদলায় | Frontend |
+|---|---|---|
+| created | server | method/amount page |
+| pending | server | countdown + trxId form |
+| reviewing | admin | "যাচাই হচ্ছে" |
+| approved | admin | balance update + success |
+| rejected | admin | কারণ + retry |
+| expired | job | "সময় শেষ" |
+
+প্রয়োজন:
+- `expires_at` (স्क্রিনশটে ২০:০০ মিনিট countdown)
+- একই ইউজারের একসাথে সর্বোচ্চ ২টি pending deposit (funds.json note)
+- proof জমা দেওয়ার পরে edit বন্ধ
+- admin approve করলে **একবারই** ledger credit (idempotent)
+
+> **VERIFY:** আপনার স্ক্রিপ্টে auto/manual approval? Webhook আছে?
+
+---
+
+## ১০. Withdraw state machine
+
+```
+idle → method_selected → amount_selected → phone_selected
+     → submitting → pending → approved → paid
+                          ↘ rejected
+```
+
+- min ৳৩০০, max ৳২৫,০০০ (live verified)
+- KYC approved না হলে block
+- phone verified না হলে block; max ৫টি
+- pending withdraw থাকলে নতুন request আটকাতে পারে (**VERIFY**)
+- admin approve → payout → `paid`; reject → balance ফেরত + ledger
+- প্রতিটি transition-এ notification
+
+> **VERIFY:** আপনার স্ক্রিপ্টে payout manual না API? bKash/Nagad disbursement আছে?
+
+---
+
+## ১১. Game launch contract
+
+```
+POST /api/games/{id}/launch
+Headers: Idempotency-Key
+Response: { "url": "https://...", "expires_at": "...", "mode": "real|demo" }
+```
+
+- URL **প্রতি রিকোয়েস্টে নতুন**; DB-তে সেভ নয়।
+- ব্যাকএন্ড provider API কল করে token নেবে; frontend শুধু URL খুলবে।
+- ইউজারের balance/currency/provider mapping server-side।
+- provider down হলে `503 GAME_UNAVAILABLE`।
+- **এখন deferred:** frontend `getLaunchUrl()` null ফেরত দেয়; এই endpoint পরে।
+
+> **VERIFY:** আপনার স্ক্রিপ্টে কোন aggregator? PG Soft, JILI, FC? callback/postback আছে?
+
+---
+
+## ১২. KYC
+
+- Fields: full name, DOB, phone, email, NID, front, back, selfie.
+- Max 5MB, jpeg/png.
+- Status: `not_submitted | pending | approved | rejected`.
+- Rejected-এ কারণ + re-upload।
+- Admin review screen।
+- NID number mask/encrypt at rest (**VERIFY** legal requirement)।
+
+---
+
+## ১৩. CMS / marketing
+
+| Module | API | Frontend page |
+|---|---|---|
+| Promotions | `GET /api/promotions?category=` | `/promotion` |
+| Winner board | `GET /api/winners?period=daily` | modal |
+| VIP | `GET /api/vip` | `/vip` |
+| Referral | `GET /api/referral`, `/api/referral/me` | `/referral` |
+| Footer/settings | `GET /api/settings` | all pages |
+| Banners | `GET /api/home` | home hero |
+
+**নিয়ম:** সব বাংলা টেক্সট `settings`/`translations`/DB থেকে; frontend JSON fallback হিসেবে থাকবে।
+
+---
+
+## ১৪. নিরাপত্তা ও কমপ্লায়েন্স
+
+- CSRF সব state-changing request-এ।
+- SQL injection: Eloquent/query builder; raw SQL নয়।
+- XSS: Blade escape + API JSON; frontend `dangerouslySetInnerHTML` নয়।
+- File upload: MIME + extension + size + virus scan (পরে)।
+- Admin: 2FA, IP allowlist (optional), role/permission।
+- Audit: কে, কখন, কী বদলাল।
+- PII: NID/phone encrypt at rest; log-এ mask।
+- Backups: DB daily + retention।
+- Rate limit: login, deposit, withdraw, launch.
+- Idempotency: deposit/withdraw/launch.
+- Webhook signature verification (যদি থাকে)।
+
+---
+
+## ১৫. Frontend ↔ backend ম্যাপিং
+
+| Frontend JSON | Backend source |
+|---|---|
+| `categories.json` | `categories` table |
+| `providers.json` | `providers` table |
+| `games.json` | `games` table |
+| `home_sections.json` | `banners` + `settings` |
+| `funds.json` | `settings` + `deposit_methods` |
+| `footer.json` | `settings` + `translations` |
+| `launch_urls.json` | **deferred** — `/api/games/{id}/launch` |
+| `promotion.json` | `promotions` |
+| `winners.json` | `winner_boards` + `winner_entries` |
+| `vip.json` | `vip_levels` |
+| `referral.json` | `referral_programs` |
+
+**নিয়ম:** প্রথমে JSON fallback দিয়ে UI বানান; পরে API বসালে একই shape রাখুন। `src/api/*.ts`-এ একটাই adapter, component-এ fetch নয়।
+
+---
+
+## ১৬. আপনার ৩–৪টি স্ক্রিপ্টে যা যা খুঁজতে হবে
+
+1. Laravel version + PHP version + composer packages
+2. Auth: Sanctum/Passport/JWT/custom; 2FA?
+3. User + wallet schema; ledger আছে?
+4. Deposit: method/channel config, manual vs auto, webhook, expiry
+5. Withdraw: limits, KYC gate, payout API, admin flow
+6. Game aggregator: কোন provider, launch endpoint, callback, demo mode
+7. Admin panel: কে কী approve করে, role/permission
+8. CMS: banner/promotion/winner/VIP/referral module আছে?
+9. Queue/cron: expire deposits, reconcile, payout
+10. Security: CSRF, rate limit, audit log, encryption
+11. Tests: কোনো feature/unit test আছে?
+12. License/third-party: composer package license, provider contract
+
+## ১৭. Acceptance checklist (backend)
+
+- [ ] login/register/logout/me কাজ করে, session fixated নয়
+- [ ] wallet balance ledger থেকে derive করা যায়
+- [ ] deposit approve → ঠিক একবার credit
+- [ ] withdraw approve → ঠিক একবার debit; reject → ফেরত
+- [ ] KYC ছাড়া withdraw block
+- [ ] game launch URL একবারই ব্যবহারযোগ্য
+- [ ] admin approve/reject audit log-এ
+- [ ] ১০০ concurrent request-এ negative balance নেই
+- [ ] সব error envelope একই shape
+- [ ] বাংলা copy DB থেকে বদলানো যায়
+
+---
+
+## ১৮. এখনই যা **hold** করা হচ্ছে
+
+- আপনার স্ক্রিপ্টের কোড পড়া/মেলানো
+- কোন স্ক্রিপ্ট base হবে তার সিদ্ধান্ত
+- DB migration merge
+- payment/game provider credential
+- admin panel merge
+
+> এগুলো `19` + `20` অনুযায়ী হবে, যখন আপনি ৩–৪টি স্ক্রিপ্টের কোড/ডক দেবেন।
+
+
+--- FILE: 21_BACKEND_ANALYSIS.md ---
+# 21 — Backend Analysis (৬টি Laravel কোডবেস) — সিদ্ধান্ত, স্কোর, গ্যাপ
+
+> **এটি `18` + `19` + `20`-এর সাথে ব্যাকএন্ড চ্যাটে দিন।**
+> **প্রশ্ন:** DarazPlay-স্টাইল SPA frontend-এর জন্য কোন backend base?
+> **উত্তর (প্রমাণভিত্তিক):** **`viperpro` (লোকাল মডিফাইড)** — Laravel 10 + Filament 3 + Vue SPA + JWT + multi-wallet + ১২ provider launch।
+> **পদ্ধতি:** read-only static inspection, DB dump parse, route/controller/model/migration পড়া। কোনো কিছু চালানো বা বদলানো হয়নি।
+> **নীতি:** প্রমাণ নেই → `ABSENT`/`UNKNOWN`। কোনো আর্কিটেকচার বানানো হয়নি।
+
+---
+
+## ০. তুলনায় থাকা কোডবেস
+
+| আইডি | নাম | ধরন | রুট |
+|---|---|---|---|
+| **A** | `viperpro` (লোকাল) | Laravel 10 + Vue SPA + JWT + Filament 3 | `D:\ALL_OLD_FILE__HEER\TODAY LARAGON BACKUP\laragon\www\viperpro` |
+| **B** | `ViperPro_Casino` (স্টক) | একই base, পুরোনো | `...\Viper_Pro_Download_12-12-26\ViperPro_Casino\codigo fonte` |
+| **C** | `goldsvet 11.5` | Laravel 8 + VanguardLTE shop/ATM + ১৩৯২ embedded গেম | `...\goldsvet-script-11.5-main` |
+| **D** | `hoe` | Laravel 8 + Blade + **আসল TBS2 sportsbook** | `...\hoe\html` |
+| **E** | `goldenx` | Laravel 7 + Blade + নিজস্ব mini-games | `...\Архив\golden-x-main` |
+| **F** | `ALMAZ` | Vue only — backend নেই | `...\ALMAZ` |
+
+---
+
+## ১. এক নজরে (সংখ্যাগুলো স্ক্রিপ্ট-গণনা, অনুমান নয়)
+
+| | A viper | B source | C goldsvet | D hoe | E goldenx | F almaz |
+|---|---|---|---|---|---|---|
+| Laravel / PHP | 10.10 / 8.1 | 10.10 / 8.1 | 8.x / 7.2 | 8.75 / 8.0 | 7.29 / 8.0 | — |
+| Routes | **77** | 72 | 387 | 91 | 176 | 0 |
+| Controllers | 32 | 68 | 74 | 7 | 34 | 0 |
+| Models | **42** | 39 | 4 Eloquent | 30 | 37 | 0 |
+| Migrations | **68** | 51 | **0** | 4 (skeleton) | 1 | 0 |
+| DB টেবিল (dump) | 101 | ~101 | 73 (`w_`) | 30 | 42 | 0 |
+| Auth | JWT + Sanctum | একই | session+JWT মিশ্র | session + 2FA | session | — |
+| Wallet | multi-balance | একই | shop/agent/ATM | একক `balance` | একক + demo | — |
+| Sportsbook | **stub only** | stub | নেই | **আসল TBS2** | নেই | নেই |
+| Admin | Filament 3 | Filament 3 | Blade+DT | Blade+DT | Blade | নেই |
+| License | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+
+---
+
+## ২. Hard gates (ফেল করলে base অযোগ্য)
+
+| Gate | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Laravel ≥10 / PHP ≥8.1 | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Migrations (schema reproducible) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Obfuscation/eval নেই | ✅ | ✅ | ❌ ionCube+eval | ✅ | ✅ | ✅ |
+| JSON API-first (SPA) | ✅ | ✅ | ❌ | ❌ | ❌ | — |
+| License যাচাইযোগ্য | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| **ফল** | **PASS** | **PASS** | FAIL | FAIL | FAIL | FAIL |
+
+> **License**: ছয়টিরই প্রমাণ নেই। **আইনত base করার আগে ক্রয়-রশিদ/লাইসেন্স কী অবশ্যই যাচাই করতে হবে।** নিচের সুপারিশ প্রযুক্তিগত।
+
+---
+
+## ৩. ১০০-পয়েন্ট স্কোর
+
+| # | ক্ষেত্র | ওজন | A | B | C | D | E | F |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| ১ | Auth + session | ৮ | ৪.৫ | ৪.৫ | ৩.৫ | ৩.০ | ২.৫ | ০ |
+| ২ | Wallet + ledger | ১২ | ৪.০ | ৪.০ | ৪.৫ | ৩.৫ | ৩.০ | ০ |
+| ৩ | Deposit | ১০ | ২.৫ | ২.৫ | ৩.০ | ৩.০ | ২.৫ | ০ |
+| ৪ | Withdraw + payout | ১০ | ৪.০ | ৩.৫ | ৪.০ | ৩.৫ | ৩.০ | ০ |
+| ৫ | KYC | ৬ | ২.৫ | ১.৫ | ৪.০ | ৩.০ | ২.০ | ০ |
+| ৬ | Game launch | ১২ | ৫.০ | ৫.০ | ৪.৫ | ৪.০ | ৩.৫ | ০ |
+| ৭ | Admin | ৮ | ৪.৫ | ৪.৫ | ৪.০ | ৩.০ | ৩.০ | ০ |
+| ৮ | CMS | ৮ | ৪.০ | ৪.০ | ৪.৫ | ৩.৫ | ৩.৫ | ০ |
+| ৯ | API quality | ৬ | ৪.০ | ৪.০ | ২.৫ | ১.৫ | ১.৫ | ০ |
+| ১০ | Queue/cron | ৬ | ৩.৫ | ৩.৫ | ৪.৫ | ২.৫ | ৩.০ | ০ |
+| ১১ | Tests | ৪ | ১.০ | ১.০ | ০.৫ | ০.৫ | ০.৫ | ০ |
+| ১২ | Code structure | ৬ | ৪.০ | ৪.০ | ২.০ | ১.৫ | ১.৫ | ১.০ |
+| ১৩ | i18n / বাংলা | ৪ | ৩.৫ | ৩.৫ | ৪.০ | ২.০ | ২.০ | ১.০ |
+| | **মোট /১০০** | | **৭৫.৮** | **৭৩.৬** | **৭৪.০** | **৫৮.৪** | **৫২.৬** | **২.০** |
+
+**পাঠ:** C-এর সংখ্যা উঁচু কারণ ফিচার বেশি — কিন্তু contract-fit কম এবং hard gate ফেল। A/B শীর্ষে (≤৫ নয়, তাই tiebreak লাগেনি); A = B-এর superset।
+
+---
+
+## ৪. প্রতিটি কোডবেস — এক প্যারা
+
+**A `viperpro` (base)** — একমাত্র SPA-ready: JWT API (`POST /api/login`, `/api/me`, `/api/profile/wallet`), multi-balance wallet (`balance`, `balance_withdrawal`, `balance_bonus`, `balance_deposit_rollover`), ১২ distribution + ১১ provider trait + webhook, Filament 3 (১৪ resource), ৬৮ migration, লোকালে যোগ হয়েছে OTP + `withdrawal_phone` + DigitoPay/SharkPay + Evergame/PlayGaming/Venix। **নেই:** আসল sportsbook, KYC document, বাংলাদেশি পেমেন্ট, winner board, ledger snapshot, idempotency।
+
+**B `ViperPro_Casino` (স্টক)** — একই কোডের পুরোনো সংস্করণ: ৫১ migration, ৭২ route, SuitPay/BsPay/Stripe, ১৩টি private Pragmatic-ক্লোন controller (copyright ঝুঁকি), KYC/OTP নেই। শুধু **diff ও upstream reference** হিসেবে রাখুন।
+
+**C `goldsvet 11.5`** — VanguardLTE multi-shop/agent/ATM প্ল্যাটফর্ম: ৩৮৭ route, ৭৩টি `w_` টেবিল, ১৩৯২ embedded PHP গেম, tournament/bonus/happy-hour শক্ত। কিন্তু Laravel 8 EOL, migration শূন্য, ionCube/eval obfuscation, player API নেই, embedded গেম copyright ঝুঁকি → **base নয়**। শুধু tournament/progress schema ধারণা নিন।
+
+**D `hoe`** — ছোট (৯১ route, ৭ controller) কিন্তু **একমাত্র আসল sportsbook**: `tbs2api.dark-a.com/API/openGame` + `changeHallConfig` + `getBalance/writeBet` callback, ৩০ টেবিল, KYC doc front/back (৫MB, admin approve), promo code, rank। একক `users.balance`, Blade, RUB hardcoded, signature verify নেই → **base নয়, কিন্তু sportsbook + KYC + promo-র সেরা রেফারেন্স**।
+
+**E `goldenx`** — Laravel 7 + নিজস্ব mini-games (Crash, Mines, Wheel, x100, Keno, Jackpot, Coin, Dice) provably-fair hash/salt সহ, `history_balances (balance_before/after)`, ForB2B slots aggregator, chat/support/tournament। KYC নেই, RUB hardcoded → **base নয়, mini-game + ledger-snapshot রেফারেন্স**।
+
+**F `ALMAZ`** — শুধু Vue SPA; ০ PHP/route/model/migration। Backend নেই → শুধু UI/i18n অনুপ্রেরণা।
+
+---
+
+## ৫. Contract (`18`) বনাম base — সৎ স্ট্যাটাস
+
+| Contract § | চাহিদা | A-তে আছে? | করণীয় |
+|---|---|---|---|
+| §৪ Auth | register/login/refresh/logout/me | ✅ JWT | `/api/v1` alias + envelope |
+| §৫ Wallet | multi-balance + ledger | ⚠️ multi আছে, snapshot নেই | `wallet_ledger` নতুন টেবিল |
+| §৬ Deposit | manual + auto + expiry | ⚠️ Pix mock | bKash/Nagad + manual trxId + expiry job |
+| §৭ Withdraw | gate + payout + refund | ✅ শক্ত gate | payout adapter; refund bug ঠিক |
+| §৮ KYC | NID + selfie + review | ❌ শুধু phone/email | `kyc_submissions` + Filament screen |
+| §৯–১১ Games | DB-driven launch | ✅ ১২ provider | `POST /api/games/{id}/launch` |
+| §১২ Sports | live sportsbook | ❌ stub event | D-এর TBS2 পোর্ট |
+| §১৩ CMS | promo/winner/VIP/referral | ⚠️ VIP/ref/banner আছে; winner নেই | `promotions`, `winner_boards` |
+| §১৪ Admin | approve + KYC + audit | ⚠️ approve আছে | KYC screen + audit log |
+| §১৫ Security | rate limit/audit/encrypt | ⚠️ 60/min আছে | OTP hardening, NID encrypt, `APP_DEBUG=false` |
+| §১৬ i18n | বাংলা | ❌ | bn locale + copy deck |
+
+**Endpoint gap:** ২৯টি contract endpoint-এর মধ্যে **REUSE ৪ · ADAPT ১২ · NEW ১৩**।
+
+---
+
+## ৬. যা পোর্ট হবে (কোড নয়, প্যাটার্ন — license যাচাই সাপেক্ষে)
+
+| উৎস | কী | গন্তব্য |
+|---|---|---|
+| D `hoe` | TBS2 client: `openGame`, `changeHallConfig`, `getBalance/writeBet` | `app/Services/Sportsbook/Tbs2Client.php` |
+| D `hoe` | KYC doc flow (front/back, ৫MB, approve/reject) | `kyc_submissions` + Filament |
+| D `hoe` | promo code + manual deposit token | `promo_codes`, `deposits.trx_id` |
+| E `goldenx` | `history_balances` snapshot প্যাটার্ন | `wallet_ledger.balance_before/after` |
+| E `goldenx` | mini-game ম্যাথ (Crash/Mines/Wheel/x100/Keno) | phase 2 module |
+| C `goldsvet` | tournament/progress/happy-hour schema ধারণা | `tournaments`, `vip_progress` |
+
+**নতুন লিখতে হবে:** bKash/Nagad deposit+withdraw adapter, manual deposit + unique trxId, KYC v2 (NID+selfie+encrypt), winner board + promotions API, `/api/v1` envelope + OpenAPI, idempotency, বাংলা locale।
+
+---
+
+## ৭. DB যোগ (পুরোনো কলাম rename/drop **নয়**)
+
+```sql
+wallet_ledger(id,user_id,wallet_id,direction,amount,balance_before,balance_after,
+              reference_type,reference_id,description,idempotency_key UNIQUE,created_at)
+
+kyc_submissions(id,user_id,full_name,dob,nid_number_encrypted,doc_front,doc_back,selfie,
+                status enum('pending','approved','rejected'),reject_reason,reviewed_by,reviewed_at,...)
+
+promotions(id,title_bn,type,art,terms,start_at,end_at,status,sort)
+winner_boards(id,title_bn,period,starts_at,ends_at,status)
+winner_entries(id,board_id,rank,user_label,score,prize,avatar)
+referral_earnings(id,user_id,from_user_id,level,amount,status)
+audit_logs(id,actor_id,action,subject_type,subject_id,meta_json,ip,created_at)
+
+sports_providers(id,code,name,base_url,hall_id,hall_key,status)
+sports_events(id,provider_id,external_id,sport,league,home,away,starts_at,status)
+sports_markets(id,event_id,name,odds,status)
+sports_bets(id,user_id,event_id,market_id,stake,odds,status,payout,external_bet_id UNIQUE,settled_at)
+```
+
+কলাম যোগ: `users(username,phone,currency,status,referred_by)`, `deposits(method,channel,bonus,payable_amount,sender_number,trx_id,expires_at,approved_by,approved_at)`, `withdrawals(method,phone,note,gateway_txn_id,approved_by,approved_at)`, `wallet_changes(balance_before,balance_after,reference_type,reference_id,idempotency_key)`।
+
+**নিয়ম:** `status` tinyint-ই রাখুন; enum-এ বদলাবেন না — নতুন `status_code` কলাম + অ্যাডাপ্টার mapping।
+
+---
+
+## ৮. Wallet mutation নিয়ম (সব payout/deposit/bet-এ একই)
+
+```php
+DB::transaction(function () {
+    if (Ledger::where('idempotency_key',$key)->exists()) return $wallet; // replay-safe
+    $wallet = Wallet::whereUserId($uid)->lockForUpdate()->firstOrFail();
+    if (bccomp((string)$wallet->balance, $amount, 2) < 0) throw new InsufficientBalance();
+    $before = $wallet->balance;
+    $wallet->decrement('balance', $amount);
+    Ledger::create([... 'balance_before'=>$before, 'balance_after'=>$wallet->balance,
+                    'idempotency_key'=>$key]);
+});
+```
+- টাকা সবসময় **string decimal**, float নয়।
+- Deposit approve → ঠিক একবার credit (`deposit:{id}` key)।
+- Withdraw reject → **যে wallet থেকে কাটা হয়েছে সেটাতেই** ফেরত (বর্তমান bug)।
+
+---
+
+## ৯. ধাপ (≈৩৪ দিন, ১ ডেভ)
+
+| Phase | কাজ | Acceptance |
+|---|---|---|
+| ০ | License + base freeze (lock/dump/tag) | `migrate:fresh --seed` চলে |
+| ১ | `/api/v1` + envelope + OpenAPI | §৪–৬ পাস |
+| ২ | Ledger v2 + idempotency | negative balance অসম্ভব; replay-safe |
+| ৩ | Deposit (manual + adapter + expiry) | approve একবারই credit |
+| ৪ | Withdraw gate + payout + refund | KYC/phone ছাড়া block |
+| ৫ | KYC upload + Filament review | approve → withdraw খোলে |
+| ৬ | promotions/winners/VIP/referral API | frontend `/promotion`,`/vip`,`/referral` চলে |
+| ৭ | Sportsbook TBS2 launch + callback | bet/win ব্যালান্স মেলে |
+| ৮ | বাংলা locale + seed | copy deck মিলে |
+| ৯ | Hardening (rate limit, encrypt, load) | acceptance checklist পাস |
+
+---
+
+## ১০. সবচেয়ে বড় ঝুঁকি
+
+| ঝুঁকি | প্রভাব | প্রশমন |
+|---|---|---|
+| **License unverified (সব ৬টি)** | আইনি | ক্রয়-রশিদ/কী যাচাই; না থাকলে Laravel 11 greenfield + শুধু schema/flow |
+| Pix/OTP mock প্রোডাকশনে | আর্থিক/নিরাপত্তা | mock code মুছুন; `APP_ENV=production` |
+| Idempotency নেই | double credit | unique key + `lockForUpdate` |
+| TBS2 ডোমেইন বন্ধ | sports feature | provider interface + বিকল্প aggregator |
+| Embedded/clone গেম | copyright | কোনো clone রাখবেন না; licensed aggregator |
+| বাংলা locale নেই | UX | `lang/bn` + copy deck |
+
+---
+
+## ১১. Gemini-কে দেওয়ার নির্দেশ (এই ফাইল পড়ার পর)
+
+```text
+Read 18_BACKEND_INTEGRATION_CONTRACT.md, 19_BACKEND_COMPARISON_TEMPLATE.md,
+and this file (21_BACKEND_ANALYSIS.md).
+
+The base has ALREADY been selected with evidence: viperpro (local modified).
+Do not re-litigate the choice and do not invent features.
+
+Your job now:
+1) Confirm the endpoint gap table in §৫ against 18's endpoint map.
+2) Produce the DB migration order for §৭ (new tables first, then columns).
+3) Implement ONE slice: GET /api/auth/me, GET /api/wallet,
+   GET /api/deposit/methods, POST /api/deposit, POST /api/withdraw —
+   with the envelope from 18, decimal strings, DB::transaction + lockForUpdate,
+   Idempotency-Key, and feature tests.
+4) Mark anything you cannot verify as ABSENT/UNKNOWN. Never hardcode an
+   aggregator domain or a payment secret.
+
+Stop after the slice. No unrelated refactors.
+```
+
+---
+
+## ১২. প্রমাণ (কোথায় কী পাবেন)
+
+| দাবি | ফাইল |
+|---|---|
+| A: ৭৭ route / ৬৮ migration / ৪২ model | `backend_analysis/viperpro-recommended.{json,md}` |
+| A-এর auth/wallet/withdraw/providers | `01_viperpro_recommended.md` §৪–§৭ |
+| B-এর diff | `05_viperpro_source.md` §৩ |
+| C: ৭৩ `w_` টেবিল / ১৩৯২ গেম | `02_goldsvet_11_5.md`, `addons/database.sql` |
+| D: TBS2 sportsbook | `03_hoe.md` §৫, `PageController@sport` |
+| E: mini-games / ৪২ টেবিল | `04_goldenx.md`, `goldenx_baza.sql` |
+| F: backend অনুপস্থিত | `06_almaz_frontend.md` |
+| পূর্ণ তুলনা / গ্যাপ | `backend_analysis/COMPARISON.md`, `GAP_PLAN.md` |
+
+
+--- FILE: 19_BACKEND_COMPARISON_TEMPLATE.md (FILLED) ---
+# 19 — Backend Comparison — **ভরা ফর্ম** (৬টি কোডবেস)
+
+> এটি মূল টেমপ্লেটের ভরা সংস্করণ। পূর্ণ বিশ্লেষণ: `backend_analysis/COMPARISON.md`; প্রতিটির বিস্তারিত: `backend_analysis/01…06_*.md`।
+> **স্ক্রিপ্ট:** A = `viperpro` লোকাল · B = `ViperPro_Casino` স্টক · C = `goldsvet 11.5` · D = `hoe` · E = `goldenx` · F = `ALMAZ` (Vue only)।
+
+---
+
+## ০. স্ক্রিপ্ট পরিচিতি
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| নাম / ফোল্ডার | `viperpro` (লোকাল) | `ViperPro_Casino` | `goldsvet-script-11.5-main` | `hoe/html` | `golden-x-main` | `ALMAZ` |
+| সোর্স | Loki/লোকাল মডিফাইড | কমার্শিয়াল ডাউনলোড | কমার্শিয়াল (VanguardLTE) | প্রিমিয়াম স্ক্রিপ্ট | প্রিমিয়াম স্ক্রিপ্ট | ডেমো/এজেন্সি ফ্রন্টএন্ড |
+| Laravel | 10.10 | 10.10 | 8.x | 8.75 | 7.29 | — |
+| PHP | 8.1 | 8.1 | 7.2 | 7.3–8.0 | 7.2.5–8.0 | — |
+| শেষ আপডেট (migration) | 2026-06 | 2024-03 | অজানা | অজানা | অজানা | — |
+| লাইসেন্স | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
+| ডেমো URL | লোকাল `viperpro.test` | `viperpro.cloud` | নেই | `hoecasino1.com` (কোডে) | `friends-casino36.com` (ফ্রন্টএন্ড) | — |
+| মূল উদ্দেশ্য | Brazil Pix casino SPA | একই, পুরোনো | shop/ATM/agent casino | RU casino + sports | RU casino + mini-games | UI only |
+| Routes / Models / Migrations | 77 / 42 / 68 | 72 / 39 / 51 | 387 / 4 Eloquent / 0 | 91 / 30 / 4 | 176 / 37 / 1 | 0 / 0 / 0 |
+| SQL tables | 101 (dump) | ~101 | 73 (`w_`) | 30 (dump) | 42 (dump) | 0 |
+
+---
+
+## ১. দ্রুত স্কোরকার্ড (০–৫)
+
+| # | ক্ষেত্র | ওজন | A | B | C | D | E | F |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Auth + session | 8 | 4.5 | 4.5 | 3.5 | 3.0 | 2.5 | 0 |
+| 2 | Wallet + ledger | 12 | 4.0 | 4.0 | 4.5 | 3.5 | 3.0 | 0 |
+| 3 | Deposit | 10 | 2.5 | 2.5 | 3.0 | 3.0 | 2.5 | 0 |
+| 4 | Withdraw + payout | 10 | 4.0 | 3.5 | 4.0 | 3.5 | 3.0 | 0 |
+| 5 | KYC | 6 | 2.5 | 1.5 | 4.0 | 3.0 | 2.0 | 0 |
+| 6 | Game launch | 12 | 5.0 | 5.0 | 4.5 | 4.0 | 3.5 | 0 |
+| 7 | Admin | 8 | 4.5 | 4.5 | 4.0 | 3.0 | 3.0 | 0 |
+| 8 | CMS | 8 | 4.0 | 4.0 | 4.5 | 3.5 | 3.5 | 0 |
+| 9 | API quality | 6 | 4.0 | 4.0 | 2.5 | 1.5 | 1.5 | 0 |
+| 10 | Queue/cron | 6 | 3.5 | 3.5 | 4.5 | 2.5 | 3.0 | 0 |
+| 11 | Tests | 4 | 1.0 | 1.0 | 0.5 | 0.5 | 0.5 | 0 |
+| 12 | Code structure | 6 | 4.0 | 4.0 | 2.0 | 1.5 | 1.5 | 1.0 |
+| 13 | i18n / বাংলা | 4 | 3.5 | 3.5 | 4.0 | 2.0 | 2.0 | 1.0 |
+| **মোট** | | **100** | **75.8** | **73.6** | **74.0** | **58.4** | **52.6** | **2.0** |
+
+**সিদ্ধান্ত:** A/B/C কাছাকাছি; hard gate + ledger + launch tiebreak → **A**। C hard gate FAIL। D/E/F base নয়।
+
+---
+
+## ২. Auth ও ইউজার
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Driver | JWT + Sanctum | JWT + Sanctum | session + JWT (mixed) | session + Sanctum | session (UI) | — |
+| SPA cookie | Bearer JWT | Bearer | না | না | না | — |
+| 2FA/OTP | email+WhatsApp OTP (mock) | নেই | Google2FA | Google2FA | নেই | UI only |
+| Registration | name/email/password + inviter | একই | email/username | username/email | email/username | UI |
+| Referral at signup | ✅ `inviter` | ✅ | ✅ `inviter_id` | ✅ | ✅ `ref_id` | — |
+| Password reset | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Session fixation | JWT stateless | ✅ | session | session | session | — |
+| Login rate limit | 60/min (shared) | ✅ | নেই | নেই | নেই | — |
+| Roles/permissions | Spatie | Spatie | `laravel-roles` | `is_admin` | `admin` | — |
+| User status | ❌ (banned dropped) | ❌ | ✅ ban/block | ✅ `is_ban` | ✅ `ban` | — |
+
+---
+
+## ৩. Wallet ও ledger
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Wallet type | main+withdrawal+bonus+demo | একই | user + shop/bank | single `users.balance` | single + demo | — |
+| Ledger table | `wallet_changes` (snapshot নেই) | একই | `w_statistics/activity` | `wager`, `games` | `history_balances` (before/after) | — |
+| Derive balance | না | না | না | না | না | — |
+| Negative constraint | কোডে চেক | কোডে | DB না | কোডে | কোডে | — |
+| Currency | multi (`currencies`) | ✅ | per shop | RUB hardcode | RUB hardcode | — |
+| Transaction ref | `payment_id`, `reference` | ✅ | `txn_id` | `token` | `transaction` | — |
+| Turnover/wagering | `balance_*_rollover` | ✅ | `w_progress` | `wager` table | `sum_to_withdraw` | — |
+| Bonus expiry | না | না | `w_happyhours` | codes expire | `time_promo` | — |
+| Manual adjustment | Filament Wallet | ✅ | ✅ backend | ✅ `sendBalance` | ✅ admin | — |
+| Reconciliation job | না | না | schedule | না | না | — |
+
+**প্রমাণ:** `create_wallets_table`, `Wallet.php`, `Core::DiscountBalance`, `w_users.balance`, `hoe.sql:users/wager`, `goldenx_baza.sql:history_balances`।
+
+---
+
+## ৪. Deposit
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Methods | Pix (mock) | SuitPay/BsPay/Stripe | crypto/SMS/bank/credit | FreeKassa/Qiwi/YooMoney/… | FreeKassa/Payeer/… | — |
+| Channel config | `gateways` + `settings` | ✅ | `w_payment_settings` | `systems` | `system_dep` | — |
+| Manual proof (trxId) | ❌ | ❌ | আংশিক | ✅ `token` | ✅ `transaction` | — |
+| Auto gateway/webhook | ✅ (mock) | ✅ | ✅ | ✅ | ✅ | — |
+| Min/max config | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Bonus % | ✅ initial_bonus | ✅ | ✅ welcome/SMS | ✅ codes | ✅ dep_promo | — |
+| Expiry minutes | ❌ | ❌ | আংশিক | না | না | — |
+| Pending limit | ❌ | ❌ | না | না | না | — |
+| Admin approve | Filament | ✅ | ✅ | ✅ | ✅ | — |
+| Idempotent credit | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+| Duplicate trxId | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+
+> **কোনোটিতেই বাংলাদেশি গেটওয়ে বা idempotency নেই** — নতুন করে লিখতে হবে।
+
+---
+
+## ৫. Withdraw
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Min/max | `settings` | ✅ | ✅ | ✅ | ✅ | — |
+| KYC gate | name+email+phone (doc নেই) | name/email | phone/SMS | doc pending? | না | — |
+| Phone verification | ✅ OTP (mock) | ❌ | ✅ SMS | ✅ | ❌ | — |
+| Max phone numbers | 1 (unique) | — | 1 | 1 | 0 | — |
+| Payout API | ❌ manual/admin | SuitPay | ❌ ATM/cashier | ❌ manual | ❌ manual | — |
+| Manual payout | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Pending lock | balance decrement | ✅ | ✅ | ✅ | ✅ | — |
+| Reject → refund | ✅ (ভুল wallet হতে পারে) | ✅ | ✅ | ✅ | ✅ | — |
+| Admin note | ❌ | ❌ | ✅ activity | ✅ reason | ❌ | — |
+| Fee/commission | ❌ | ❌ | ✅ | ✅ `com` | ✅ `comm_percent` | — |
+
+---
+
+## ৬. KYC
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Fields | name, email, phone | name/email | phone, SMS | name, surname, dob, gender, country, city | email only | — |
+| File types/size | ❌ | ❌ | ❌ | jpeg/jpg/png ≤5MB | ❌ | — |
+| Status flow | phone verify only | — | phone verified | pending→approved/rejected(delete) | email verified | — |
+| Admin review UI | ❌ | ❌ | SMS/verification | ✅ Blade table | ❌ | — |
+| Rejection reason | ❌ | ❌ | ❌ | ❌ (delete) | ❌ | — |
+| Encryption at rest | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+| Third-party | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+
+> **D (hoe)** সবচেয়ে ভালো KYC রেফারেন্স; selfie/encryption/reason যোগ করতে হবে।
+
+---
+
+## ৭. Game aggregator
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Providers | 12 distribution | একই (কিছু কম) | 1392 embedded | TBS2 | ForB2B | — |
+| Launch endpoint | trait → SPA | ✅ | `GamesController@go` | `PageController@sport` | `SlotsController@game` | — |
+| Token generation | `MakeToken/DecToken` + provider API | ✅ | না (PHP game) | TBS2 `openGame` | `api_token` | — |
+| Token expiry | provider-নির্ভর | ✅ | — | `game_token_date` | `game_token_date` | — |
+| Demo mode | ✅ | ✅ | ✅ (demo01 user) | ✅ `demo=0/1` | ✅ `-demo` | — |
+| Callback/postback | ✅ ৭ route | ✅ | local game | ✅ `/slots/callback` | ✅ `/callback` | — |
+| Balance sync | webhook → wallet | ✅ | local | callback → `users.balance` | callback | — |
+| Error handling | ⚠️ generic | ⚠️ | ⚠️ | ⚠️ | ⚠️ | — |
+| Game list sync | ১২ command | ✅ | file folders | `Slots::parseSlots` | API | — |
+| Thumbnail | provider/cover | ✅ | local jpg | TBS2 cdn | ForB2B icons | — |
+
+**Hardcoded domain:** C `login.loc`/`grandxmega`; D `tbs2api.dark-a.com`; E `int.apiforb2b.com`; A/B endpoint DB-driven (ভালো)।
+
+---
+
+## ৮. Admin panel
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Framework | Filament 3 | Filament 3 | Blade+DataTables | Blade+DataTables | Blade | — |
+| Deposit approve | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Withdraw approve | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| KYC review | ❌ | ❌ | SMS | ✅ | ❌ | — |
+| User management | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Game/provider CRUD | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Promotion/banner | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Winner board | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+| VIP/referral config | ✅ | ✅ | ✅ | ✅ | আংশিক | — |
+| Reports/export | ✅ basic | ✅ | ✅ | ✅ | ✅ | — |
+| Roles/permissions | Spatie | ✅ | ✅ | `is_admin` | `admin` | — |
+| Audit log | ❌ | ❌ | `w_user_activity` | ❌ | ❌ | — |
+
+---
+
+## ৯. CMS / marketing
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Promotion categories | আংশিক | আংশিক | ✅ | ✅ | ✅ | UI |
+| Winner board periods | ❌ (spin winners only) | ❌ | ❌ | ❌ | ❌ | UI |
+| VIP levels/benefits | ✅ `vips/vip_users` | ✅ | `w_progress` | `ranks` | ❌ | UI |
+| Referral multi-level | ✅ ৩ লেভেল | ✅ | ✅ `w_rewards` | ১ লেভেল | ১ লেভেল | UI |
+| Commission config | CPA/revshare | ✅ | ✅ | `ref_%` | `ref_coeff` | — |
+| Banner scheduling | ❌ | ❌ | ✅ | আংশিক | আংশিক | — |
+| Bengali | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Multi-brand/theme | ✅ `custom_layouts` | ✅ | ✅ per shop | ❌ | `theme` | UI |
+| SEO fields | আংশিক | ✅ | ✅ | ✅ | ✅ `meta_tags` | — |
+
+---
+
+## ১০. API quality
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| `/api` routes | ✅ 46 | ✅ | ✅ agent API | ❌ (Blade POST) | ❌ | — |
+| Consistent envelope | ❌ | ❌ | আংশিক | ❌ | ❌ | — |
+| Pagination | Laravel | ✅ | DataTables | DataTables | custom | — |
+| Validation messages | মিশ্র ভাষা | ✅ | ✅ | রুশ | রুশ | — |
+| Error codes | HTTP only | ✅ | আংশিক | ❌ | ❌ | — |
+| OpenAPI | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+| Versioning | ❌ | ❌ | `V2` fragment | ❌ | ❌ | — |
+| CORS | default | ✅ | ✅ | не | ❌ | — |
+| Rate limiting | 60/min | ✅ | ❌ | ❌ | ❌ | — |
+
+---
+
+## ১১. Queue / cron / ops
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Queue driver | sync (default) | sync | redis/db | sync | sync | — |
+| Deposit expiry job | ❌ | ❌ | ✅ bank decrease | ❌ | ❌ | — |
+| Payout retry | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+| Provider reconciliation | ❌ | ❌ | ✅ securities | ❌ | ❌ | — |
+| Schedule entries | 1 | 1 | 22 | 2 (১টি comment) | 2 | — |
+| Failed job handling | ✅ table | ✅ | ✅ | ✅ | ✅ | — |
+| Logging/monitoring | stack | ✅ | debugbar | stack | stack | — |
+| Backup | ❌ | ❌ | spatie/db-dumper | ❌ | ❌ | — |
+| Docker/deploy | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+
+---
+
+## ১২. Code health
+
+| প্রশ্ন | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| PSR-12/Pint | ✅ Pint | ✅ | ❌ | ❌ | ❌ | ✅ (Vue) |
+| Service/Repository | আংশিক trait/helper | ✅ | ❌ | ❌ | ❌ | — |
+| Fat controllers | মাঝারি | ✅ | মাঝারি | ✅ (Admin 70+) | ✅ (Admin 60+) | — |
+| Tests | skeleton | skeleton | skeleton | skeleton | skeleton | ❌ |
+| PHPStan | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+| Composer audit | চালানো হয়নি | — | — | — | — | — |
+| N+1 risk | মাঝারি | ✅ | মাঝারি | বেশি | বেশি | — |
+| Hardcoded secrets | ৬ (Vue) | ✅ | ১ README | ১ 2FA | ২ | ০ |
+| `.env.example` | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+
+---
+
+## ১৩. ঝুঁকি ও লাল পতাকা
+
+| লাল পতাকা | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| পাসওয়ার্ড hash নয় | ❌ | ❌ | ❌ | ❌ | ❌ | — |
+| raw SQL/unsanitized | ❌ | ❌ | আংশিক | ❌ | ❌ | — |
+| hardcoded API key/domain | আংশিক | আংশিক | ✅ | ✅ | ✅ | — |
+| ledger ছাড়া balance update | ✅ (সব) | ✅ | ✅ | ✅ | ✅ | — |
+| client-side balance trust | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| license ছাড়া premium | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| obfuscated/encoded PHP | আংশিক (base64) | আংশিক | ✅ ionCube/eval | ❌ | ❌ | ❌ |
+| missing migrations | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| nulled/pirated | অজানা | অজানা | অজানা | অজানা | অজানা | অজানা |
+
+---
+
+## ১৪. চূড়ান্ত সিদ্ধান্ত ম্যাট্রিক্স
+
+| প্রশ্ন | উত্তর |
+|---|---|
+| Base স্ক্রিপ্ট | **A — `viperpro` (লোকাল মডিফাইড)** |
+| কেন | একমাত্র SPA-ready JWT API + multi-wallet + 12 provider launch + Filament admin + 68 migration; KYC/phone + Pix লোকালে যোগ করা |
+| কোন ৩টি মডিউল অন্য স্ক্রিপ্ট থেকে | ১) **sportsbook** ← D `hoe` (TBS2) · ২) **KYC document + promo code** ← D · ৩) **mini-games + balance history** ← E `goldenx` |
+| কোন মডিউল নতুন লিখতে হবে | bKash/Nagad deposit/withdraw adapter, KYC v2 (NID+selfie+encrypt), winner board, `/api/v1` envelope, idempotency, বাংলা locale |
+| সবচেয়ে বড় ঝুঁকি | **License unverified** + Pix/OTP mock প্রোডাকশনে যাওয়া |
+| আনুমানিক কাজ | ~৩৪ দিন (১ ডেভ), ~২০–২৪ দিন (২ ডেভ) |
+| প্রথম ৩টি ধাপ | license যাচাই → base freeze (lock/dump/tag) → auth+wallet+games contract spike |
+
+---
+
+## ১৫. Migration plan (base বাছার পরে)
+
+1. **Base freeze** — `composer.lock`, `sql/viperpro.1.6.1.sql`, `.env.example`, tag `base-2026-12-12`।
+2. **Contract gap** — `GAP_PLAN.md` §১ (৪ REUSE / ১২ ADAPT / ১৩ NEW)।
+3. **DB merge** — নতুন টেবিল/কলাম শুধু যোগ; backfill `wallet_changes` → `wallet_ledger`।
+4. **Adapter layer** — `app/Services/Frontend/*` + `app/Services/Sportsbook/*` + consistent envelope।
+5. **Seed** — ৯ ক্যাটাগরি, providers, games, promotions, winners, VIP, referral।
+6. **Admin** — deposit/withdraw approve → KYC review → audit log।
+7. **Game launch** — provider sandbox → token → iframe; `503 GAME_UNAVAILABLE`।
+8. **Security** — rate limit, OTP hardening, NID encryption, `APP_DEBUG=false`।
+9. **Load test** — 100 concurrent deposit/withdraw; negative balance check; callback replay।
+10. **Cutover** — queue worker, cron, backup, DNS।
+
+
+--- FILE: 20_BACKEND_GEMINI_PROMPT.md ---
+# 20 — Backend Gemini Prompt (৩–৪টি Laravel স্ক্রিপ্ট তুলনা + নির্বাচন)
+
+> **কখন ব্যবহার:** যখন আপনার ৩–৪টি Laravel স্ক্রিপ্টের কোড/ডক একসাথে দেবেন।
+> **কী হবে:** Gemini প্রতিটি স্ক্রিপ্ট ইনভেন্টরি করবে → `18`-এর কনট্র্যাক্টের সাথে মিলাবে → স্কোর দেবে → **একটি base** বেছে নেবে → বাকিগুলো থেকে কী পোর্ট করবে তার প্ল্যান দেবে।
+>
+> **গুরুত্বপূর্ণ:** একবারে "সব merge করে দাও" বলবেন না। নিচের ৪টি ধাপে করুন।
+
+---
+
+## ০ক. ফলাফল ইতিমধ্যে পাওয়া গেছে (২০২৬-১২-১২)
+
+৬টি কোডবেস read-only ইনভেন্টরি + DB dump parse করে সিদ্ধান্ত নেওয়া হয়েছে:
+
+| | কোডবেস | স্কোর /১০০ | রায় |
+|---|---|---:|---|
+| **A** | `viperpro` (লোকাল মডিফাইড) | **৭৫.৮** | ✅ **BASE** (hard gate PASS) |
+| B | `ViperPro_Casino` (স্টক) | ৭৩.৬ | diff reference |
+| C | `goldsvet 11.5` | ৭৪.০ | ❌ gate FAIL (L8, no migrations, obfuscated) |
+| D | `hoe` | ৫৮.৪ | sportsbook/KYC/promo রেফারেন্স |
+| E | `goldenx` | ৫২.৬ | mini-game/ledger-snapshot রেফারেন্স |
+| F | `ALMAZ` | ২.০ | backend নেই (Vue only) |
+
+**সিদ্ধান্ত:** base = **A `viperpro`**; পোর্ট = D (TBS2 sportsbook + KYC + promo), E (mini-games + balance history), C (tournament schema ধারণা)।
+**পূর্ণ বিবরণ:** `21_BACKEND_ANALYSIS.md` + `backend_analysis/{01…06,COMPARISON,GAP_PLAN}.md`।
+
+> **তাই:** নিচের মেসেজ ১–২ (inventory + scoring) এখন **শুধু যাচাইয়ের জন্য** — নতুন করে সিদ্ধান্ত নেওয়ার জন্য নয়। সরাসরি **মেসেজ ৩ (gap/port)** বা **মেসেজ ৪ (first slice)** দিয়ে শুরু করতে পারেন।
+> **একমাত্র খোলা শর্ত:** license যাচাই — প্রমাণ না থাকলে কোনো কোডই base করা যাবে না।
+
+---
+
+## ০. আগে যা সংগ্রহ করবেন
+
+প্রতিটি স্ক্রিপ্টের জন্য:
+
+- [ ] পুরো সোর্স ZIP (vendor/ বাদে)
+- [ ] `composer.json` + `composer.lock`
+- [ ] `.env.example` (আসল secret **মুছে**)
+- [ ] `php artisan route:list --json` আউটপুট
+- [ ] DB schema (`schema.sql` বা migrations)
+- [ ] `README` / ইনস্টল ডক
+- [ ] অ্যাডমিন প্যানেলের ৫–১০টি স্ক্রিনশট
+- [ ] লাইসেন্স/ক্রয়ের প্রমাণ (থাকলে)
+- [ ] কোনটা নিজে বানানো, কোনটা কেনা — এক লাইনে
+
+> একসাথে ৪টি ZIP আপলোড করা কষ্ট হলে: প্রথমে শুধু `composer.json` + `routes.json` + `schema.sql` + README দিন। ওখান থেকেই ৮০% তুলনা হয়ে যাবে।
+
+---
+
+## ১. মেসেজ ১ — ইনভেন্টরি (কোনো সিদ্ধান্ত নয়)
+
+```text
+You are a senior Laravel architect. I will give you 3–4 Laravel codebases
+for the same product (a Bangladeshi online casino/sportsbook).
+
+STEP 1 — INVENTORY ONLY. Do not choose a winner yet. Do not write code.
+
+For EACH codebase output a table:
+- Laravel/PHP version
+- auth driver (Sanctum / Passport / JWT / custom)
+- wallet model (single / main+bonus / multi) and whether a ledger exists
+- deposit: manual proof, auto gateway, webhook, expiry, admin approval
+- withdraw: limits, KYC gate, payout API, admin approval, refund-on-reject
+- KYC: fields, file rules, status flow
+- game aggregator: providers, launch endpoint, token, callback, demo mode
+- admin panel stack + modules
+- CMS: promotion / winner / VIP / referral modules
+- queue + scheduler jobs
+- API: /api routes, envelope, pagination, versioning
+- tests present?
+- red flags: plaintext passwords, raw SQL, hardcoded secrets/domains,
+  missing migrations, obfuscated code, nulled/pirated license
+
+Cite evidence as file paths (e.g. app/Services/WalletService.php).
+If something is absent, write "ABSENT". If unclear, write "UNKNOWN".
+Never guess.
+
+Output one section per codebase, then a short "unknowns to verify" list.
+Stop. Do not proceed to scoring.
+```
+
+---
+
+## ২. মেসেজ ২ — স্কোর ও base নির্বাচন
+
+```text
+STEP 2 — SCORE AND SELECT.
+
+Use the 100-point rubric from 19_BACKEND_COMPARISON_TEMPLATE.md
+(weights: auth 8, ledger 12, deposit 10, withdraw 10, KYC 6,
+game launch 12, admin 8, CMS 8, API 6, queue 6, tests 4,
+maintainability 6, i18n 4).
+
+Rules:
+- A codebase with no ledger cannot be the base.
+- A nulled/pirated codebase cannot be the base (architecture ideas only).
+- If the top two are within 5 points, the one with the better
+  wallet ledger + game launch wins.
+- Do not average away a critical failure.
+
+Output:
+1) score table (A/B/C/D, total /100)
+2) one-paragraph justification per codebase
+3) BASE = <letter>, with 3 reasons
+4) top 5 risks of the base
+5) what the base is missing vs 18_BACKEND_INTEGRATION_CONTRACT.md
+Stop. Do not write migration code yet.
+```
+
+---
+
+## ৩. মেসেজ ৩ — গ্যাপ + পোর্ট প্ল্যান
+
+```text
+STEP 3 — GAP ANALYSIS AND PORT PLAN.
+
+Compare the BASE against 18_BACKEND_INTEGRATION_CONTRACT.md.
+
+Produce:
+A. Endpoint gap table: contract endpoint | base route (or ABSENT) | action
+   (reuse / adapt / build new)
+B. DB gap table: contract table | base table | action
+C. Module port table: module | from codebase (A/B/C/D) | why | risk
+   (only port code that is license-safe)
+D. Build-new list with rough effort (S/M/L)
+E. Ordered migration plan (max 12 steps), each with a verification command
+F. Data migration notes (users, wallets, ledger, pending deposits/withdrawals)
+
+Rules:
+- Never rename/drop existing production columns; add new ones.
+- Never merge two auth systems; keep the base auth.
+- Never copy a payment/game module without its config contract.
+- Flag every place where the frontend contract must adapt instead.
+
+Stop after the plan. Do not output code.
+```
+
+---
+
+## ৪. মেসেজ ৪ — অ্যাডাপ্টার কোড (প্রথম স্লাইস)
+
+```text
+STEP 4 — IMPLEMENT THE FIRST SLICE ONLY.
+
+Implement the adapter for:
+- GET  /api/auth/me
+- GET  /api/wallet
+- GET  /api/deposit/methods
+- POST /api/deposit
+- POST /api/withdraw
+
+Constraints:
+- Laravel 10/11 style, FormRequest validation, Service class, API Resource.
+- Response envelope exactly as 18_BACKEND_INTEGRATION_CONTRACT.md.
+- Money as decimal strings, never floats.
+- DB transaction + lockForUpdate for wallet mutations.
+- Idempotency-Key support for POST.
+- Feature tests for: success, validation error, insufficient balance,
+  duplicate idempotency key.
+- Do not touch unrelated modules.
+
+Output complete files with paths. No ellipsis. Then a short test command list.
+Stop.
+```
+
+---
+
+## ৫. মেসেজ ৫ — যাচাই
+
+```text
+STEP 5 — REVIEW.
+
+Run/describe:
+- php artisan route:list --path=api
+- php artisan test
+- a 100-concurrent deposit/withdraw simulation (describe how)
+- negative-balance check
+- idempotency replay check
+
+Then output a table: contract item | status (PASS/FAIL/PARTIAL) | evidence.
+List only real failures and the smallest fix for each.
+```
+
+---
+
+## ৬. এক-প্যারাগ্রাফ প্রম্পট (দ্রুত শুরু)
+
+```text
+You are a senior Laravel architect. I am giving you 3–4 Laravel codebases for
+the same Bangladeshi casino/sportsbook product. First inventory each one
+(versions, auth, wallet+ledger, deposit, withdraw, KYC, game aggregator, admin,
+CMS, queue, API, tests, red flags) with file-path evidence. Then score them
+against the 100-point rubric in 19_BACKEND_COMPARISON_TEMPLATE.md, choose ONE
+base (no ledger or nulled code cannot be base), and give a gap + port plan
+against 18_BACKEND_INTEGRATION_CONTRACT.md. Do not merge code blindly, do not
+invent facts, write ABSENT/UNKNOWN where evidence is missing, and stop after
+the plan. We will implement one slice at a time.
+```
+
+---
+
+## ৭. Gemini-কে যা দিলে সবচেয়ে ভালো ফল
+
+| দিলে | কেন |
+|---|---|
+| `18_BACKEND_INTEGRATION_CONTRACT.md` | target shape |
+| `19_BACKEND_COMPARISON_TEMPLATE.md` | স্কোরিং ফর্ম |
+| `07_DATA/funds.json` | deposit/withdraw limits |
+| `07_DATA/footer.json` | CMS/settings চাহিদা |
+| `07_DATA/games.json` + `providers.json` | game module চাহিদা |
+| `05_COMPONENT_GEOMETRY.json` | কোন স্ক্রিন কোন API ব্যবহার করে |
+| `13_GAME_LAUNCH_URLS.md` | launch pattern (deferred) |
+
+> **দেবেন না:** আসল `.env`, API key, পাসওয়ার্ড, গ্রাহকের PII, পেমেন্ট প্রোভাইডারের secret। শুধু `.env.example` (redacted)।
+
+---
+
+## ৮. সিদ্ধান্তের পর কী হবে (এখন অবস্থা)
+
+1. ~~`backend_analysis/script-A.md` …~~ → **সম্পন্ন**: `01_viperpro_recommended.md` … `06_almaz_frontend.md`
+2. ~~`backend_analysis/COMPARISON.md`~~ → **সম্পন্ন** (স্কোর + সিদ্ধান্ত)
+3. ~~`backend_analysis/GAP_PLAN.md`~~ → **সম্পন্ন** (endpoint/DB/module gap)
+4. `backend_analysis/ADAPTER_PLAN.md` — এখন বাকি: `src/api` ↔ Laravel resource ম্যাপ
+5. তারপর কোড — এক স্লাইস করে, টেস্টসহ
+
+---
+
+## ৯. Hold তালিকা
+
+- ~~কোন স্ক্রিপ্ট base~~ → **নিষ্পত্তি: A `viperpro`** (প্রযুক্তিগতভাবে)
+- **License যাচাই** — ক্রয়-রশিদ/কী ছাড়া base কোড ব্যবহার করা যাবে না
+- **DB merge** — আসল production schema না দেখে নয় (লোকাল dump আছে, তবু backup নিন)
+- **payment/game credential** — আপনার কাছে নেই; sandbox key দরকার
+- **admin panel merge** — UI দেখে নয়
+- **আসল গেম URL** — deferred; aggregator domain hardcode নয়

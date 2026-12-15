@@ -1,0 +1,358 @@
+/* ============================================================
+   DarazPlay — Design Tokens (single source of truth)
+   Rule: components may ONLY use var(--…). No literal hex.
+   ============================================================ */
+
+:root {
+  /* ---------- Brand: DarazPlay (default) ---------- */
+  --bg-page: #DFDBDA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F4F2F1;
+  --bg-header: #147B44;
+  --bg-sidebar: #147B44;
+  --bg-elevated: #FFFFFF;
+  --nav-text: #FFFFFF;
+  --nav-text-muted: #CFE9DA;
+  --nav-hover: rgba(255, 255, 255, 0.08);
+  --nav-active-bar: #C9F45C;
+
+  --brand-primary: #147B44;
+  --brand-primary-deep: #0E6436;
+  --brand-primary-soft: #1E9E58;
+  --brand-accent: #FFD400;
+  --brand-accent-2: #C9F45C;
+  --brand-accent-ink: #1A1A1A;
+
+  --card-bg: #197E46;
+  --card-bg-alt: #FFFFFF;
+  --card-border: transparent;
+  --card-text: #FFFFFF;
+
+  --text-primary: #1A1A1A;
+  --text-secondary: #5A5A5A;
+  --text-muted: #8A8A8A;
+  --text-on-brand: #FFFFFF;
+  --text-on-card: #FFFFFF;
+
+  --cta: #147B44;
+  --cta-text: #FFFFFF;
+  --cta-hover: #0E6436;
+  --cta-gold: #F2C200;
+  --cta-gold-text: #1A1A1A;
+
+  --alert: #E23A3A;
+  --success: #1E9E58;
+  --warning: #F2A900;
+  --info: #6C63D9;
+
+  --input-bg: #FFFFFF;
+  --input-border: #DADADA;
+  --input-placeholder: #9A9A9A;
+  --input-focus: #147B44;
+  --input-error: #E23A3A;
+
+  --divider: #E6E3E1;
+  --overlay: rgba(0, 0, 0, 0.55);
+  --skeleton: #E9E6E4;
+  --skeleton-shine: #F6F4F3;
+
+  /* ---------- Layout geometry ---------- */
+  --header-h: 61px;
+  --header-h-tablet: 72px;
+  --header-h-mobile: 56px;
+  --sidebar-w: 63px;
+  --sidebar-w-expanded: 250px;
+  --container-w: 1200px;
+  --container-pad: 16px;
+  --bottom-bar-h: 60px;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+  --card-w: 193px;
+  --card-h: 156px;
+  --card-thumb-h: 115px;
+  --gap-grid: 12px;
+
+  /* ---------- Typography ---------- */
+  /* Load Assets/fonts/noto-sans-bengali/fonts.css BEFORE this file. */
+  --font-sans: "Noto Sans Bengali", "Helvetica Neue", "Hind Siliguri", Arial, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", sans-serif;
+  --font-ui: "Helvetica Neue", "Noto Sans Bengali", Arial, sans-serif;
+  --line-bn: 1.6;
+  --fs-10: 10px;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+  --fs-40: 40px;
+  --lh-tight: 1.2;
+  --lh-normal: 1.45;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Spacing ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.18);
+  --shadow-modal: 0 12px 40px rgba(0, 0, 0, 0.35);
+
+  /* ---------- Motion ---------- */
+  --t-fast: 120ms;
+  --t-base: 180ms;
+  --t-slow: 220ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- z-index ---------- */
+  --z-header: 100;
+  --z-sidebar: 90;
+  --z-bottom: 95;
+  --z-drawer: 900;
+  --z-modal: 1000;
+  --z-popup: 1100;
+  --z-chat: 1200;
+  --z-toast: 1300;
+  --z-loader: 9999;
+}
+
+/* ============================================================
+   THEME OVERRIDES — set data-theme on <html>
+   ============================================================ */
+
+/* TKBaazi — light canvas, green + gold */
+[data-theme="tkbaazi"] {
+  --bg-page: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F7F7F5;
+  --bg-header: #1E7B3C;
+  --bg-sidebar: #FFFFFF;
+  --nav-text: #111111;
+  --nav-text-muted: #6B6B6B;
+  --nav-hover: rgba(30, 123, 60, 0.08);
+  --nav-active-bar: #F0B429;
+  --brand-primary: #1E7B3C;
+  --brand-primary-deep: #155E2D;
+  --brand-accent: #F0B429;
+  --brand-accent-2: #FFE082;
+  --card-bg: #FFFFFF;
+  --card-bg-alt: #FFFFFF;
+  --card-border: #E6E6E6;
+  --card-text: #111111;
+  --text-primary: #111111;
+  --text-secondary: #5A5A5A;
+  --text-on-card: #111111;
+  --cta: #1E7B3C;
+  --cta-text: #FFFFFF;
+  --cta-hover: #155E2D;
+  --radius: 6px;
+}
+
+/* JoyWin88 — dark canvas, gold */
+[data-theme="joywin88"] {
+  --bg-page: #0D0D0D;
+  --bg-surface: #161616;
+  --bg-surface-alt: #1C1C1C;
+  --bg-header: #000000;
+  --bg-sidebar: #141414;
+  --nav-text: #D8D8D8;
+  --nav-text-muted: #9A9A9A;
+  --nav-hover: rgba(242, 194, 0, 0.12);
+  --nav-active-bar: #F2C200;
+  --brand-primary: #F2C200;
+  --brand-primary-deep: #B89400;
+  --brand-accent: #F5C542;
+  --brand-accent-2: #FFE680;
+  --card-bg: #1C1C1C;
+  --card-bg-alt: #1C1C1C;
+  --card-border: #2A2A2A;
+  --card-text: #EDEDED;
+  --text-primary: #EDEDED;
+  --text-secondary: #B5B5B5;
+  --text-muted: #9A9A9A;
+  --text-on-card: #EDEDED;
+  --cta: #F2C200;
+  --cta-text: #000000;
+  --cta-hover: #B89400;
+  --divider: #2A2A2A;
+  --input-bg: #1C1C1C;
+  --input-border: #333333;
+  --skeleton: #242424;
+  --skeleton-shine: #2E2E2E;
+  --radius: 8px;
+}
+
+/* BetVisa — dark canvas, neon yellow */
+[data-theme="betvisa"] {
+  --bg-page: #0A0A0A;
+  --bg-surface: #141414;
+  --bg-surface-alt: #181818;
+  --bg-header: #000000;
+  --bg-sidebar: #0F0F0F;
+  --nav-text: #EDEDED;
+  --nav-text-muted: #A0A0A0;
+  --nav-hover: rgba(255, 212, 0, 0.14);
+  --nav-active-bar: #FFD400;
+  --brand-primary: #FFD400;
+  --brand-primary-deep: #C9A800;
+  --brand-accent: #FFD400;
+  --brand-accent-2: #FFF200;
+  --card-bg: #181818;
+  --card-bg-alt: #181818;
+  --card-border: #2A2A2A;
+  --card-text: #F5F5F5;
+  --text-primary: #F5F5F5;
+  --text-secondary: #BDBDBD;
+  --text-muted: #A0A0A0;
+  --text-on-card: #F5F5F5;
+  --cta: #FFD400;
+  --cta-text: #000000;
+  --cta-hover: #C9A800;
+  --divider: #2A2A2A;
+  --input-bg: #181818;
+  --input-border: #333333;
+  --skeleton: #222222;
+  --skeleton-shine: #2C2C2C;
+  --radius: 8px;
+}
+
+/* Khelaghor — dark maroon, red */
+[data-theme="khelaghor"] {
+  --bg-page: #0B0B0B;
+  --bg-surface: #150C0C;
+  --bg-surface-alt: #1A1010;
+  --bg-header: #1A0606;
+  --bg-sidebar: #0A0A0A;
+  --nav-text: #F2F2F2;
+  --nav-text-muted: #B0A0A0;
+  --nav-hover: rgba(229, 57, 53, 0.14);
+  --nav-active-bar: #E53935;
+  --brand-primary: #E53935;
+  --brand-primary-deep: #B71C1C;
+  --brand-accent: #FF5252;
+  --brand-accent-2: #FF8A80;
+  --card-bg: #1A1010;
+  --card-bg-alt: #1A1010;
+  --card-border: #3A1414;
+  --card-text: #F5F5F5;
+  --text-primary: #F5F5F5;
+  --text-secondary: #C9B5B5;
+  --text-muted: #B0A0A0;
+  --text-on-card: #F5F5F5;
+  --cta: #E53935;
+  --cta-text: #FFFFFF;
+  --cta-hover: #B71C1C;
+  --divider: #3A1414;
+  --input-bg: #1A1010;
+  --input-border: #3A1414;
+  --skeleton: #241414;
+  --skeleton-shine: #2E1A1A;
+  --radius: 6px;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+html {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+body { background: var(--bg-page); min-height: 100dvh; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Utilities used by components
+   ============================================================ */
+.container-1200 { width: 100%; max-width: var(--container-w); margin-inline: auto; padding-inline: var(--container-pad); }
+.page-bg { background: var(--bg-page); }
+.surface { background: var(--bg-surface); }
+.text-muted { color: var(--text-muted); }
+.divider { border-top: 1px solid var(--divider); }
+.card-radius { border-radius: var(--radius); }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-shine) 37%, var(--skeleton) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius);
+}
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* Route transition */
+.route-fade { animation: routeFade var(--t-base) var(--ease-out); }
+@keyframes routeFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   BRAND KIT v2 — additive aliases (23_BRAND_KIT.md)
+   Do not override existing values. These resolve per [data-theme]
+   through the tokens above, so a new brand only redefines the
+   --bg-* / --text-* / --brand-primary* / --radius set.
+   ============================================================ */
+:root {
+  --brand-on-primary: var(--text-on-brand);
+  --brand-primary-hover: var(--brand-primary-deep);
+  --brand-primary-active: var(--brand-primary-deep);
+  --brand-secondary: var(--bg-header);
+  --brand-bg: var(--bg-page);
+  --brand-surface: var(--bg-surface);
+  --brand-surface-2: var(--bg-surface-alt);
+  --brand-text: var(--text-primary);
+  --brand-text-muted: var(--text-muted);
+  --brand-border: var(--divider);
+  --brand-focus: var(--brand-accent);
+  --brand-radius: var(--radius);
+}

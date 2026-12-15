@@ -1,0 +1,49 @@
+{
+  "_comment": "VIP page (desktop D13). Long static guide page. Headings and tier minimums are copied from the screenshot; micro-copy marked verified:false should be read from D13 before shipping.",
+  "title": "দারাজপ্লে ভিআইপি লেভেল প্রোগ্রাম",
+  "hero": {
+    "eyebrow": "দারাজপ্লে",
+    "headline": "ভিআইপি লেভেল প্রোগ্রাম",
+    "subline": "না প্রিমিয়াম ভিআইপি এক্সক্লুসিভ",
+    "background": "D13 hero (green + two presenters)",
+    "verified": false
+  },
+  "sections": [
+    { "id": "about", "title": "ভিআইপি লেভেল সম্পর্কে", "type": "paragraph" },
+    { "id": "join", "title": "কিভাবে যোগদান করবেন?", "type": "paragraph" },
+    { "id": "guidelines", "title": "ভিআইপি গাইডলাইন", "type": "list" },
+    { "id": "levels", "title": "ভিআইপি লেভেল ও মিনিমাম ডিপোজিট", "type": "table" },
+    { "id": "benefits", "title": "সুবিধা ও পুরস্কার", "type": "matrix" },
+    { "id": "redeem", "title": "ভিআইপি পয়েন্ট রিডিম", "type": "paragraph" },
+    { "id": "upgrade", "title": "কিভাবে ভিআইপি পয়েন্ট (লেভেল) বাড়াবেন?", "type": "list" },
+    { "id": "upgrade-table", "title": "ভিআইপি লেভেল আপগ্রেড", "type": "table" }
+  ],
+  "levels": [
+    { "id": "bronze", "name": "ব্রোঞ্জ", "minDeposit": 0 },
+    { "id": "silver", "name": "সিলভার", "minDeposit": 50000 },
+    { "id": "gold", "name": "গোল্ড", "minDeposit": 150000 },
+    { "id": "platinum", "name": "প্লাটিনাম", "minDeposit": 300000 },
+    { "id": "diamond", "name": "ডায়মন্ড", "minDeposit": 800000 },
+    { "id": "master", "name": "মাস্টার", "minDeposit": 2000000 },
+    { "id": "grand", "name": "গ্র্যান্ড", "minDeposit": 5000000 },
+    { "id": "prestige", "name": "প্রেস্টিজ", "minDeposit": 10000000 }
+  ],
+  "benefits": {
+    "columns": ["লেভেল", "ডেইলি বোনাস", "উইকলি বোনাস", "মান্থলি বোনাস", "বার্থডে বোনাস", "ক্যাশব্যাক", "VIP সাপোর্ট"],
+    "rows": "8 levels; read each check/cross from D13",
+    "verified": false
+  },
+  "redemption": {
+    "headline": "Exchange your VIP Points for cash without any limits!",
+    "pointsLabel": "ভিআইপি পয়েন্ট",
+    "cashLabel": "ক্যাশ",
+    "cta": "রিডিম করুন",
+    "verified": false
+  },
+  "cta": { "label": "এখনই যোগ দিন", "href": "/register" },
+  "rules": [
+    "This is a static guide page; no wallet mutation.",
+    "All numbers must be read from D13; do not calculate or invent tiers.",
+    "Use the screenshot's green/gold styling; do not redesign the tables."
+  ]
+}

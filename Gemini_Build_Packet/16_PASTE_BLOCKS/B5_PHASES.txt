@@ -1,0 +1,535 @@
+=== BLOCK 5 of 5 — BUILD PHASES + SCREEN MAP + ACCEPTANCE ===
+Paste as the FIFTH message. Reply only "BLOCK 5 OK".
+Then follow the phases one at a time. Stop after each phase and show the self-audit table.
+
+--- FILE: 02_PROMPT_PHASES.md ---
+# 02 — Phase Prompts (একটা একটা করে পেস্ট করুন)
+
+> প্রতিটি ফেজের আগে আগের ফেজের আউটপুট সেভ করা আছে কিনা নিশ্চিত করুন।
+> প্রতিটি ফেজের শেষে Gemini থামবে — আপনি ছবি মিলিয়ে "OK" দিলে পরের ফেজ।
+
+---
+
+## PHASE 1 — Foundation (tokens, loader, primitives)
+
+**সংযুক্তি:** `03_TOKENS.css`, `04_THEMES.json`, `06_COPY_DECK.bn.json`, `Assets/loader.webm`, `Assets/loader-sprite-24.png`, ছবি: `32 - Loading Animation - Frame 1 (Initial).jpeg`
+
+**প্রম্পট:**
+```text
+PHASE 1 — FOUNDATION.
+
+Attached: tokens.css, themes.json, copy.bn.json, loader.webm, loader sprite,
+and the loading-screen screenshot.
+
+Create ONLY these files, complete:
+1) src/styles/tokens.css        — paste the attached CSS verbatim.
+2) src/app/core/themes.ts       — export ThemeId + THEMES from themes.json.
+3) src/app/core/theme.service.ts — signal + sets data-theme on <html>, persists, SSR-safe.
+4) src/app/shared/logo/logo.component.ts — standalone, image logo, width input, alt="DarazPlay".
+5) src/app/shared/loader/loader.component.ts — exact DOM below + CSS.
+6) src/app/shared/modal/modal.component.ts — CDK-free portal, backdrop rgba(0,0,0,.55), focus trap, Esc.
+7) src/app/shared/ui/{button,input,select,radio,checkbox}/*.component.ts — standalone.
+8) src/styles.css, src/styles/animations.css.
+
+LOADER REQUIREMENTS (must match screenshot):
+- fixed inset 0, background #DFDBDA, z-index 9999, grid place-items center.
+- video 70x73 CSS px, object-fit contain, autoplay muted loop playsinline,
+  poster = loader sprite frame 1. Source: /assets/animation/loader.webm.
+- Fallback if video fails: CSS pill bar 64x9 radius 999, track #2B2B2B,
+  fill gradient #0B5D33 -> #22C55E -> #7CF7A8, animation 0.96s infinite.
+- Fade out 300ms after `done` prop becomes true.
+- prefers-reduced-motion: video paused, no shimmer.
+
+BUTTON VARIANTS: primary (bg var(--cta), color var(--cta-text)), secondary
+(outline 1px var(--brand-primary)), ghost, gold (bg var(--brand-accent), black text).
+Sizes: sm 32px, md 40px, lg 48px; radius var(--radius).
+
+Do not build any page yet. Output file tree, all files, self-audit, then stop.
+```
+
+**গ্রহণযোগ্যতা:** `/` খুললে পুরো স্ক্রিন `#DFDBDA` + কেন্দ্রে ৭০×৭৩ ভিডিও; ৩টি বাটন ভ্যারিয়েন্ট; থিম অ্যাট্রিবিউট বদলালে রঙ বদলায়।
+
+---
+
+## PHASE 2 — Shells + 404
+
+**সংযুক্তি:** `05_COMPONENT_GEOMETRY.json`, ছবি: `01 - Home.jpeg`, `17 - Home (Sidebar Open).jpeg`, `18 - Home (Sidebar Open + Submenu).jpeg`, `01 - Home.jpeg` (mobile), `00 - Menu Drawer.jpeg`, `01 - Home (Top).jpeg` (iPad), `16 - 404 Page.jpeg`
+
+**প্রম্পট:**
+```text
+PHASE 2 — SHELLS.
+
+Attached: geometry.json, desktop home (sidebar collapsed), desktop sidebar expanded,
+desktop submenu, mobile home, mobile drawer, iPad home, 404.
+
+Build:
+1) DesktopShell — sidebar 63<->250, header 61, body margin-left 63/padding-top 61,
+   scroll container .layout-desktop__body, inner width 1200 centered.
+2) Header — logo left (189x25), right cluster: wallet ৳0 / বোনাস ৳0, bell, avatar,
+   "ডিপোজিট" pill, live dot. Exact px from geometry.json.
+3) Sidebar — 14 rows, icons 24px, labels hidden when collapsed, chevron for groups,
+   active row: 3px lime bar + rgba(255,255,255,.08). Submenu for স্পোর্ট.
+4) MobileShell — used by BOTH <=1023px and iPad; header 56px (72px >=768),
+   hamburger -> drawer 84% max 320px, horizontal category chips, fixed bottom bar.
+5) BottomBar — logged out: "BDT | সাইন আপ | লগ ইন"; logged in: Home/প্রমোশন/ডিপোজিট/মাই একাউন্ট.
+6) NotFound page — 404, "পেইজটি পাওয়া যাচ্ছেনা", "হোম পেইজ" button.
+
+RULE: at 820px width the app MUST use MobileShell, no sidebar. Verify by reading
+window.innerWidth < 1024 in the shell switch.
+
+Output files, self-audit (header h, sidebar w, container w, breakpoints), stop.
+```
+
+**গ্রহণযোগ্যতা:** ১৯২০-এ সাইডবার ৬৩↔২৫০; ৮২০-এ সাইডবার নেই; ৩৯০-এ হ্যামবার্গার; ৪০৪ পেজ সেন্টারড।
+
+---
+
+## PHASE 3 — Home page
+
+**সংযুক্তি:** `07_DATA/home_sections.json`, `07_DATA/games.json`, ছবি: `01 - Home.jpeg`, `02 - Hot Games.jpeg` (mobile), `01 - Home (Full).jpeg` (iPad)
+
+**প্রম্পট:**
+```text
+PHASE 3 — HOME.
+
+Attached: home_sections.json, games.json, desktop home, mobile home, iPad home full.
+
+Build Home in this exact order:
+1) HeroCarousel 1200x342 (desktop) / full-width 16:9-ish (mobile), autoplay 5s,
+   arrows, dots, swipe. Use banner images from /assets/banners; if missing, use
+   the screenshot-cropped banner as a placeholder and mark it data-placeholder.
+2) PromoMarquee height 36, speaker icon, scrolling Bengali text from copy deck.
+3) CategoryBar height 76, bg var(--bg-header), 9 items with icons, active caret.
+4) SectionTitle — 4px lime bar + 18px bold.
+5) "হট গেম": GameGrid 8/6/4/4 cols, 32 items, cards 193x156, thumb 193x115,
+   title 13px, radius 4.
+6) "প্রিয়": 4 MatchCard (team flags, tournament, date/time).
+7) "জনপ্রিয় গেমসমূহ": 6 large cards.
+8) Footer: Official partner, Community (FB/Telegram/WhatsApp/X), payment logos,
+   link rows, SEO paragraph, copyright — all Bengali from copy deck.
+9) Floating: PWA download banner + chat bubble (visual only this phase).
+
+Do not invent games. Use games.json order. Missing thumbnail -> solid #197E46 tile
+with 2-letter provider code, same aspect ratio.
+
+Output files, self-audit (cols per breakpoint, card w/h, section order), stop.
+```
+
+**গ্রহণযোগ্যতা:** সেকশন ক্রম হুবহু; ডেস্কটপ ৮ কলাম / মোবাইল ৪; ফুটার ৪ ব্লক।
+
+---
+
+## PHASE 4 — Category, Slots, Provider
+
+**সংযুক্তি:** ছবি: `02 - Hot Games.jpeg` … `11 - Promotion.jpeg`, `03 - Slots.jpeg` (mobile), `29 - Slots - PG Provider.jpeg`, `26 - Slots - PG Provider.jpeg` (mobile), `04/05/06/07` (iPad)
+
+**প্রম্পট:**
+```text
+PHASE 4 — CATEGORY / SLOTS / PROVIDER.
+
+Attached: desktop category pages, mobile slots, desktop PG provider, mobile PG provider,
+iPad slots + provider.
+
+Build:
+1) CategoryPage — takes slug from route, renders title + GameGrid (same card),
+   no hero (per screenshots).
+2) SlotsPage — JackpotBanner 1200x250 ("darazplay × JILI Jackpot", MINI/GRAND/MAJOR
+   counters), ProviderTabs scroll-x with "সব" + list from providers.json (active pill),
+   sort dropdown "সুপারিশ করা", then grid.
+3) ProviderPage — route /slot?vendor=:id, 6-col desktop / 4-col iPad / 2-col mobile,
+   card shows provider watermark + heart, click opens launch flow, jackpot banner on top.
+4) Sport page — match cards + provider sub-nav (SBO, SABA, CMD, BTI, HORSE, PINNACLE).
+5) Promotion page — filter chips + promo cards + "এখনই অংশ নিন".
+
+Grid/card sizes from geometry.json. Provider ids from providers.json only.
+Output files, self-audit, stop.
+```
+
+---
+
+## PHASE 5 — Game launch shell (URL পর later)
+
+**সংযুক্তি:** ছবি: `30 - Game Launch (Wild Bounty Showdown Splash).jpeg`, `31 - Gameplay (Wild Bounty Showdown).jpeg`, `27/28` (mobile), `08/09` (iPad)
+
+**প্রম্পট:**
+```text
+PHASE 5 — GAME LAUNCH SHELL (URLs DEFERRED).
+
+Attached: desktop splash, desktop gameplay, mobile splash/gameplay, iPad splash/gameplay.
+Do NOT invent or hardcode any aggregator domain. Real launch URLs will be added later.
+
+Build GameLaunch overlay:
+- src/app/core/game-launch.service.ts exports:
+    getLaunchUrl(gameId: string): Promise<string | null>
+  For now return null for every id (or read environment.gameLaunchBase if set).
+  Never inline a provider domain in a component.
+- desktop: if url -> window.open(url,"_blank","noopener,noreferrer");
+  if null -> open the demo splash overlay below.
+- mobile/iPad: fixed inset 0, header 44px bg var(--bg-header) with logo 24px + X,
+  iframe flex-1, NO sandbox, allow="fullscreen; autoplay" (only when url exists).
+- close unmounts the iframe and clears state; never auto-reload (one-time token).
+- Demo splash fallback (current default): Pocket Games Soft art panel, title,
+  subtitle "WIN WITH GOLD FRAMED SYMBOLS & MULTIPLIER UP TO X1024!",
+  loading text "Loading resources [64%]", red "GET STARTED" button, PG/MGA/BMM logos.
+  GET STARTED advances the fake progress to 100% and then shows a "URL পরে যোগ হবে"
+  neutral panel — no fake gameplay.
+- The overlay must look identical to D30 on desktop and the matching mobile/iPad shots.
+
+Output files, self-audit, stop.
+```
+
+---
+
+## PHASE 6 — Auth + wallet
+
+**সংযুক্তি:** ছবি: `19 - Login (Popup).jpeg`, `20/21 - Signup...jpeg`, `17 - Login.jpeg`, `18/19 - Signup...jpeg`, `10/11/12` (iPad)
+
+**প্রম্পট:**
+```text
+PHASE 6 — AUTH + WALLET.
+
+Attached: desktop login, desktop signup top/bottom, mobile login, mobile signup top/bottom,
+iPad login/signup.
+
+Build:
+1) Login popup — title "লগ ইন", userId field placeholder "৪-১৫ অক্ষর নাম্বার এলাউ",
+   password placeholder "৬–২০টি অক্ষর এবং সংখ্যা", links "পাসওয়ার্ড ভুলে গেছে",
+   "লগ ইন" primary, "নিবন্ধন করুন" link, close X.
+2) Register — 2 scroll steps: step 1 currency BDT + username + password rules
+   (৮+ অক্ষর, বড়/ছোট হাতের, সংখ্যা, বিশেষ চিহ্ন) + confirm; step 2 phone +880,
+   OTP, referral optional, terms checkbox, "সাবমিট".
+3) Mock AuthService (signals): login(userId,password) -> token in localStorage (browser only); logout.
+4) Header wallet pill updates: ৳0 / বোনাস ৳0; logged-in shows avatar menu
+   with "মাই একাউন্ট", "উইথড্র", "লগ আউট".
+5) Validation messages in Bengali; error state red border + helper text.
+
+Output files, self-audit, stop.
+```
+
+---
+
+## PHASE 7 — Funds: Deposit + AutoPay + Withdraw + KYC
+
+**সংযুক্তি:** ছবি: `22/23/24/25/26` (desktop deposit), `20/21/22/23` (mobile), `41–46` (desktop withdraw), `33/34` (mobile), `14/15` (iPad), `27/28`, `24/25` (old blocked state)
+
+**প্রম্পট:**
+```text
+PHASE 7 — FUNDS.
+
+Attached: desktop deposit 1-3, AutoPay page, mobile deposit, desktop verified withdraw,
+mobile verified withdraw, iPad verified withdraw, old KYC-blocked withdraw.
+
+Build Funds popup:
+- Title "ফান্ডস", X. Tabs: "ডিপোজিট" | "উইথড্র" (withdraw active = yellow #F2C200).
+- DEPOSIT: promotion select, method cards (নগদ/বিকাশ/রকেট/UPay/Tunepay),
+  channel grid (AP-ক্যাশ আউট, SP-ক্যাশ আউট, SP-ক্যাশ আউট অটো, EP-সেন্ড মানি,
+  SP-সেন্ড মানি, P2P-সেন্ড মানি), amount presets (২,০০০/৫,০০০/১০,০০০/১৫,০০০/
+  ২০,০০০/৩০,০০০/১,০০০/১০০), submit -> navigate to /pay/:orderId.
+- AUTOPAY: order summary, countdown from 20:00 mm:ss, agent number with copy,
+  "ক্যাশ আউট ফ্রম" select, TrxID input, "সাবমিট করুন".
+- WITHDRAW (verified): wallet panel (মেইন ওয়ালেট + balance), methods 3+2 grid,
+  amount range "৳ ৩০০.০০ - ৳ ২৫,০০০.০০", 4x2 presets (৩০০ ... ২৫,০০০),
+  read-only amount box, phone selector (+880 1994339725, green gradient tile,
+  check icon), helper "－Support up to 5 phone number－",
+  purple "+ Add Phone Number", full-width "সাবমিট".
+- VALIDATION: balance < amount -> dialog title "নোটিফিকেশন",
+  body "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়".
+- BLOCKED STATE: if kyc != approved -> "ভেরিফিকেশন প্রয়োজন" + "ভেরিফাই করুন",
+  methods disabled opacity .45, submit disabled.
+- KYC form: "ব্যক্তিগত তথ্য", name, DOB DD/MM/YYYY, verified phone, email,
+  NID, front/back/selfie upload, "জমা দিন".
+- Desktop modal 375x700 centered; mobile/iPad full-screen sheet with bottom nav visible.
+
+Output files, self-audit (min/max, preset count, method count, dialog text), stop.
+```
+
+---
+
+## PHASE 8 — Extras
+
+**সংযুক্তি:** ছবি: `12`, `13`, `14`, `15`, `16`, `11`
+
+**প্রম্পট:**
+```text
+PHASE 8 — EXTRAS.
+
+Attached: winner board, VIP guide, referral guide, chat widget, 404, promotion.
+
+Build:
+1) WinnerBoard modal 720x640 desktop / full sheet mobile: podium top-3,
+   countdown, table (rank, user, prize, time), tabs দৈনিক/সাপ্তাহিক/মাসিক.
+2) ChatWidget: floating bubble bottom-right, panel with bot welcome, quick replies,
+   input, minimize. No real backend.
+3) PwaBanner: "Web App ★★★★★ Download" floating, dismissible.
+4) VIP + Referral pages: tier cards / referral link + copy + commission table.
+5) Toast system. 6) Skeleton loaders for grids.
+
+Output files, self-audit, stop.
+```
+
+---
+
+## PHASE 9 — Pixel QA
+
+**সংযুক্তি:** `09_ACCEPTANCE.md`, `10_VERIFY/verify.js`, `10_VERIFY/compare.js`, `10_VERIFY/masks.json`, সব আসল ছবি (গ্রুপে)
+
+**প্রম্পট:**
+```text
+PHASE 9 — PIXEL QA.
+
+Run this audit and fix only what fails:
+1) Breakpoints 1920/1440/1280/1024/820/768/430/390/360 — report grid cols,
+   header h, sidebar w, container w for each.
+2) Verify every Bengali string against copy.bn.json (count mismatches = 0).
+3) Verify all states exist: hover, focus-visible, active, selected, disabled,
+   loading, error, empty, modal, drawer.
+4) Verify tab order and focus trap in modals; Esc + backdrop close.
+5) Verify prefers-reduced-motion.
+6) Verify no literal hex in components; all via var(--).
+7) Verify theme switch (5 themes) keeps layout unchanged.
+8) SSR: `npm run build` + `npm run serve:ssr` — every route returns HTML (no blank app-root),
+   no `window is not defined`, no hydration mismatch in console.
+9) PWA: manifest + service worker register only in browser; offline shell loads; icons 192/512.
+10) CDN: change environment.assetBase to a dummy host and confirm assets resolve from it.
+Output a table: Check | Expected | Actual | Pass. Fix failures, output changed files.
+```
+
+---
+
+## 🔁 Correction Prompt Library
+
+**লেআউট:** `Header must be 56px tall (currently X). Sidebar must be 63px collapsed (currently X).`
+**গ্রিড:** `Home grid must be 8 columns at 1920 with 12px gap (currently X). Mobile must be 4 columns, provider page 2.`
+**রঙ:** `The active tab background must be #F2C200 with #1A1A1A text. Replace the current value.`
+**কপি:** `Text must be exactly "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়". Do not paraphrase.`
+**মডাল:** `Withdraw modal must be 375x700 on desktop, not full width. Mobile is full-screen sheet.`
+**থিম:** `All colors must come from CSS variables. Remove every literal hex from components.`
+
+
+--- FILE: 08_SCREEN_MAP.md ---
+# 08 — Screen Map (ছবি ↔ সেকশন ↔ রুট ↔ যাচাই)
+
+> প্রতিটি ফেজে Gemini-কে বলুন: **"Reference = <এই টেবিলের ফাইল নাম>"**।
+> `D` = Desktop, `M` = Mobile (390×844), `T` = iPad (820×1180, mobile shell)।
+
+| # | Screen | Desktop file | Mobile file | iPad file | Route | Shell |
+|---|---|---|---|---|---|---|
+| A | Home | `01 - Home.jpeg` (+17,18) | `01 - Home.jpeg` | `01/02 - Home (Top/Full)` | `/` | D / M |
+| A2 | Menu Drawer | — | `00 - Menu Drawer.jpeg` | `03 - Menu Drawer.jpeg` | overlay | M |
+| B | Hot Games | `02 - Hot Games.jpeg` | `02 - Hot Games.jpeg` | — | `/hot-games` | D/M |
+| C | Slots | `03 - Slots.jpeg` | `03 - Slots.jpeg` | `04/05 - Slots Page` | `/slot` | D/M |
+| D | Crash | `04 - Crash.jpeg` | `04 - Crash.jpeg` | — | `/crash` | D/M |
+| E | Casino | `05 - Casino.jpeg` | `05 - Casino.jpeg` | — | `/casino` | D/M |
+| F | Sport | `06 - Sport.jpeg` | `06 - Sport.jpeg` | — | `/sport` | D/M |
+| G | Arcade | `07 - Arcade.jpeg` | `07 - Arcade.jpeg` | — | `/arcade` | D/M |
+| H | Table | `08 - Table.jpeg` | `08 - Table.jpeg` | — | `/table` | D/M |
+| I | Lottery | `09 - Lottery.jpeg` | `09 - Lottery.jpeg` | — | `/lottery` | D/M |
+| J | Fishing | `10 - Fishing.jpeg` | `10 - Fishing.jpeg` | — | `/fishing` | D/M |
+| K | Promotion | `11 - Promotion.jpeg` | `11 - Promotion.jpeg` | — | `/promotion` | D/M |
+| L | Winner Board | `12 - Winner Board (Popup).jpeg` | `12 - Winner Board (Popup).jpeg` | — | modal | D/M |
+| M | VIP (guide) | `13 - VIP Program (Guide).jpeg` | `14 - VIP Program (Guide).jpeg` | — | `/vip` | D/M |
+| N | Referral (guide) | `14 - Referral (Guide).jpeg` | `13 - Referral (Guide).jpeg` | — | `/referral` | D/M |
+| O | Chat Widget | `15 - Chat Widget (Popup).jpeg` | `16 - Chat Widget (Popup).jpeg` | — | floating | D/M |
+| P | 404 | `16 - 404 Page.jpeg` | `15 - 404 Page.jpeg` | — | `/not-found` | D/M |
+| Q | Login | `19 - Login (Popup).jpeg` | `17 - Login.jpeg` | `10 - Login.jpeg` | modal | D/M |
+| R | Signup | `20/21 - Signup...` | `18/19 - Signup...` | `11/12 - Signup` | modal | D/M |
+| S | Deposit | `22 - Method & Channel`, `23 - Amount Selected` | `20/21 - Deposit...` | — | modal | D/M |
+| S2 | AutoPay | `24/25/26 - Payment Page...` | `22/23 - Payment Page...` | — | `/pay/:id` | D/M |
+| T | Withdraw (blocked) | `27 - Verification Required` | `24 - Verification Required` | — | modal | D/M |
+| T2 | Withdraw (verified) | `41 - Methods & Amount`, `42 - Phone & Submit`, `43 - Amount Selected`, `44 - Phone Selected`, `45 - Insufficient Dialog`, `46 - Full Modal` | `33/34 - Withdraw - Verified` | `14/15 - Withdraw - Verified` | modal | D/M |
+| U | KYC | `28 - KYC Verification` | `25 - KYC Verification` | — | modal | D/M |
+| V | Provider (PG) | `29 - Slots - PG Provider.jpeg` | `26 - Slots - PG Provider.jpeg` | `06/07 - PG Provider` | `/slot?vendor=awcv2_pg` | D/M |
+| W | Game Launch | `30 - Splash`, `31 - Gameplay` | `27 - Splash`, `28 - Gameplay` | `08 - Splash`, `09 - Gameplay` | real URL (demo $1000 / read-only) | D/M |
+| X | Loading | `32/33/34` + `35–40` | `29–32` | — | boot | all |
+| Y | Logged-in home | — | — | `13 - Home (Logged In)` | `/` | M |
+
+---
+
+## প্রতি স্ক্রিনের গ্রহণযোগ্যতা (সংক্ষেপ)
+
+### A. Home
+- [ ] সেকশন ক্রম: hero → marquee → category bar → হট গেম (32) → প্রিয় (৩টি match) → জনপ্রিয় (৬) → footer।
+- [ ] Desktop: hero 1200×342 at x=389,y=61; cat bar 76; grid 8; card 193×156।
+- [ ] Mobile: header 56, chips scroll, grid 4, bottom bar; hero full-bleed।
+- [ ] iPad: **mobile shell**, header 84, grid 4, gap 16, bottom bar 76 → **কোনো সাইডবার নেই**।
+- [ ] Footer: ৪ ব্লক + SEO প্যারাগ্রাফ + copyright।
+
+### C/V. Slots & Provider
+- [ ] Jackpot banner (1200×250) MINI/GRAND/MAJOR কাউন্টার।
+- [ ] Tabs: `সব` + providers.json order, scroll-x, active pill।
+- [ ] Sort `সুপারিশ করা` ডান পাশে।
+- [ ] Provider grid: 6-col D, 4-col T, 2-col M। `?vendor=awcv2_pg` ফিল্টার করে।
+- [ ] Provider card-এ watermark + heart।
+
+### S. Deposit
+- [ ] Legend: promotion → method (৫) → channel (৬) → amount (৮ প্রিসেট) → submit.
+- [ ] Submit → `/pay/:orderId`; countdown 20:00; agent number; `ক্যাশ আউট ফ্রম`; TrxID।
+- [ ] Notes block হুবহু (funds.json)।
+
+### T2. Withdraw (verified)
+- [ ] শিরোনাম `ফান্ডস`; ট্যাব `ডিপোজিট` (গাঢ় সবুজ) / `উইথড্র` (হলুদ `#F2C200`)।
+- [ ] `মেইন ওয়ালেট` + ব্যালেন্স; methods ৩+২; রেঞ্জ ৩০০–২৫,০০০; ৪×২ প্রিসেট।
+- [ ] `ফোন নম্বর নির্বাচন করুন` + সবুজ টাইল `+880 1994339725` + helper + বেগুনি add।
+- [ ] `সাবমিট` full width; balance কম হলে `নোটিফিকেশন` dialog verbatim।
+- [ ] Desktop 375×700; mobile/iPad full sheet + bottom nav দৃশ্যমান।
+
+### X. Loading
+- [ ] `#DFDBDA` full mask, centered 70×73, 0.96s loop, green pill bar।
+- [ ] Fade-out 300ms; reduced-motion স্ট্যাটিক।
+
+### Cross-screen
+- [ ] প্রতিটি বাংলা স্ট্রিং copy deck-এর সাথে হুবহু (diff = ০)।
+- [ ] কোনো literal hex কম্পোনেন্টে নেই।
+- [ ] ৫ থিমে লেআউট অপরিবর্তিত, শুধু রঙ/radius।
+
+
+--- FILE: 09_ACCEPTANCE.md ---
+# 09 — Acceptance & Pixel-Diff Protocol
+
+> লক্ষ্য: প্রতিটি স্ক্রিনে **গড় পিক্সেল ডিফারেন্স < 2%** (dynamic/নিচের masked এলাকা বাদে)।
+> মাপার ক্রম: geometry → copy → color → states → pixel diff।
+
+---
+
+## 1. পাস/ফেল থ্রেশহোল্ড
+
+| মেট্রিক | সহনশীলতা |
+|---|---|
+| Layout ব্লকের x/y/w/h | ±2 px |
+| রঙ (solid area) | ΔE ≤ 2 (hex practically equal) |
+| টেক্সট কনটেন্ট | ০ mismatch |
+| Grid columns | exact |
+| গড় পিক্সেল ভুল (MAE) | < 2% |
+| বড় এলাকার ভুল (>32px block) | ০ |
+
+## 2. যেসব এলাকা diff-এ বাদ দেওয়া যাবে (mask)
+
+- হিরো/জ্যাকপট ব্যানার আর্ট (রোটেট হয় বা লাইভ কাউন্টার বসে) → কিন্তু **frame, size** মিলতে হবে।
+- লাইভ কাউন্টার (jackpot, countdown), লাইভ চ্যাট unread, তারিখ/সময়।
+- লোডিংয়ের মাঝের ফ্রেম (animation চলমান) → শুধু **প্রথম ফ্রেম** মেলান।
+- অ্যাড/ট্র্যাকিং পিক্সেল, ফিক্সড চ্যাট/PWA উইজেট (প্রথম ভিউপোর্টে)।
+
+**গেম থাম্বনেইল mask করা হয় না** — ক্লোনে `Assets/extracted/`-এর আসল ক্রপ বসছে, তাই সেগুলো মিলতেই হবে।
+
+Mask ফাইল: `10_VERIFY/masks.json` (শতাংশে; `compare.js` নিজেই প্রয়োগ করে, আলাদা কিছু করতে হয় না)। `report.csv`-তে `masked_percent` কলামে কতটা বাদ গেল দেখা যায়।
+
+## 3. চালানোর ধাপ
+
+```bash
+# ১. ক্লোন প্রজেক্টে
+npm i -D playwright jimp
+npx playwright install chromium
+
+# ২. ক্লোন রান করুন (Angular dev = http://localhost:4200, SSR = http://localhost:4000)
+npm start
+# অথবা SSR যাচাই: npm run build && npm run serve:ssr
+
+# ৩. স্ক্রিনশট নিন (৩টি ভিউপোর্ট, ১৫টি রুট)
+BASE_URL=http://localhost:4200 node 10_VERIFY/verify.js
+
+# ৪. আসল ছবির সাথে তুলনা (masks স্বয়ংক্রিয়ভাবে প্রয়োগ হয়)
+node 10_VERIFY/compare.js
+
+# ৫. শুধু একটি স্ক্রিন/ভিউপোর্ট দেখতে
+ONLY=provider-pg node 10_VERIFY/compare.js   # or ONLY=desktop, ONLY=home
+```
+
+আউটপুট:
+- `verify-out/<screen>__<viewport>.png` — ক্লোনের স্ক্রিনশট
+- `verify-out/diff/<screen>__<viewport>.diff.png` — লাল = ভুল
+- `verify-out/report.csv` — প্রতি স্ক্রিনে MAE %
+
+## 4. ম্যানুয়াল overlay
+
+`10_VERIFY/compare.html` ব্রাউজারে খুলুন → আসল ছবি + ক্লোনের ছবি ড্রপ করুন → slider দিয়ে opacity/50% blend → চোখে মিলিয়ে নিন। এটা দ্রুততম উপায়।
+
+## 5. স্টেট চেকলিস্ট (প্রতি কম্পোনেন্ট)
+
+- [ ] default
+- [ ] hover
+- [ ] focus-visible (কীবোর্ড)
+- [ ] active/pressed
+- [ ] selected (chip/tab/card)
+- [ ] disabled (opacity .45 + cursor not-allowed)
+- [ ] loading (skeleton/spinner)
+- [ ] error (border `--input-error` + helper text)
+- [ ] empty (illustration + message)
+
+## 6. Accessibility
+
+- [ ] প্রতি ইন্টারঅ্যাকটিভে accessible name
+- [ ] modal: `role="dialog"`, `aria-modal="true"`, focus trap, Esc close
+- [ ] contrast ≥ 4.5:1 (টেক্সট), ≥ 3:1 (বড় টেক্সট/আইকন)
+- [ ] keyboard-only পুরো ফ্লো করা যায়
+- [ ] `prefers-reduced-motion` মানা হয়
+
+## 7. রেসপন্সিভ ম্যাট্রিক্স (পাস মানে)
+
+| Width | Shell | Header | Sidebar | Home cols | Provider cols |
+|---|---|---|---|---|---|
+| 1920 | desktop | 61 | 63/250 | 8 | 6 |
+| 1440 | desktop | 61 | 63/250 | 8 | 6 |
+| 1280 | desktop | 61 | 63/250 | 8 | 6 |
+| 1024 | desktop | 61 | 63/250 | 6 | 5 |
+| 820 | mobile | 84 | — | 4 | 4 |
+| 768 | mobile | 72 | — | 4 | 4 |
+| 430 | mobile | 56 | — | 4 | 2 |
+| 390 | mobile | 56 | — | 4 | 2 |
+| 360 | mobile | 56 | — | 4 | 2 |
+
+## 8. ফ্লো ক্যাপচার (flows.js)
+
+`10_VERIFY/flows.js` চালান (কোনো আসল টাকা সাবমিট করে না):
+
+```bash
+BASE_URL=http://localhost:4200 TEST_USER=... TEST_PASS=... \
+  node Gemini_Build_Packet/10_VERIFY/flows.js
+```
+
+- [ ] home → login popup → funds → withdraw → KYC gate ক্যাপচার হয়েছে
+- [ ] `verify-out/flows/report.json`-এ `errors.length === 0`
+- [ ] প্রতি ভিউপোর্টে console error নেই
+- [ ] withdraw-এর শেষ submit **করা হয়নি** (স্টেট পর্যন্ত)
+
+## 9. ফাইনাল সাইন-অফ
+
+1. `report.csv`-এ সব MAE < 2%।
+2. copy diff = 0।
+3. ৩টি ভিউপোর্টে manual overlay-এ চোখে মিল।
+4. ৫টি থিম সুইচ করে layout অপরিবর্তিত।
+5. Lighthouse: Perf ≥ 85 (mobile), A11y ≥ 95, SEO ≥ 95।
+6. `flows.js`-এ কোনো console error নেই।
+
+
+--- FILE: 11_KNOWN_GAPS.md ---
+# 11 — Known Gaps (কী ১০০% হবে না, এবং কেন)
+
+> সৎভাবে: **UI ১০০%** করা সম্ভব। কিন্তু নিচের জিনিসগুলো এই প্যাকেট দিয়ে "হুবহু" হবে না — এগুলোর জন্য আসল অ্যাসেট/চুক্তি/ডেটা লাগবে। এগুলো আগে জেনে রাখলে সময় নষ্ট হবে না।
+
+| # | জিনিস | কেন ১০০% নয় | সর্বোত্তম সমাধান |
+|---|---|---|---|
+| 1 | **গেমের ভেতরের স্ক্রিন** (Pocket Games Soft, JILI ইত্যাদি) | third-party iframe; কোড আমাদের নিয়ন্ত্রণে নেই | **স্থগিত:** ব্যবহারকারীর সিদ্ধান্তে গেম URL পরে যোগ হবে। Phase 5-এ `getLaunchUrl()` placeholder + demo splash; `13_GAME_LAUNCH_URLS.md` রেফারেন্স হিসেবে রাখা |
+| 2 | **গেম থাম্বনেইল / হিরো ব্যানার / প্রোমো আর্ট** | `img.d4040p.com`-এ হোস্টেড, লাইসেন্সড আর্ট | **আংশিক সমাধান:** ১০৩টি আসল অ্যাসেট কাটা হয়েছে `Assets/extracted/`-এ (৩২+৩২+৮ গেম, হিরো, লোগো, ৯ আইকন, ৫ পেমেন্ট, ১০ প্রমো) + `07_DATA/asset_manifest.json`; বাকি গেম/স্লাইড লাইভ থেকে নিতে হবে |
+| 3 | **আসল ফন্ট** | "Helvetica Neue" Windows-এ নেই; বাংলা গ্লিফ ফন্টভেদে বদলায় | `Noto Sans Bengali` self-host + `font-display:swap`; টেক্সট ব্লক মেপে letter-spacing ঠিক করুন |
+| 4 | **উইথড্র success/pending স্ক্রিন** | টেস্ট অ্যাকাউন্টে ব্যালেন্স ৳০ ছিল | মক API-তে `wallet=5000` সেট করে pending/paid state বানান |
+| 5 | **লাইভ কাউন্টার** (jackpot, countdown, winner board) | প্রতি সেকেন্ডে বদলায় | মক ডেটা + interval; screenshot-এর মান শুরুতে বসান |
+| 6 | **ম্যাচ কার্ডের তারিখ/টিম** | লাইভ স্পোর্টস ডেটা | `home_sections.json`-এর স্ট্যাটিক ডেমো ডেটা |
+| 7 | **লাইভ চ্যাট** (cxgenie) | third-party widget | নিজের চ্যাট UI (Phase 8), শুধু চেহারা একই |
+| 8 | **ব্যাকএন্ড API** | পাবলিক নয়, অনুমানভিত্তিক | `server/` মক + নিচের contract; আসল API পেলে শুধু base URL বদলান |
+| 9 | **Angular-এর কিছু transition** (`ng-trigger`) | ফ্রেমওয়ার্ক-নির্দিষ্ট ইজিং | 180–220ms ease-out দিয়ে কাছাকাছি; হুবহু টাইমিং মাপা কঠিন |
+| 10 | **কিছু px মাপ** (provider card height, match card) | স্ক্রিনশট পিক্সেল থেকে অনুমান | `05_COMPONENT_GEOMETRY.json`-এ `approx:true`; overlay দেখে ±2px ঠিক করুন |
+| 11 | **Payment/AutoPay রিয়েল ফ্লো** | বাইরের পেমেন্ট গেটওয়ে | শুধু UI + mock pending; আসল গেটওয়ে আলাদা ইন্টিগ্রেশন |
+| 12 | **VIP/Referral** | আসল সাইটে 404, গাইড ডোমেইনে | গাইড-স্ক্রিনশট অনুযায়ী স্ট্যাটিক পেজ |
+
+## কীভাবে যতটা সম্ভব কাছাকাছি যাবেন
+
+1. **অ্যাসেট আগে:** স্ক্রিনশট থেকে হিরো/গেম থাম্বনেইল ক্রপ করে আসল ইমেজ ব্যবহার করুন — এতে pixel diff সবচেয়ে বেশি কমে।
+2. **একই ফন্ট:** `Noto Sans Bengali` + `Helvetica Neue` fallback; ওজন 400/500/700।
+3. **ডেটা ফিক্স:** স্ক্রিনশটে দেখা সংখ্যা/নাম JSON-এ বসান (ইতিমধ্যে দেওয়া)।
+4. **স্টেট ছবি:** hover/focus/disabled আলাদা স্ক্রিনশট না থাকলে ডিজাইন-টোকেন থেকে সঠিক রঙ নিন, নতুন রঙ বানাবেন না।
+5. **diff চালান:** প্রতিটি ফেজের পরে `verify.js` + `compare.js`; `masks.json`-এ শুধু ডাইনামিক অংশ বাদ যায়, বাকি সব ২%-এর নিচে না আসা পর্যন্ত সংশোধন।
+
+## "১০০% Accurate" এর বাস্তব সংজ্ঞা
+
+- **UI/লেআউট/কপি/রঙ/রেসপন্সিভ/স্টেট:** ১০০% লক্ষ্য (এই প্যাকেট + ছবি দিয়ে অর্জনযোগ্য)।
+- **গেম কনটেন্ট, পেমেন্ট, লাইভ ডেটা, third-party widget:** ফাংশনাল মক, হুবহু নয় — এগুলো কখনোই স্ক্রিনশট থেকে ক্লোন হয় না।

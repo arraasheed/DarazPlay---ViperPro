@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pixel Compare — DarazPlay Clone</title>
+<style>
+  :root { --bg:#111; --panel:#1b1b1b; --line:#333; --txt:#eee; --accent:#FFD400; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--txt);
+    font:14px/1.4 "Helvetica Neue", Arial, sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:10px 16px;
+    background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:14px; margin:0; font-weight:600; letter-spacing:.02em; }
+  .hint { color:#999; font-size:12px; }
+  .controls { margin-left:auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .controls label { display:flex; align-items:center; gap:6px; font-size:12px; color:#bbb; }
+  input[type=range] { width:160px; accent-color:var(--accent); }
+  select, button { background:#222; color:var(--txt); border:1px solid var(--line);
+    border-radius:4px; padding:6px 10px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  main { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line);
+    height:calc(100% - 58px); }
+  .pane { background:#151515; position:relative; overflow:auto; }
+  .pane .drop { position:absolute; inset:0; display:grid; place-items:center;
+    color:#777; font-size:13px; text-align:center; padding:24px; }
+  .pane img { position:absolute; left:0; top:0; transform-origin:0 0; image-rendering:auto; }
+  .pane.drag .drop { color:var(--accent); }
+  .badge { position:absolute; top:8px; left:8px; background:rgba(0,0,0,.7);
+    padding:3px 8px; border-radius:4px; font-size:11px; color:#bbb; z-index:2; }
+  .diff-stage { grid-column:1 / -1; }
+  .stack { position:relative; width:100%; height:100%; overflow:auto; background:#0c0c0c; }
+  .stack .layer { position:absolute; left:0; top:0; }
+  .stack img { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #diffBlend { mix-blend-mode:difference; }
+  .footer { position:fixed; bottom:0; left:0; right:0; background:var(--panel);
+    border-top:1px solid var(--line); padding:6px 16px; font-size:11px; color:#888;
+    display:flex; gap:16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pixel Compare</h1>
+  <span class="hint">বাম = আসল রেফারেন্স · ডান = ক্লোন · নিচে = overlay</span>
+  <div class="controls">
+    <label>Opacity <input id="opacity" type="range" min="0" max="100" value="50" /></label>
+    <label>Mode
+      <select id="mode">
+        <option value="overlay">Overlay</option>
+        <option value="difference">Difference</option>
+        <option value="side">Side by side</option>
+      </select>
+    </label>
+    <label>Zoom
+      <select id="zoom">
+        <option value="1">100%</option>
+        <option value="0.75">75%</option>
+        <option value="0.5">50%</option>
+        <option value="0.25">25%</option>
+      </select>
+    </label>
+    <button id="reset">Reset</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="pane" id="paneRef">
+    <div class="badge">REFERENCE (original)</div>
+    <div class="drop">এখানে আসল স্ক্রিনশট ড্রপ করুন<br />(01 - Home.jpeg)</div>
+  </section>
+  <section class="pane" id="paneClone">
+    <div class="badge">CLONE</div>
+    <div class="drop">এখানে ক্লোনের স্ক্রিনশট ড্রপ করুন<br />(home__desktop.png)</div>
+  </section>
+  <section class="pane diff-stage" id="paneDiff" style="display:none">
+    <div class="badge">OVERLAY / DIFFERENCE</div>
+    <div class="stack" id="stack">
+      <img id="diffRef" alt="" />
+      <img id="diffClone" alt="" />
+    </div>
+  </section>
+</main>
+
+<div class="footer">
+  <span>MAE লক্ষ্য &lt; 2%</span>
+  <span>dynamic areas (thumbnails, counters) বাদ দিন</span>
+  <span>Space = overlay toggle</span>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { ref: null, clone: null, mode: 'overlay', opacity: 0.5, zoom: 1 };
+
+function readFile(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve({ url: URL.createObjectURL(file), w: img.naturalWidth, h: img.naturalHeight });
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+async function render() {
+  const panes = { ref: $('paneRef'), clone: $('paneClone') };
+  for (const key of ['ref', 'clone']) {
+    const pane = panes[key];
+    const data = state[key];
+    pane.querySelectorAll('img').forEach((n) => n.remove());
+    if (!data) continue;
+    pane.querySelector('.drop').style.display = 'none';
+    const img = new Image();
+    img.src = data.url;
+    img.style.width = data.w * state.zoom + 'px';
+    img.style.height = data.h * state.zoom + 'px';
+    pane.appendChild(img);
+  }
+
+  // stacked overlay
+  if (state.ref && state.clone) {
+    $('paneDiff').style.display = 'block';
+    $('main').style.gridTemplateColumns = '1fr 1fr';
+    const r = $('diffRef'), c = $('diffClone');
+    r.src = state.ref.url; c.src = state.clone.url;
+    const w = Math.max(state.ref.w, state.clone.w) * state.zoom;
+    const h = Math.max(state.ref.h, state.clone.h) * state.zoom;
+    $('stack').style.height = h + 'px';
+    for (const el of [r, c]) {
+      el.style.width = w + 'px'; el.style.height = h + 'px';
+      el.style.objectFit = 'fill';
+    }
+    c.style.opacity = state.mode === 'overlay' ? state.opacity : 1;
+    c.style.mixBlendMode = state.mode === 'difference' ? 'difference' : 'normal';
+    r.style.opacity = state.mode === 'overlay' ? 1 : 1;
+  } else {
+    $('paneDiff').style.display = 'none';
+  }
+}
+
+function wirePane(id, key) {
+  const pane = $(id);
+  pane.addEventListener('dragover', (e) => { e.preventDefault(); pane.classList.add('drag'); });
+  pane.addEventListener('dragleave', () => pane.classList.remove('drag'));
+  pane.addEventListener('drop', async (e) => {
+    e.preventDefault(); pane.classList.remove('drag');
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    state[key] = await readFile(file);
+    render();
+  });
+}
+wirePane('paneRef', 'ref');
+wirePane('paneClone', 'clone');
+
+$('opacity').addEventListener('input', (e) => { state.opacity = e.target.value / 100; render(); });
+$('mode').addEventListener('change', (e) => { state.mode = e.target.value; render(); });
+$('zoom').addEventListener('change', (e) => { state.zoom = parseFloat(e.target.value); render(); });
+$('reset').addEventListener('click', () => { state.ref = null; state.clone = null; location.reload(); });
+
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    state.opacity = state.opacity > 0.5 ? 0 : 1;
+    $('opacity').value = state.opacity * 100;
+    render();
+  }
+});
+</script>
+</body>
+</html>

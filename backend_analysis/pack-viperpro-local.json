@@ -1,0 +1,66 @@
+{
+  "slug": "viperpro-local",
+  "root": "D:\\ALL_OLD_FILE__HEER\\TODAY LARAGON BACKUP\\laragon\\www\\viperpro",
+  "files": 824,
+  "focus": "all",
+  "sections": [
+    {
+      "title": "1. Manifest",
+      "chars": 967,
+      "priority": 1
+    },
+    {
+      "title": "3. Routes (excerpt)",
+      "chars": 9447,
+      "priority": 1
+    },
+    {
+      "title": "4. Migrations (table :: columns)",
+      "chars": 4077,
+      "priority": 1
+    },
+    {
+      "title": "5. Models (table/fillable/relations)",
+      "chars": 7036,
+      "priority": 1
+    },
+    {
+      "title": "2. Top-level inventory",
+      "chars": 206,
+      "priority": 2
+    },
+    {
+      "title": "6. Controllers (public methods)",
+      "chars": 4943,
+      "priority": 2
+    },
+    {
+      "title": "8. SQL dumps (table names)",
+      "chars": 1493,
+      "priority": 2
+    },
+    {
+      "title": "9. Config surface (values stripped)",
+      "chars": 1301,
+      "priority": 2
+    },
+    {
+      "title": "10. Frontend surface",
+      "chars": 8678,
+      "priority": 3
+    },
+    {
+      "title": "7. Services/Traits/Jobs/Events",
+      "chars": 1086,
+      "priority": 3
+    },
+    {
+      "title": "11. README (first 120 lines)",
+      "chars": 5695,
+      "priority": 4
+    }
+  ],
+  "omitted": [],
+  "sha256": "a6c0bc844f423b6c194927ddc91dc2c82adbdb96fa3b3e07653e80c6da0df730",
+  "bytes": 45731
+}

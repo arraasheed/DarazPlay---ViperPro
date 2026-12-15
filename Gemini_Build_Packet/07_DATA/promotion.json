@@ -1,0 +1,152 @@
+{
+  "_comment": "Promotion page (desktop D11, mobile M11). Titles/body are best-effort from the screenshot; banner art is part of the screenshot. Where a string is uncertain it is marked verified:false. Never invent an amount that is not in the screenshot.",
+  "title": "প্রমোশন",
+  "tabs": [
+    {
+      "id": "all",
+      "label": "সব"
+    },
+    {
+      "id": "promotion",
+      "label": "প্রমোশন"
+    },
+    {
+      "id": "slots",
+      "label": "Slots"
+    },
+    {
+      "id": "live-casino",
+      "label": "Live Casino"
+    },
+    {
+      "id": "sports",
+      "label": "Sports"
+    },
+    {
+      "id": "fishing",
+      "label": "Fishing"
+    },
+    {
+      "id": "card",
+      "label": "Card"
+    },
+    {
+      "id": "lottery",
+      "label": "Lottery"
+    },
+    {
+      "id": "table",
+      "label": "Table"
+    },
+    {
+      "id": "arcade",
+      "label": "Arcade"
+    },
+    {
+      "id": "crash",
+      "label": "Crash"
+    }
+  ],
+  "grid": {
+    "desktopColumns": 3,
+    "mobileColumns": 1,
+    "gap": 12,
+    "cardRadius": 4
+  },
+  "cta": {
+    "register": "এখনই নিবন্ধন করুন",
+    "details": "বিস্তারিত"
+  },
+  "cards": [
+    {
+      "id": "deposit-7-unlimited",
+      "kind": "Deposit",
+      "title": "৭% আনলিমিটেড ডিপোজিট বোনাস",
+      "body": "প্রতিদিন আপনার ডিপোজিটে ৭% বোনাস",
+      "art": "/assets/promotions/promo-01.png",
+      "verified": false
+    },
+    {
+      "id": "deposit-5-plus-2",
+      "kind": "Promotion",
+      "title": "৫% প্লাস ২টি আনলিমিটেড ডিপোজিট বোনাস",
+      "body": "প্রতিদিন প্রথম ডিপোজিটে ৫% বোনাস",
+      "art": "/assets/promotions/promo-02.png",
+      "verified": false
+    },
+    {
+      "id": "heyvip-month-3",
+      "kind": "Promotion",
+      "title": "HEYVIP এর ৩য় মাসের সেরা অ্যাওয়ার্ড",
+      "body": "HEYVIP এর ৩য় মাসের সেরা অ্যাওয়ার্ড",
+      "art": "/assets/promotions/promo-03.png",
+      "verified": false
+    },
+    {
+      "id": "deposit-7-bkash",
+      "kind": "Deposit",
+      "title": "৭% বিকাশ আনলিমিটেড ডিপোজিট বোনাস",
+      "body": "প্রতিদিন আপনার ডিপোজিটে ৭% বোনাস",
+      "art": "/assets/promotions/promo-04.png",
+      "verified": false
+    },
+    {
+      "id": "sports-18-rebate",
+      "kind": "Promotion",
+      "title": "১৮% ডেইলি রিবেট বোনাস স্পোর্টস",
+      "body": "প্রতিদিন স্পোর্টসে ১৮% রিবেট",
+      "art": "/assets/promotions/promo-05.png",
+      "verified": false
+    },
+    {
+      "id": "slots-8000",
+      "kind": "Promotion",
+      "title": "৳৮,০০০ সেরা জেতা",
+      "body": "সকল স্লটে ইনস্ট্যান্ট ক্যাশ",
+      "art": "/assets/promotions/promo-06.png",
+      "verified": false
+    },
+    {
+      "id": "jili-600",
+      "kind": "Deposit",
+      "title": "JILI ৳৬০০ সেরা জেতা",
+      "body": "HEYVIP এর ৩য় মাসের সেরা গেম",
+      "art": "/assets/promotions/promo-07.png",
+      "verified": false
+    },
+    {
+      "id": "winner-board-8000",
+      "kind": "Promotion",
+      "title": "৳৮,০০০ সেরা জেতা",
+      "body": "JILI & FC স্লটসহ বিজয়ী বোর্ড",
+      "art": "/assets/promotions/promo-08.png",
+      "verified": false
+    },
+    {
+      "id": "combo-3-rebate",
+      "kind": "Promotion",
+      "title": "৩% রিবেট COMBO স্লট গেমস",
+      "body": "প্রতিদিন ৩% রিবেট",
+      "art": "/assets/promotions/promo-09.png",
+      "verified": false
+    },
+    {
+      "id": "pp-3-rebate",
+      "kind": "Promotion",
+      "title": "৩% রিবেট PP স্লট গেমস",
+      "body": "প্রতিদিন ৩% রিবেট",
+      "art": "/assets/promotions/promo-10.png",
+      "verified": false
+    }
+  ],
+  "rules": [
+    "Read every amount from the screenshot before rendering; do not substitute a different number.",
+    "Banner art is licensed; use the captured screenshot crop or a same-aspect placeholder.",
+    "Buttons: details = outline grey; register = solid green."
+  ],
+  "artSource": {
+    "file": "Screenshot Desktop View/11 - Promotion.jpeg",
+    "rects": "390x102 at x=390/795/1200, y=220/497/774/1051",
+    "note": "crop_assets.js regenerates these"
+  }
+}

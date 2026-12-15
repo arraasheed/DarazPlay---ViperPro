@@ -1,0 +1,609 @@
+=== BLOCK 2 of 5 — DESIGN TOKENS + THEMES + GEOMETRY ===
+Paste as the SECOND message. Reply only "BLOCK 2 OK".
+Load the CSS exactly as given; never replace a token with a literal colour.
+
+--- FILE: 03_TOKENS.css ---
+/* ============================================================
+   DarazPlay — Design Tokens (single source of truth)
+   Rule: components may ONLY use var(--…). No literal hex.
+   ============================================================ */
+
+:root {
+  /* ---------- Brand: DarazPlay (default) ---------- */
+  --bg-page: #DFDBDA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F4F2F1;
+  --bg-header: #147B44;
+  --bg-sidebar: #147B44;
+  --bg-elevated: #FFFFFF;
+  --nav-text: #FFFFFF;
+  --nav-text-muted: #CFE9DA;
+  --nav-hover: rgba(255, 255, 255, 0.08);
+  --nav-active-bar: #C9F45C;
+
+  --brand-primary: #147B44;
+  --brand-primary-deep: #0E6436;
+  --brand-primary-soft: #1E9E58;
+  --brand-accent: #FFD400;
+  --brand-accent-2: #C9F45C;
+  --brand-accent-ink: #1A1A1A;
+
+  --card-bg: #197E46;
+  --card-bg-alt: #FFFFFF;
+  --card-border: transparent;
+  --card-text: #FFFFFF;
+
+  --text-primary: #1A1A1A;
+  --text-secondary: #5A5A5A;
+  --text-muted: #8A8A8A;
+  --text-on-brand: #FFFFFF;
+  --text-on-card: #FFFFFF;
+
+  --cta: #147B44;
+  --cta-text: #FFFFFF;
+  --cta-hover: #0E6436;
+  --cta-gold: #F2C200;
+  --cta-gold-text: #1A1A1A;
+
+  --alert: #E23A3A;
+  --success: #1E9E58;
+  --warning: #F2A900;
+  --info: #6C63D9;
+
+  --input-bg: #FFFFFF;
+  --input-border: #DADADA;
+  --input-placeholder: #9A9A9A;
+  --input-focus: #147B44;
+  --input-error: #E23A3A;
+
+  --divider: #E6E3E1;
+  --overlay: rgba(0, 0, 0, 0.55);
+  --skeleton: #E9E6E4;
+  --skeleton-shine: #F6F4F3;
+
+  /* ---------- Layout geometry ---------- */
+  --header-h: 61px;
+  --header-h-tablet: 72px;
+  --header-h-mobile: 56px;
+  --sidebar-w: 63px;
+  --sidebar-w-expanded: 250px;
+  --container-w: 1200px;
+  --container-pad: 16px;
+  --bottom-bar-h: 60px;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+  --card-w: 193px;
+  --card-h: 156px;
+  --card-thumb-h: 115px;
+  --gap-grid: 12px;
+
+  /* ---------- Typography ---------- */
+  /* Load Assets/fonts/noto-sans-bengali/fonts.css BEFORE this file. */
+  --font-sans: "Noto Sans Bengali", "Helvetica Neue", "Hind Siliguri", Arial, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", sans-serif;
+  --font-ui: "Helvetica Neue", "Noto Sans Bengali", Arial, sans-serif;
+  --line-bn: 1.6;
+  --fs-10: 10px;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+  --fs-40: 40px;
+  --lh-tight: 1.2;
+  --lh-normal: 1.45;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Spacing ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.18);
+  --shadow-modal: 0 12px 40px rgba(0, 0, 0, 0.35);
+
+  /* ---------- Motion ---------- */
+  --t-fast: 120ms;
+  --t-base: 180ms;
+  --t-slow: 220ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- z-index ---------- */
+  --z-header: 100;
+  --z-sidebar: 90;
+  --z-bottom: 95;
+  --z-drawer: 900;
+  --z-modal: 1000;
+  --z-popup: 1100;
+  --z-chat: 1200;
+  --z-toast: 1300;
+  --z-loader: 9999;
+}
+
+/* ============================================================
+   THEME OVERRIDES — set data-theme on <html>
+   ============================================================ */
+
+/* TKBaazi — light canvas, green + gold */
+[data-theme="tkbaazi"] {
+  --bg-page: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F7F7F5;
+  --bg-header: #1E7B3C;
+  --bg-sidebar: #FFFFFF;
+  --nav-text: #111111;
+  --nav-text-muted: #6B6B6B;
+  --nav-hover: rgba(30, 123, 60, 0.08);
+  --nav-active-bar: #F0B429;
+  --brand-primary: #1E7B3C;
+  --brand-primary-deep: #155E2D;
+  --brand-accent: #F0B429;
+  --brand-accent-2: #FFE082;
+  --card-bg: #FFFFFF;
+  --card-bg-alt: #FFFFFF;
+  --card-border: #E6E6E6;
+  --card-text: #111111;
+  --text-primary: #111111;
+  --text-secondary: #5A5A5A;
+  --text-on-card: #111111;
+  --cta: #1E7B3C;
+  --cta-text: #FFFFFF;
+  --cta-hover: #155E2D;
+  --radius: 6px;
+}
+
+/* JoyWin88 — dark canvas, gold */
+[data-theme="joywin88"] {
+  --bg-page: #0D0D0D;
+  --bg-surface: #161616;
+  --bg-surface-alt: #1C1C1C;
+  --bg-header: #000000;
+  --bg-sidebar: #141414;
+  --nav-text: #D8D8D8;
+  --nav-text-muted: #9A9A9A;
+  --nav-hover: rgba(242, 194, 0, 0.12);
+  --nav-active-bar: #F2C200;
+  --brand-primary: #F2C200;
+  --brand-primary-deep: #B89400;
+  --brand-accent: #F5C542;
+  --brand-accent-2: #FFE680;
+  --card-bg: #1C1C1C;
+  --card-bg-alt: #1C1C1C;
+  --card-border: #2A2A2A;
+  --card-text: #EDEDED;
+  --text-primary: #EDEDED;
+  --text-secondary: #B5B5B5;
+  --text-muted: #9A9A9A;
+  --text-on-card: #EDEDED;
+  --cta: #F2C200;
+  --cta-text: #000000;
+  --cta-hover: #B89400;
+  --divider: #2A2A2A;
+  --input-bg: #1C1C1C;
+  --input-border: #333333;
+  --skeleton: #242424;
+  --skeleton-shine: #2E2E2E;
+  --radius: 8px;
+}
+
+/* BetVisa — dark canvas, neon yellow */
+[data-theme="betvisa"] {
+  --bg-page: #0A0A0A;
+  --bg-surface: #141414;
+  --bg-surface-alt: #181818;
+  --bg-header: #000000;
+  --bg-sidebar: #0F0F0F;
+  --nav-text: #EDEDED;
+  --nav-text-muted: #A0A0A0;
+  --nav-hover: rgba(255, 212, 0, 0.14);
+  --nav-active-bar: #FFD400;
+  --brand-primary: #FFD400;
+  --brand-primary-deep: #C9A800;
+  --brand-accent: #FFD400;
+  --brand-accent-2: #FFF200;
+  --card-bg: #181818;
+  --card-bg-alt: #181818;
+  --card-border: #2A2A2A;
+  --card-text: #F5F5F5;
+  --text-primary: #F5F5F5;
+  --text-secondary: #BDBDBD;
+  --text-muted: #A0A0A0;
+  --text-on-card: #F5F5F5;
+  --cta: #FFD400;
+  --cta-text: #000000;
+  --cta-hover: #C9A800;
+  --divider: #2A2A2A;
+  --input-bg: #181818;
+  --input-border: #333333;
+  --skeleton: #222222;
+  --skeleton-shine: #2C2C2C;
+  --radius: 8px;
+}
+
+/* Khelaghor — dark maroon, red */
+[data-theme="khelaghor"] {
+  --bg-page: #0B0B0B;
+  --bg-surface: #150C0C;
+  --bg-surface-alt: #1A1010;
+  --bg-header: #1A0606;
+  --bg-sidebar: #0A0A0A;
+  --nav-text: #F2F2F2;
+  --nav-text-muted: #B0A0A0;
+  --nav-hover: rgba(229, 57, 53, 0.14);
+  --nav-active-bar: #E53935;
+  --brand-primary: #E53935;
+  --brand-primary-deep: #B71C1C;
+  --brand-accent: #FF5252;
+  --brand-accent-2: #FF8A80;
+  --card-bg: #1A1010;
+  --card-bg-alt: #1A1010;
+  --card-border: #3A1414;
+  --card-text: #F5F5F5;
+  --text-primary: #F5F5F5;
+  --text-secondary: #C9B5B5;
+  --text-muted: #B0A0A0;
+  --text-on-card: #F5F5F5;
+  --cta: #E53935;
+  --cta-text: #FFFFFF;
+  --cta-hover: #B71C1C;
+  --divider: #3A1414;
+  --input-bg: #1A1010;
+  --input-border: #3A1414;
+  --skeleton: #241414;
+  --skeleton-shine: #2E1A1A;
+  --radius: 6px;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+html {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+body { background: var(--bg-page); min-height: 100dvh; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Utilities used by components
+   ============================================================ */
+.container-1200 { width: 100%; max-width: var(--container-w); margin-inline: auto; padding-inline: var(--container-pad); }
+.page-bg { background: var(--bg-page); }
+.surface { background: var(--bg-surface); }
+.text-muted { color: var(--text-muted); }
+.divider { border-top: 1px solid var(--divider); }
+.card-radius { border-radius: var(--radius); }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-shine) 37%, var(--skeleton) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius);
+}
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* Route transition */
+.route-fade { animation: routeFade var(--t-base) var(--ease-out); }
+@keyframes routeFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   BRAND KIT v2 — additive aliases (23_BRAND_KIT.md)
+   Do not override existing values. These resolve per [data-theme]
+   through the tokens above, so a new brand only redefines the
+   --bg-* / --text-* / --brand-primary* / --radius set.
+   ============================================================ */
+:root {
+  --brand-on-primary: var(--text-on-brand);
+  --brand-primary-hover: var(--brand-primary-deep);
+  --brand-primary-active: var(--brand-primary-deep);
+  --brand-secondary: var(--bg-header);
+  --brand-bg: var(--bg-page);
+  --brand-surface: var(--bg-surface);
+  --brand-surface-2: var(--bg-surface-alt);
+  --brand-text: var(--text-primary);
+  --brand-text-muted: var(--text-muted);
+  --brand-border: var(--divider);
+  --brand-focus: var(--brand-accent);
+  --brand-radius: var(--radius);
+}
+
+
+--- FILE: 04_THEMES.json ---
+{
+  "_comment": "Theme registry. ONE component codebase. Switch data-theme on <html>. Layout keys are consumed by shells; colors must also be mirrored in tokens.css overrides.",
+  "themes": [
+    {
+      "id": "darazplay",
+      "name": "DarazPlay",
+      "logo": { "light": "/assets/desktop/brand-logo.png", "dark": "/assets/desktop/brand-logo.png", "loader": "/assets/brand/darazplay-loader.svg" },
+      "colors": {
+        "bgPage": "#DFDBDA", "bgSurface": "#FFFFFF", "bgHeader": "#147B44", "bgSidebar": "#147B44",
+        "navText": "#FFFFFF", "primary": "#147B44", "primaryDeep": "#0E6436",
+        "accent": "#FFD400", "accent2": "#C9F45C", "cardBg": "#197E46", "cardBorder": "transparent",
+        "text": "#1A1A1A", "textOnCard": "#FFFFFF", "textMuted": "#8A8A8A",
+        "cta": "#147B44", "ctaText": "#FFFFFF", "alert": "#E23A3A"
+      },
+      "layout": { "radius": 4, "headerHeight": 61, "sidebarDefault": "collapsed", "navStyle": "flat", "sidebarBg": "brand" }
+    },
+    {
+      "id": "tkbaazi",
+      "name": "TKBaazi",
+      "logo": { "light": "/assets/brand/tkbaazi-logo.svg", "dark": "/assets/brand/tkbaazi-logo.svg", "loader": "/assets/brand/tkbaazi-loader.svg" },
+      "colors": {
+        "bgPage": "#FFFFFF", "bgSurface": "#FFFFFF", "bgHeader": "#1E7B3C", "bgSidebar": "#FFFFFF",
+        "navText": "#111111", "primary": "#1E7B3C", "primaryDeep": "#155E2D",
+        "accent": "#F0B429", "accent2": "#FFE082", "cardBg": "#FFFFFF", "cardBorder": "#E6E6E6",
+        "text": "#111111", "textOnCard": "#111111", "textMuted": "#5A5A5A",
+        "cta": "#1E7B3C", "ctaText": "#FFFFFF", "alert": "#D32F2F"
+      },
+      "layout": { "radius": 6, "headerHeight": 61, "sidebarDefault": "collapsed", "navStyle": "flat", "sidebarBg": "brand" }
+    },
+    {
+      "id": "joywin88",
+      "name": "JoyWin88",
+      "logo": { "light": "/assets/brand/joywin88-logo.svg", "dark": "/assets/brand/joywin88-logo.svg", "loader": "/assets/brand/joywin88-loader.svg" },
+      "colors": {
+        "bgPage": "#0D0D0D", "bgSurface": "#161616", "bgHeader": "#000000", "bgSidebar": "#141414",
+        "navText": "#D8D8D8", "primary": "#F2C200", "primaryDeep": "#B89400",
+        "accent": "#F5C542", "accent2": "#FFE680", "cardBg": "#1C1C1C", "cardBorder": "#2A2A2A",
+        "text": "#EDEDED", "textOnCard": "#EDEDED", "textMuted": "#9A9A9A",
+        "cta": "#F2C200", "ctaText": "#000000", "alert": "#F24242"
+      },
+      "layout": { "radius": 8, "headerHeight": 61, "sidebarDefault": "collapsed", "navStyle": "flat", "sidebarBg": "brand" }
+    },
+    {
+      "id": "betvisa",
+      "name": "BetVisa",
+      "logo": { "light": "/assets/brand/betvisa-logo.svg", "dark": "/assets/brand/betvisa-logo.svg", "loader": "/assets/brand/betvisa-loader.svg" },
+      "colors": {
+        "bgPage": "#0A0A0A", "bgSurface": "#141414", "bgHeader": "#000000", "bgSidebar": "#0F0F0F",
+        "navText": "#EDEDED", "primary": "#FFD400", "primaryDeep": "#C9A800",
+        "accent": "#FFD400", "accent2": "#FFF200", "cardBg": "#181818", "cardBorder": "#2A2A2A",
+        "text": "#F5F5F5", "textOnCard": "#F5F5F5", "textMuted": "#A0A0A0",
+        "cta": "#FFD400", "ctaText": "#000000", "alert": "#FF4D4D"
+      },
+      "layout": { "radius": 8, "headerHeight": 61, "sidebarDefault": "collapsed", "navStyle": "flat", "sidebarBg": "brand" }
+    },
+    {
+      "id": "khelaghor",
+      "name": "Khelaghor",
+      "logo": { "light": "/assets/brand/khelaghor-logo.svg", "dark": "/assets/brand/khelaghor-logo.svg", "loader": "/assets/brand/khelaghor-loader.svg" },
+      "colors": {
+        "bgPage": "#0B0B0B", "bgSurface": "#150C0C", "bgHeader": "#1A0606", "bgSidebar": "#0A0A0A",
+        "navText": "#F2F2F2", "primary": "#E53935", "primaryDeep": "#B71C1C",
+        "accent": "#FF5252", "accent2": "#FF8A80", "cardBg": "#1A1010", "cardBorder": "#3A1414",
+        "text": "#F5F5F5", "textOnCard": "#F5F5F5", "textMuted": "#B0A0A0",
+        "cta": "#E53935", "ctaText": "#FFFFFF", "alert": "#FF5252"
+      },
+      "layout": { "radius": 6, "headerHeight": 61, "sidebarDefault": "collapsed", "navStyle": "flat", "sidebarBg": "brand" }
+    }
+  ],
+  "defaultTheme": "darazplay",
+  "switching": {
+    "mechanism": "document.documentElement.dataset.theme = id",
+    "persistKey": "dp.theme",
+    "rule": "Layout must not change between themes. Only colors and radius do. headerHeight, navStyle, sidebarBg and sidebarDefault stay fixed."
+  }
+}
+
+
+--- FILE: 05_COMPONENT_GEOMETRY.json ---
+{
+  "_comment": "Exact geometry contract. Units are CSS px. 'verified' = measured from live DOM/screenshots; 'approx' = measured from screenshot pixels (allow +/-2px). Components must use these numbers.",
+  "breakpoints": {
+    "desktopXL": ">=1440",
+    "desktop": "1200-1439",
+    "laptop": "1024-1199",
+    "tablet": "768-1023",
+    "mobile": "<=767",
+    "shellRule": ">=1024 => DesktopShell ; <=1023 => MobileShell (includes iPad 820)"
+  },
+  "shells": {
+    "desktop": {
+      "header": { "height": 61, "position": "fixed", "left": 63, "right": 0, "top": 0, "z": 100, "verified": true },
+      "sidebar": { "widthCollapsed": 63, "widthExpanded": 250, "position": "fixed", "top": 0, "left": 0, "height": "100vh", "z": 90, "transitionMs": 220, "togglePoint": "30,30", "verified": true },
+      "body": { "marginLeft": 63, "paddingTop": 61, "scrollContainer": ".layout-desktop__body", "overflowY": "auto", "height": "100vh", "verified": true },
+      "container": { "width": 1200, "marginInline": "auto", "verified": true }
+    },
+    "mobile": {
+      "header": { "heightMobile": 56, "heightTablet": 84, "position": "fixed", "top": 0, "left": 0, "right": 0, "verifiedMobile": true, "tabletApprox": true },
+      "drawer": { "width": "84%", "maxWidth": 320, "slideFrom": "left", "z": 900 },
+      "bottomBar": { "height": 60, "heightTablet": 76, "position": "fixed", "bottom": 0, "itemsLoggedOut": 3, "itemsLoggedIn": 4 },
+      "body": { "paddingTop": 56, "paddingBottom": 60 }
+    }
+  },
+  "header": {
+    "logo": { "desktopW": 189, "desktopH": 25, "left": 24, "mobileW": 120, "mobileH": 20 },
+    "rightClusterGap": 16,
+    "walletPill": { "height": 34, "radius": 999, "paddingX": 12, "bg": "rgba(255,255,255,.12)" },
+    "depositButton": { "height": 34, "radius": 4, "paddingX": 16, "bg": "var(--brand-accent)", "color": "var(--brand-accent-ink)" },
+    "liveDot": 8,
+    "verified": true
+  },
+  "sidebar": {
+    "rowHeight": 48,
+    "iconSize": 24,
+    "labelFontSize": 14,
+    "activeBarWidth": 3,
+    "groupChevron": 12,
+    "items": ["হোম", "হট গেম", "স্লট", "ক্র্যাশ", "ক্যাসিনো", "স্পোর্ট", "আর্কেড", "টেবিল", "লটারি", "ফিশিং", "প্রমোশন", "বিজয়ীদের তালিকা", "VIP", "ডাউনলোড"],
+    "sportSubmenu": ["SBO", "SABA", "CMD", "BTI", "HORSE", "PINNACLE"],
+    "default": "collapsed",
+    "verified": true
+  },
+  "categoryBar": {
+    "height": 76,
+    "bg": "var(--bg-header)",
+    "items": 9,
+    "icon": 40,
+    "gap": 24,
+    "active": { "bg": "rgba(255,255,255,.14)", "text": "#FFFFFF", "caret": true },
+    "verified": true
+  },
+  "hero": {
+    "desktop": { "width": 1200, "height": 342, "x": 389, "y": 61, "radius": 8, "arrows": true, "dots": true, "autoplayMs": 5000 },
+    "mobile": { "width": "100vw", "aspect": "16 / 9", "radius": 0 },
+    "verified": true
+  },
+  "marquee": { "height": 36, "icon": "speaker", "speedPxPerSec": 60, "verified": true },
+  "sectionTitle": { "height": 28, "barWidth": 4, "barColor": "var(--brand-accent-2)", "fontSize": 18, "fontWeight": 700, "gap": 8, "verified": true },
+  "gameGrid": {
+    "cols": { "desktopXL": 8, "desktop": 8, "laptop": 6, "tablet": 4, "mobile": 4 },
+    "gap": { "desktop": 12, "tablet": 16, "mobile": 8 },
+    "providerPageCols": { "desktop": 6, "tablet": 4, "mobile": 2 },
+    "verified": true
+  },
+  "gameCard": {
+    "desktop": { "width": 193, "height": 156, "thumbHeight": 115, "titleFontSize": 13, "titleLines": 1, "radius": 4, "bg": "var(--card-bg)" },
+    "mobile": { "width": "fluid", "aspect": "1.24 / 1", "titleFontSize": 12 },
+    "hover": { "transform": "translateY(-2px)", "shadow": "var(--shadow-card)", "durationMs": 150 },
+    "elements": ["thumbnail", "providerWatermark", "favoriteHeart", "title"],
+    "verified": true
+  },
+  "providerTabs": {
+    "height": 44,
+    "gap": 8,
+    "paddingX": 12,
+    "fontSize": 13,
+    "active": { "bg": "var(--brand-primary)", "color": "#FFFFFF", "radius": 4 },
+    "idle": { "bg": "transparent", "color": "var(--text-primary)", "border": "1px solid var(--divider)" },
+    "scroll": "horizontal",
+    "verified": true
+  },
+  "jackpotBanner": {
+    "desktop": { "width": 1200, "height": 250, "radius": 8 },
+    "mobile": { "width": "100%", "aspect": "3 / 1" },
+    "labels": ["MINI", "GRAND", "MAJOR"],
+    "verified": true
+  },
+  "matchCard": {
+    "desktop": { "width": 285, "height": 160, "radius": 6 },
+    "elements": ["teamA", "teamB", "flags", "tournament", "date", "time"],
+    "verified": false,
+    "note": "Measure exactly from 01 - Home.jpeg favourites row."
+  },
+  "footer": {
+    "bg": "var(--bg-surface)",
+    "columns": 4,
+    "blocks": ["officialPartner", "community", "payments", "links"],
+    "seoParagraph": true,
+    "copyright": true,
+    "verified": true
+  },
+  "modal": {
+    "backdrop": "rgba(0,0,0,.55)",
+    "radius": 8,
+    "headerHeight": 48,
+    "desktop": { "loginWidth": 375, "signupWidth": 480, "winnerWidth": 720, "winnerHeight": 640, "fundsWidth": 375, "fundsHeight": 700, "fundsX": 773, "fundsY": 190 },
+    "mobile": { "width": "100vw", "height": "100dvh", "radius": 0 },
+    "closeButton": { "size": 32, "position": "top-right" },
+    "verified": true
+  },
+  "funds": {
+    "title": "ফান্ডস",
+    "tabs": ["ডিপোজিট", "উইথড্র"],
+    "tabActive": { "bg": "#F2C200", "color": "#1A1A1A", "height": 40 },
+    "tabIdle": { "bg": "#0E6436", "color": "#FFFFFF", "height": 40 },
+    "walletPanel": { "bg": "var(--brand-primary)", "label": "মেইন ওয়ালেট", "balanceFontSize": 28 },
+    "sectionCard": { "bg": "#FFFFFF", "radius": 4, "padding": 16, "marginBottom": 12 },
+    "sectionTitle": { "fontSize": 16, "fontWeight": 700, "color": "var(--brand-primary)", "barWidth": 4 },
+    "verified": true
+  },
+  "deposit": {
+    "methods": ["নগদ", "বিকাশ", "রকেট", "UPay", "Tunepay"],
+    "channels": ["AP-ক্যাশ আউট", "SP-ক্যাশ আউট", "SP-ক্যাশ আউট অটো", "EP-সেন্ড মানি", "SP-সেন্ড মানি", "P2P-সেন্ড মানি"],
+    "presets": ["২,০০০", "৫,০০০", "১০,০০০", "১৫,০০০", "২০,০০০", "৩০,০০০", "১,০০০", "১০০"],
+    "min": 100,
+    "rangeLabel": "৳ ২০০.০০ - ৳ ৩০,০০০.০০",
+    "autopayCountdownSec": 1200,
+    "verified": true
+  },
+  "withdraw": {
+    "methods": ["নগদ", "বিকাশ", "রকেট", "UPay", "Tunepay"],
+    "methodGrid": "3 + 2",
+    "min": 300,
+    "max": 25000,
+    "rangeLabel": "৳ ৩০০.০০ - ৳ ২৫,০০০.০০",
+    "presets": ["৩০০", "১,০০০", "২,০০০", "৫,০০০", "১০,০০০", "১৫,০০০", "২০,০০০", "২৫,০০০"],
+    "presetGrid": "4 x 2",
+    "phoneSection": "ফোন নম্বর নির্বাচন করুন",
+    "phoneHelper": "－Support up to 5 phone number－",
+    "addPhone": { "label": "+ Add Phone Number", "bg": "#6C63D9", "color": "#FFFFFF" },
+    "submit": "সাবমিট",
+    "errorDialog": { "title": "নোটিফিকেশন", "body": "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়" },
+    "blockedNotice": "ভেরিফিকেশন প্রয়োজন",
+    "verified": true
+  },
+  "loader": {
+    "maskBg": "#DFDBDA",
+    "videoRenderedW": 70,
+    "videoRenderedH": 73,
+    "source": "150x150 webm, 0.96s, 25fps, 24 frames, loop",
+    "fallbackTrack": { "w": 64, "h": 9, "radius": 999, "bg": "#2B2B2B" },
+    "fadeOutMs": 300,
+    "verified": true
+  },
+  "bottomBar": {
+    "height": 60,
+    "bg": "var(--brand-primary)",
+    "items": ["হোম", "প্রমোশন", "ডিপোজিট", "মাই একাউন্ট"],
+    "icon": 22,
+    "fontSize": 12,
+    "verified": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Winner board modal (desktop D12, mobile M12). Visible labels are copied; the numeric rows are SAMPLE data only (the live board changes). Mark them as demo in the UI.",
+  "modal": {
+    "title": "বিজয়ীদের তালিকা",
+    "close": true,
+    "widthDesktop": 375,
+    "heightDesktop": 700,
+    "fullScreenMobile": true
+  },
+  "tabs": [
+    { "id": "hero", "label": "বীর তালিকা", "active": true },
+    { "id": "first", "label": "প্রথম যে পৌঁছাবে" }
+  ],
+  "leaderboard": {
+    "selectLabel": "All Slots - DailyLeaderboard",
+    "sectionTitle": "শেষ তালিকা",
+    "dateRange": "2026/10/11 - 2026/12/31",
+    "countdown": { "days": 0, "hours": 21, "minutes": 52, "seconds": 16, "labels": ["day", "hr", "min", "sec"] },
+    "columns": ["rank", "user", "score", "prize"],
+    "topThree": [
+      { "rank": 2, "user": "na***22", "score": 334740, "prize": 1000, "medal": "silver" },
+      { "rank": 1, "user": "ar***on", "score": 374966, "prize": 1500, "medal": "gold" },
+      { "rank": 3, "user": "uj***3s", "score": 307376, "prize": 500, "medal": "bronze" }
+    ],
+    "rows": [
+      { "rank": 4, "user": "ha***11", "score": 0, "prize": 0 }
+    ]
+  },
+  "buttons": {
+    "copy": "কপি",
+    "close": "বন্ধ করুন"
+  },
+  "rules": [
+    "Use the screenshot for exact avatar art; do not generate fake faces.",
+    "Numbers are demo-only; label the modal 'ডেমো' if the backend is not connected.",
+    "Tabs switch without closing the modal; keep scroll position at top."
+  ]
+}

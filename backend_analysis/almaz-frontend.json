@@ -1,0 +1,659 @@
+{
+  "generatedAt": "2026-12-12T01:19:40.641Z",
+  "name": "almaz-frontend",
+  "root": "D:\\ONLINE CASINO PLATFROM___SOURCE CODE\\REAL_LATEST_PREMIUM_SCRIPT___FROM---M\\ALMAZ",
+  "framework": "Vue/JS (no Laravel backend)",
+  "php": null,
+  "composer": {
+    "name": null,
+    "description": null,
+    "require": {},
+    "requireDev": {}
+  },
+  "counts": {
+    "files": 64,
+    "php": 0,
+    "blade": 0,
+    "vue": 49,
+    "migrations": 0,
+    "sqlDumps": 0,
+    "controllers": 0,
+    "models": 0,
+    "routes": 0,
+    "tests": 0
+  },
+  "routes": [],
+  "controllers": [],
+  "models": [],
+  "migrations": [],
+  "sqlTables": [],
+  "jobs": [],
+  "commands": [],
+  "schedule": [],
+  "events": [],
+  "listeners": [],
+  "notifications": [],
+  "features": {
+    "auth": {
+      "count": 5,
+      "evidence": [
+        {
+          "file": "src/components/modals/SignIn.vue",
+          "sample": "password"
+        },
+        {
+          "file": "src/components/modals/SignUp.vue",
+          "sample": "login"
+        },
+        {
+          "file": "src/components/modals/TwoFactorSettings.vue",
+          "sample": "Password"
+        },
+        {
+          "file": "src/components/pages/settings/Secure.vue",
+          "sample": "login"
+        },
+        {
+          "file": "src/views/Settings.vue",
+          "sample": "login"
+        }
+      ]
+    },
+    "jwt": {
+      "count": 0,
+      "evidence": []
+    },
+    "sanctum": {
+      "count": 0,
+      "evidence": []
+    },
+    "twofa": {
+      "count": 2,
+      "evidence": [
+        {
+          "file": "src/components/modals/TwoFactorSettings.vue",
+          "sample": "two-factor"
+        },
+        {
+          "file": "src/components/pages/settings/Secure.vue",
+          "sample": "two-factor"
+        }
+      ]
+    },
+    "wallet": {
+      "count": 11,
+      "evidence": [
+        {
+          "file": "src/App.vue",
+          "sample": "balance"
+        },
+        {
+          "file": "src/components/layout/Header/Header.vue",
+          "sample": "balance"
+        },
+        {
+          "file": "src/components/modals/Forgot.vue",
+          "sample": "wallet"
+        },
+        {
+          "file": "src/components/modals/FriendsClub.vue",
+          "sample": "wallet"
+        },
+        {
+          "file": "src/components/modals/SignUp.vue",
+          "sample": "wallet"
+        },
+        {
+          "file": "src/components/modals/Wallet.vue",
+          "sample": "wallet"
+        },
+        {
+          "file": "src/components/pages/help/HelpCard.vue",
+          "sample": "wallet"
+        },
+        {
+          "file": "src/components/pages/settings/Index.vue",
+          "sample": "wallet"
+        },
+        {
+          "file": "src/router/index.js",
+          "sample": "wallet"
+        },
+        {
+          "file": "src/views/game/Index.vue",
+          "sample": "wallet"
+        },
+        {
+          "file": "src/views/Wallet.vue",
+          "sample": "wallet"
+        }
+      ]
+    },
+    "ledger": {
+      "count": 0,
+      "evidence": []
+    },
+    "deposit": {
+      "count": 3,
+      "evidence": [
+        {
+          "file": "src/components/modals/Wallet.vue",
+          "sample": "deposit"
+        },
+        {
+          "file": "src/components/pages/partner/stats/Index.vue",
+          "sample": "deposit"
+        },
+        {
+          "file": "src/views/Wallet.vue",
+          "sample": "deposit"
+        }
+      ]
+    },
+    "withdraw": {
+      "count": 3,
+      "evidence": [
+        {
+          "file": "src/components/modals/Wallet.vue",
+          "sample": "withdraw"
+        },
+        {
+          "file": "src/components/pages/partner/stats/Index.vue",
+          "sample": "withdraw"
+        },
+        {
+          "file": "src/views/Wallet.vue",
+          "sample": "withdraw"
+        }
+      ]
+    },
+    "kyc": {
+      "count": 14,
+      "evidence": [
+        {
+          "file": "package.json",
+          "sample": "verification"
+        },
+        {
+          "file": "src/components/modals/Confirm.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/components/modals/Forgot.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/components/modals/FriendsClub.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/components/modals/Promo.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/components/modals/SignIn.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/components/modals/SignUp.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/components/modals/Stats.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/components/modals/TwoFactorSettings.vue",
+          "sample": "verification"
+        },
+        {
+          "file": "src/components/modals/Wallet.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/components/pages/settings/Verification.vue",
+          "sample": "verification"
+        },
+        {
+          "file": "src/router/index.js",
+          "sample": "document"
+        },
+        {
+          "file": "src/views/Main.vue",
+          "sample": "document"
+        },
+        {
+          "file": "src/views/Settings.vue",
+          "sample": "Verification"
+        }
+      ]
+    },
+    "bonus": {
+      "count": 4,
+      "evidence": [
+        {
+          "file": "src/views/game/Index.vue",
+          "sample": "Bonus"
+        },
+        {
+          "file": "src/views/Lobby.vue",
+          "sample": "bonus"
+        },
+        {
+          "file": "src/views/Main.vue",
+          "sample": "Bonus"
+        },
+        {
+          "file": "src/views/Promotions.vue",
+          "sample": "Bonus"
+        }
+      ]
+    },
+    "affiliate": {
+      "count": 0,
+      "evidence": []
+    },
+    "vip": {
+      "count": 0,
+      "evidence": []
+    },
+    "mission": {
+      "count": 3,
+      "evidence": [
+        {
+          "file": "src/components/modals/Wallet.vue",
+          "sample": "mission"
+        },
+        {
+          "file": "src/views/Fair.vue",
+          "sample": "mission"
+        },
+        {
+          "file": "src/views/Wallet.vue",
+          "sample": "mission"
+        }
+      ]
+    },
+    "spin": {
+      "count": 2,
+      "evidence": [
+        {
+          "file": "src/components/modals/FriendsClub.vue",
+          "sample": "wheel"
+        },
+        {
+          "file": "src/views/Promo.vue",
+          "sample": "wheel"
+        }
+      ]
+    },
+    "sports": {
+      "count": 6,
+      "evidence": [
+        {
+          "file": "src/components/layout/Header/Header.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "src/components/layout/Leftside/Leftside.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "src/components/layout/MobileMenu/MobileMenu.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "src/router/index.js",
+          "sample": "sport"
+        },
+        {
+          "file": "src/views/Lobby.vue",
+          "sample": "lsports"
+        },
+        {
+          "file": "src/views/Sport.vue",
+          "sample": "sport"
+        }
+      ]
+    },
+    "livecasino": {
+      "count": 3,
+      "evidence": [
+        {
+          "file": "src/views/game/Index.vue",
+          "sample": "evolution"
+        },
+        {
+          "file": "src/views/Lobby.vue",
+          "sample": "pragmatic"
+        },
+        {
+          "file": "src/views/Main.vue",
+          "sample": "evolution"
+        }
+      ]
+    },
+    "gameLaunch": {
+      "count": 0,
+      "evidence": []
+    },
+    "providers": {
+      "count": 5,
+      "evidence": [
+        {
+          "file": "src/components/globals/GameCard.vue",
+          "sample": "provider"
+        },
+        {
+          "file": "src/components/globals/GamesBox.vue",
+          "sample": "provider"
+        },
+        {
+          "file": "src/views/game/Index.vue",
+          "sample": "provider"
+        },
+        {
+          "file": "src/views/Lobby.vue",
+          "sample": "provider"
+        },
+        {
+          "file": "src/views/Main.vue",
+          "sample": "provider"
+        }
+      ]
+    },
+    "gateway": {
+      "count": 0,
+      "evidence": []
+    },
+    "pix": {
+      "count": 0,
+      "evidence": []
+    },
+    "crypto": {
+      "count": 9,
+      "evidence": [
+        {
+          "file": "src/components/modals/Wallet.vue",
+          "sample": "btc"
+        },
+        {
+          "file": "src/components/pages/help/HelpCard.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "src/components/pages/loyalty/Index.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "src/views/Main.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "src/views/Privacy.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "src/views/Promo.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "src/views/Responsibility.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "src/views/Tos.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "src/views/Wallet.vue",
+          "sample": "btc"
+        }
+      ]
+    },
+    "webhook": {
+      "count": 0,
+      "evidence": []
+    },
+    "queue": {
+      "count": 0,
+      "evidence": []
+    },
+    "scheduler": {
+      "count": 0,
+      "evidence": []
+    },
+    "admin": {
+      "count": 0,
+      "evidence": []
+    },
+    "cms": {
+      "count": 22,
+      "evidence": [
+        {
+          "file": "src/App.vue",
+          "sample": "Promo"
+        },
+        {
+          "file": "src/components/layout/Header/Header.vue",
+          "sample": "promotion"
+        },
+        {
+          "file": "src/components/layout/Header/UserInfo.vue",
+          "sample": "promo"
+        },
+        {
+          "file": "src/components/layout/Leftside/Leftside.vue",
+          "sample": "promo"
+        },
+        {
+          "file": "src/components/layout/MobileMenu/MobileMenu.vue",
+          "sample": "promotion"
+        },
+        {
+          "file": "src/components/modals/Promo.vue",
+          "sample": "promo"
+        },
+        {
+          "file": "src/components/modals/SignUp.vue",
+          "sample": "promo"
+        },
+        {
+          "file": "src/components/pages/loyalty/Index.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/router/index.js",
+          "sample": "promotion"
+        },
+        {
+          "file": "src/views/Aml.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Fair.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Help.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Loyalty.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Main.vue",
+          "sample": "banner"
+        },
+        {
+          "file": "src/views/Partner.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Privacy.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Promo.vue",
+          "sample": "promo"
+        },
+        {
+          "file": "src/views/Promotions.vue",
+          "sample": "promotion"
+        },
+        {
+          "file": "src/views/Responsibility.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Settings.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Tos.vue",
+          "sample": "page"
+        },
+        {
+          "file": "src/views/Wallet.vue",
+          "sample": "page"
+        }
+      ]
+    },
+    "tournament": {
+      "count": 0,
+      "evidence": []
+    },
+    "chatbot": {
+      "count": 4,
+      "evidence": [
+        {
+          "file": "src/components/layout/Footer/Footer.vue",
+          "sample": "telegram"
+        },
+        {
+          "file": "src/components/layout/Header/UserInfo.vue",
+          "sample": "support"
+        },
+        {
+          "file": "src/views/Help.vue",
+          "sample": "support"
+        },
+        {
+          "file": "src/views/Privacy.vue",
+          "sample": "support"
+        }
+      ]
+    },
+    "i18n": {
+      "count": 5,
+      "evidence": [
+        {
+          "file": "src/components/layout/Footer/Footer.vue",
+          "sample": "Language"
+        },
+        {
+          "file": "src/components/layout/Footer/Language.vue",
+          "sample": "language"
+        },
+        {
+          "file": "src/components/modals/Forgot.vue",
+          "sample": "language"
+        },
+        {
+          "file": "src/components/modals/SignUp.vue",
+          "sample": "language"
+        },
+        {
+          "file": "src/components/pages/settings/Index.vue",
+          "sample": "Language"
+        }
+      ]
+    },
+    "bengali": {
+      "count": 0,
+      "evidence": []
+    }
+  },
+  "integrationFiles": [],
+  "providerNames": [],
+  "envKeys": [],
+  "risk": {
+    "eval": [],
+    "base64": [],
+    "gzinflate": [],
+    "ioncube": [],
+    "hardcodedSecrets": [],
+    "externalDomains": [
+      "registry.npmjs.org",
+      "opencollective.com",
+      "www.patreon.com",
+      "feross.org",
+      "tidelift.com",
+      "paulmillr.com",
+      "developer.mozilla.org",
+      "cli.vuejs.org",
+      "elsikora-image-router.com",
+      "friends-casino36.com",
+      "friends-casino.onl",
+      "vk.com",
+      "sun9-north.userapi.com"
+    ],
+    "missingMigrations": false
+  },
+  "tests": [],
+  "views": {
+    "bladeSample": [],
+    "vueSample": [
+      "src/App.vue",
+      "src/components/charts/LineChart.vue",
+      "src/components/globals/GameCard.vue",
+      "src/components/globals/GamesBox.vue",
+      "src/components/layout/Footer/Footer.vue",
+      "src/components/layout/Footer/Language.vue",
+      "src/components/layout/Header/Header.vue",
+      "src/components/layout/Header/UserInfo.vue",
+      "src/components/layout/Leftside/Leftside.vue",
+      "src/components/layout/MobileMenu/MobileMenu.vue",
+      "src/components/layout/Rightside/Rightside.vue",
+      "src/components/modals/Confirm.vue",
+      "src/components/modals/Forgot.vue",
+      "src/components/modals/FriendsClub.vue",
+      "src/components/modals/Promo.vue",
+      "src/components/modals/SignIn.vue",
+      "src/components/modals/SignUp.vue",
+      "src/components/modals/Stats.vue",
+      "src/components/modals/TwoFactorSettings.vue",
+      "src/components/modals/Wallet.vue",
+      "src/components/pages/help/HelpCard.vue",
+      "src/components/pages/loyalty/History.vue",
+      "src/components/pages/loyalty/Index.vue",
+      "src/components/pages/partner/Companies.vue",
+      "src/components/pages/partner/History.vue",
+      "src/components/pages/partner/Index.vue",
+      "src/components/pages/partner/stats/Index.vue",
+      "src/components/pages/partner/Users.vue",
+      "src/components/pages/settings/Index.vue",
+      "src/components/pages/settings/Seans.vue",
+      "src/components/pages/settings/Secure.vue",
+      "src/components/pages/settings/Verification.vue",
+      "src/views/Aml.vue",
+      "src/views/Fair.vue",
+      "src/views/game/Index.vue",
+      "src/views/Help.vue",
+      "src/views/History.vue",
+      "src/views/Lobby.vue",
+      "src/views/Loyalty.vue",
+      "src/views/Main.vue",
+      "src/views/Partner.vue",
+      "src/views/Privacy.vue",
+      "src/views/Promo.vue",
+      "src/views/Promotions.vue",
+      "src/views/Responsibility.vue",
+      "src/views/Settings.vue",
+      "src/views/Sport.vue",
+      "src/views/Tos.vue",
+      "src/views/Wallet.vue"
+    ]
+  }
+}

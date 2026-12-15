@@ -1,0 +1,138 @@
+# DarazPlay Website — Screenshot Compilation (Master Index)
+
+Live platform: `https://darazplay.life/bd/bn`
+Delivery: three flat folders, no sub-folders. Every file sits directly inside its folder.
+Master clone guide: `DarazPlay_Clone_Spec.md`
+
+Totals: **Desktop 46 · Mobile 35 · iPad 15 = 96 images**
+
+---
+
+## 🖥️ `Screenshot Desktop View/` — 45 images (1920 × 1080, full page)
+
+| # | File | What it shows |
+|---|------|----------------|
+| 01 | `01 - Home.jpeg` | Home — hero slider, category bar, 8-col game grid, promotions, footer |
+| 02 | `02 - Hot Games.jpeg` | Hot Games category |
+| 03 | `03 - Slots.jpeg` | Slots + provider list |
+| 04 | `04 - Crash.jpeg` | Crash category |
+| 05 | `05 - Casino.jpeg` | Casino category |
+| 06 | `06 - Sport.jpeg` | Sport betting |
+| 07 | `07 - Arcade.jpeg` | Arcade |
+| 08 | `08 - Table.jpeg` | Table games |
+| 09 | `09 - Lottery.jpeg` | Lottery |
+| 10 | `10 - Fishing.jpeg` | Fishing |
+| 11 | `11 - Promotion.jpeg` | Promotion page |
+| 12 | `12 - Winner Board (Popup).jpeg` | Winner board modal |
+| 13 | `13 - VIP Program (Guide).jpeg` | VIP page (Guide site) |
+| 14 | `14 - Referral (Guide).jpeg` | Referral page (Guide site) |
+| 15 | `15 - Chat Widget (Popup).jpeg` | Live chat widget open |
+| 16 | `16 - 404 Page.jpeg` | Not-found page |
+| 17 | `17 - Home (Sidebar Open).jpeg` | Sidebar expanded (250 px, full labels) |
+| 18 | `18 - Home (Sidebar Open + Submenu).jpeg` | Sidebar expanded + স্পোর্ট sub-menu |
+| 19 | `19 - Login (Popup).jpeg` | Login modal |
+| 20 | `20 - Signup - Step 1 (Top).jpeg` | Signup modal, upper part |
+| 21 | `21 - Signup - Step 1 (Bottom).jpeg` | Signup modal, lower part |
+| 22 | `22 - Deposit - Method & Channel.jpeg` | Deposit modal — promotion, method, channel |
+| 23 | `23 - Deposit - Amount Selected.jpeg` | Deposit modal — ৳1,000 selected |
+| 24 | `24 - Deposit - Payment Page (Countdown).jpeg` | AutoPay page — 20-min countdown, agent number, TrxID |
+| 25 | `25 - Deposit - Countdown Running.jpeg` | Same page ~1 min later (19:17 → 18:32) |
+| 26 | `26 - Deposit - Transaction ID Entered.jpeg` | Sender number + TrxID filled |
+| 27 | `27 - Withdraw - Verification Required.jpeg` | Withdraw tab — KYC notice, locked methods |
+| 28 | `28 - Withdraw - KYC Verification.jpeg` | KYC / personal-info modal |
+| 29 | `29 - Slots - PG Provider.jpeg` | Slots → PG grid (6-col), jackpot banner, provider tabs |
+| 30 | `30 - Game Launch (Wild Bounty Showdown Splash).jpeg` | PGSoft splash — artwork + `GET STARTED` |
+| 31 | `31 - Gameplay (Wild Bounty Showdown).jpeg` | In-game reels, balance/bet bar, spin controls |
+| 32 | `32 - Loading Animation - Frame 1 (Initial).jpeg` | Grey screen + logo + empty bar |
+| 33 | `33 - Loading Animation - Frame 2 (Bar Filling).jpeg` | Progress bar mid-fill |
+| 34 | `34 - Loading Animation - Frame 3 (Bar Full).jpeg` | Progress bar near-complete |
+| 35 | `35 - Loading Animation Logo - Frame 01 (Loop Start).png` | HD logo frame — loop start |
+| 36 | `36 - Loading Animation Logo - Frame 06 (Filling).png` | HD logo frame — filling |
+| 37 | `37 - Loading Animation Logo - Frame 11 (Full).png` | HD logo frame — full bar |
+| 38 | `38 - Loading Animation Logo - Frame 16 (Emptying).png` | HD logo frame — draining |
+| 39 | `39 - Loading Animation Logo - Frame 21 (Loop End).png` | HD logo frame — loop end |
+| 40 | `40 - Loading Animation 24-Frame Sprite Sheet.png` | 24-frame sprite sheet (0.96s, 25fps) |
+| 41 | `41 - Withdraw - Verified (Methods & Amount).jpeg` | ফান্ডস popup — withdraw tab, ৫ methods, ৳৩০০–২৫,০০০ presets |
+| 42 | `42 - Withdraw - Verified (Phone & Submit).jpeg` | Verified withdraw — phone selector, Add Phone Number, submit |
+| 43 | `43 - Withdraw - Amount Selected.jpeg` | বিকাশ + ৳১,০০০ selected, phone ✓ |
+| 44 | `44 - Withdraw - Phone Selected.jpeg` | Selected phone tile + submit (scrolled) |
+| 45 | `45 - Withdraw - Insufficient Balance Dialog.jpeg` | `নোটিফিকেশন` — "প্রধান মানিব্যাগ পরিমাণ যথেষ্ট নয়" |
+| 46 | `46 - Withdraw - Full Modal (Isolated).jpeg` | Isolated withdraw modal (375×700) |
+
+---
+
+## 📱 `Screenshot Mobile View/` — 35 images (Pixel 7 emulation, 390 × 844, DPR 2)
+
+| # | File | What it shows |
+|---|------|----------------|
+| 00 | `00 - Menu Drawer.jpeg` | Hamburger drawer with all sections |
+| 01 | `01 - Home.jpeg` | Mobile home (4-col) |
+| 02 | `02 - Hot Games.jpeg` | Mobile Hot Games |
+| 03 | `03 - Slots.jpeg` | Mobile Slots |
+| 04 | `04 - Crash.jpeg` | Mobile Crash |
+| 05 | `05 - Casino.jpeg` | Mobile Casino |
+| 06 | `06 - Sport.jpeg` | Mobile Sport |
+| 07 | `07 - Arcade.jpeg` | Mobile Arcade |
+| 08 | `08 - Table.jpeg` | Mobile Table |
+| 09 | `09 - Lottery.jpeg` | Mobile Lottery |
+| 10 | `10 - Fishing.jpeg` | Mobile Fishing |
+| 11 | `11 - Promotion.jpeg` | Mobile Promotion |
+| 12 | `12 - Winner Board (Popup).jpeg` | Mobile winner board |
+| 13 | `13 - Referral (Guide).jpeg` | Mobile Referral (Guide) |
+| 14 | `14 - VIP Program (Guide).jpeg` | Mobile VIP (Guide) |
+| 15 | `15 - 404 Page.jpeg` | Mobile 404 |
+| 16 | `16 - Chat Widget (Popup).jpeg` | Mobile chat widget |
+| 17 | `17 - Login.jpeg` | Mobile login |
+| 18 | `18 - Signup (Top).jpeg` | Mobile signup, top |
+| 19 | `19 - Signup (Bottom).jpeg` | Mobile signup, bottom |
+| 20 | `20 - Deposit - Payment Methods.jpeg` | Mobile deposit — methods |
+| 21 | `21 - Deposit - Amount Selected.jpeg` | Mobile deposit — ৳1,000 selected |
+| 22 | `22 - Deposit - Payment Page (Countdown).jpeg` | Mobile AutoPay countdown page |
+| 23 | `23 - Deposit - Transaction ID Entered.jpeg` | Mobile payment page filled |
+| 24 | `24 - Withdraw - Verification Required.jpeg` | Mobile withdraw — KYC notice |
+| 25 | `25 - Withdraw - KYC Verification.jpeg` | Mobile KYC screen |
+| 26 | `26 - Slots - PG Provider.jpeg` | Mobile PG provider grid (2-col) |
+| 27 | `27 - Game Launch (Wild Bounty Showdown Splash).jpeg` | Mobile splash overlay |
+| 28 | `28 - Gameplay (Wild Bounty Showdown).jpeg` | Mobile in-game |
+| 29 | `29 - Loading Animation 24-Frame Sprite Sheet.png` | Loader sprite sheet |
+| 30 | `30 - Loading Animation Logo - Frame 01.png` | Loader frame 01 |
+| 31 | `31 - Loading Animation Logo - Frame 06.png` | Loader frame 06 |
+| 32 | `32 - Loading Animation Logo - Frame 11.png` | Loader frame 11 |
+| 33 | `33 - Withdraw - Verified (Methods & Amount).jpeg` | Verified withdraw — ফান্ডস sheet, methods, amount presets |
+| 34 | `34 - Withdraw - Verified (Phone & Submit).jpeg` | Verified withdraw — phone selector + submit |
+
+---
+
+## 📲 `Screenshot iPad View/` — 15 images (820 × 1180, DPR 2)
+
+| # | File | What it shows |
+|---|------|----------------|
+| 01 | `01 - Home (Top).jpeg` | iPad home viewport — mobile shell, 4-col |
+| 02 | `02 - Home (Full).jpeg` | iPad home full page |
+| 03 | `03 - Menu Drawer.jpeg` | Hamburger drawer |
+| 04 | `04 - Slots Page (Top).jpeg` | Slots page viewport |
+| 05 | `05 - Slots Page (Full).jpeg` | Slots page full |
+| 06 | `06 - Slots - PG Provider (Top).jpeg` | PG provider viewport |
+| 07 | `07 - Slots - PG Provider (Full).jpeg` | PG provider full (4-col) |
+| 08 | `08 - Game Launch (Splash).jpeg` | Splash inside branded overlay |
+| 09 | `09 - Gameplay.jpeg` | In-game at iPad width |
+| 10 | `10 - Login.jpeg` | Login |
+| 11 | `11 - Signup (Top).jpeg` | Signup top |
+| 12 | `12 - Signup (Full).jpeg` | Signup full |
+| 13 | `13 - Home (Logged In).jpeg` | Authenticated home (wallet ৳0) |
+| 14 | `14 - Withdraw - Verified (Methods & Amount).jpeg` | Verified withdraw full-screen sheet — methods + amount |
+| 15 | `15 - Withdraw - Verified (Phone & Submit).jpeg` | Verified withdraw — phone selector + submit |
+
+---
+
+## Notes
+
+- Desktop captures are true 1920 × 1080 desktop layout (left navigation rail, collapsible 63 ↔ 250 px).
+- Mobile captures use real Android emulation (Android UA, touch, DPR 2), so the site serves the hamburger header, chip bar and 4-column grid — no desktop sidebar.
+- iPad (820 px) also receives the mobile shell, just with larger spacing and a 4-column grid.
+- Login / signup / deposit / withdraw screenshots come from a real logged-in account.
+- Deposit: ৳1,000 confirmed → AutoPay "ক্যাশ আউট" page; the sample TrxID was typed but **not** submitted, so no real transaction was created.
+- Withdraw: both states captured. The earlier **KYC-blocked** state (27/28 desktop, 24/25 mobile) and the current **verified** state (41–45 desktop, 33–34 mobile, 14–15 iPad) — `ফান্ডস` popup, `ডিপোজিট / উইথড্র` tabs, ৫ methods, ৳৩০০–৳২৫,০০০ presets, phone selector + `Add Phone Number`, and the `নোটিফিকেশন` insufficient-balance dialog.
+- Loading animation: `#DFDBDA` mask, 150×150 `loader.webm` (0.96 s, 25 fps, 24 frames) displayed at 70×73 px centre, green pill bar filling left→right.
+- Provider drill-down: Slots → PG (`?vendor=awcv2_pg`) → grid → game → PGSoft splash (`GET STARTED`) → gameplay.
+- Contact page returns 404 and is excluded; VIP and Referral live on `darazplayguide.com`.

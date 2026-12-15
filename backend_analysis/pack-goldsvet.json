@@ -1,0 +1,51 @@
+{
+  "slug": "goldsvet",
+  "root": "D:\\ONLINE CASINO PLATFROM___SOURCE CODE\\REAL_LATEST_PREMIUM_SCRIPT___FROM---M\\goldsvet-script-11.5-main",
+  "files": 10610,
+  "focus": "backend",
+  "sections": [
+    {
+      "title": "1. Manifest",
+      "chars": 261,
+      "priority": 1
+    },
+    {
+      "title": "3. Routes (excerpt)",
+      "chars": 21070,
+      "priority": 1
+    },
+    {
+      "title": "2. Top-level inventory",
+      "chars": 198,
+      "priority": 2
+    },
+    {
+      "title": "6. Controllers (public methods)",
+      "chars": 22709,
+      "priority": 2
+    },
+    {
+      "title": "8. SQL dumps (table names)",
+      "chars": 221,
+      "priority": 2
+    },
+    {
+      "title": "9. Config surface (values stripped)",
+      "chars": 571,
+      "priority": 2
+    },
+    {
+      "title": "7. Services/Traits/Jobs/Events",
+      "chars": 1929,
+      "priority": 3
+    },
+    {
+      "title": "11. README (first 120 lines)",
+      "chars": 3066,
+      "priority": 4
+    }
+  ],
+  "omitted": [],
+  "sha256": "26ce83aa6d47ce5e9184c310a6ea33ccad6b716c3d01fac9d7c99419d4b14f01",
+  "bytes": 50608
+}

@@ -1,0 +1,77 @@
+{
+  "_comment": "Footer copy — VERBATIM from the live site (desktop 01, mobile 01, iPad 02). Do not translate or reword. Hrefs marked TODO were not captured; keep '#' until real URLs exist. 'যোগাযোগ করুন' points to a page that returns 404 on the live site — keep the 404 page as its target.",
+  "layout": {
+    "columnsDesktop": 2,
+    "leftWidthPct": 58,
+    "rightWidthPct": 42,
+    "linksLayout": "single row desktop (8 links) / 2-column grid mobile",
+    "bg": "var(--bg-page)",
+    "textColor": "var(--brand-primary)",
+    "dividerColor": "#D7D7D7"
+  },
+  "officialPartner": {
+    "title": "অফিসিয়াল পার্টনার",
+    "partners": [
+      { "name": "HEYVIP", "logo": "/assets/partners/heyvip.png", "href": "TODO" }
+    ]
+  },
+  "community": {
+    "title": "কমিউনিটি ওয়েবসাইট",
+    "socials": [
+      { "id": "facebook", "label": "Facebook", "icon": "facebook", "color": "#1877F2", "href": "TODO" },
+      { "id": "telegram", "label": "Telegram", "icon": "telegram", "color": "#29A9EB", "href": "TODO" },
+      { "id": "pinterest", "label": "Pinterest", "icon": "pinterest", "color": "#E60023", "href": "TODO" },
+      { "id": "whatsapp", "label": "WhatsApp", "icon": "whatsapp", "color": "#25D366", "href": "TODO" },
+      { "id": "x", "label": "X", "icon": "x", "color": "#000000", "href": "TODO" }
+    ],
+    "iconSize": 24,
+    "iconGap": 10
+  },
+  "payments": {
+    "title": "মূল্য পরিশোধ পদ্ধতি",
+    "methods": [
+      { "id": "bank-deposit", "label": "BANK DEPOSIT", "logo": null, "style": "text-badge" },
+      { "id": "tunepay", "label": "Tunepay", "logo": "/assets/payments/tunepay.png" },
+      { "id": "bkash", "label": "বিকাশ", "logo": "/assets/payments/bkash.png" },
+      { "id": "rocket", "label": "রকেট", "logo": "/assets/payments/rocket.png" },
+      { "id": "nagad", "label": "নগদ", "logo": "/assets/payments/nagad.png" },
+      { "id": "upay", "label": "UPay", "logo": "/assets/payments/upay.png" },
+      { "id": "ok-wallet", "label": "OK", "logo": null, "style": "text-badge" },
+      { "id": "surecash", "label": "SureCash", "logo": null, "style": "text-badge" },
+      { "id": "tap", "label": "tap", "logo": null, "style": "text-badge" }
+    ],
+    "logoHeight": 22,
+    "logoGap": 8
+  },
+  "links": [
+    { "id": "about", "label": "আমাদের সম্পর্কে", "href": "TODO" },
+    { "id": "contact", "label": "যোগাযোগ করুন", "href": "/not-found", "note": "live site returns 404 for the contact page" },
+    { "id": "privacy", "label": "গোপনীয়তা নীতি", "href": "TODO" },
+    { "id": "terms", "label": "শর্তাবলী", "href": "TODO" },
+    { "id": "rules", "label": "বিধি ও প্রবিধান", "href": "TODO" },
+    { "id": "responsible", "label": "দায়িত্বশীল গেমিং", "href": "TODO" },
+    { "id": "faq", "label": "সচরাচর জিজ্ঞাস্য", "href": "TODO" },
+    { "id": "affiliate", "label": "এফিলিয়েট", "href": "TODO" }
+  ],
+  "seo": {
+    "title": "DarazPlay বাংলাদেশে #১ অনলাইন ক্রিকেট বেটিং প্ল্যাটফর্ম",
+    "paragraph": "DarazPlay ক্রিকেট বেটিং প্ল্যাটফর্মে আপনাকে স্বাগতম। শুধুমাত্র বাংলাদেশী বাজিকরদের জন্য তৈরি, এই অনলাইন ক্রিকেট বেটিং প্ল্যাটফর্মটি এমন একটি জায়গা যেখানে খেলাধুলার উত্তেজনা অনলাইন বাজির রোমাঞ্চের সাথে মিলিত হয়। আমরা আপনার হাতের মুঠোয় একটি বিস্ময়ের অনলাইন ক্রিকেট বেটিং অভিজ্ঞতা নিয়ে আসছি।",
+    "moreLabel": "আরও দেখান",
+    "collapsedLines": 2
+  },
+  "bottom": {
+    "quality": "Best Quality Platform",
+    "copyright": "© 2026 DarazPlay কর্তৃপক্ষ। সমস্ত অধিকার সংরক্ষিত",
+    "logo": "/assets/desktop/brand-logo.png"
+  },
+  "typography": {
+    "titleSize": 16,
+    "titleWeight": 600,
+    "linkSize": 14,
+    "seoTitleSize": 18,
+    "seoTitleWeight": 700,
+    "paragraphSize": 14,
+    "paragraphLineHeight": 1.6,
+    "copyrightSize": 13
+  }
+}

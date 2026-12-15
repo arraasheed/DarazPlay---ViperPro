@@ -1,0 +1,1108 @@
+=== BLOCK 3 of 5 — DATA (categories / providers / games / home / marketing) ===
+Paste as the THIRD message. Reply only "BLOCK 3 OK".
+Never invent a game or provider name. Use these ids exactly.
+
+--- FILE: 07_DATA/categories.json ---
+{
+  "_comment": "Category bar + routes. Order matches the live category bar.",
+  "categories": [
+    {
+      "id": 1,
+      "slug": "hot-games",
+      "nameBn": "হট গেম",
+      "route": "/hot-games",
+      "icon": "/assets/desktop/cat-hot-games.png",
+      "order": 1
+    },
+    {
+      "id": 2,
+      "slug": "slot",
+      "nameBn": "স্লট",
+      "route": "/slot",
+      "icon": "/assets/desktop/cat-slot.png",
+      "order": 2
+    },
+    {
+      "id": 3,
+      "slug": "crash",
+      "nameBn": "ক্র্যাশ",
+      "route": "/crash",
+      "icon": "/assets/desktop/cat-crash.png",
+      "order": 3
+    },
+    {
+      "id": 4,
+      "slug": "casino",
+      "nameBn": "ক্যাসিনো",
+      "route": "/casino",
+      "icon": "/assets/desktop/cat-casino.png",
+      "order": 4
+    },
+    {
+      "id": 5,
+      "slug": "sport",
+      "nameBn": "স্পোর্ট",
+      "route": "/sport",
+      "icon": "/assets/desktop/cat-sport.png",
+      "order": 5
+    },
+    {
+      "id": 6,
+      "slug": "arcade",
+      "nameBn": "আর্কেড",
+      "route": "/arcade",
+      "icon": "/assets/desktop/cat-arcade.png",
+      "order": 6
+    },
+    {
+      "id": 7,
+      "slug": "table",
+      "nameBn": "টেবিল",
+      "route": "/table",
+      "icon": "/assets/desktop/cat-table.png",
+      "order": 7
+    },
+    {
+      "id": 8,
+      "slug": "lottery",
+      "nameBn": "লটারি",
+      "route": "/lottery",
+      "icon": "/assets/desktop/cat-lottery.png",
+      "order": 8
+    },
+    {
+      "id": 9,
+      "slug": "fishing",
+      "nameBn": "ফিশিং",
+      "route": "/fishing",
+      "icon": "/assets/desktop/cat-fishing.png",
+      "order": 9
+    }
+  ],
+  "otherRoutes": [
+    {
+      "slug": "promotion",
+      "nameBn": "প্রমোশন",
+      "route": "/promotion"
+    },
+    {
+      "slug": "winner-board",
+      "nameBn": "বিজয়ীদের তালিকা",
+      "route": "/winner-board"
+    },
+    {
+      "slug": "not-found",
+      "nameBn": "404",
+      "route": "/not-found"
+    }
+  ]
+}
+
+
+--- FILE: 07_DATA/providers.json ---
+{
+  "_comment": "Provider tabs in the exact order shown on the Slots page. vendorId pattern: awcv2_<code lowercase>. Names are display names from the tab labels.",
+  "providers": [
+    { "code": "JILI", "name": "JILI", "vendorId": "awcv2_jili", "hot": true },
+    { "code": "PG", "name": "Pocket Games Soft", "vendorId": "awcv2_pg", "hot": true },
+    { "code": "MONOPOLY", "name": "Monopoly", "vendorId": "awcv2_monopoly", "hot": true },
+    { "code": "FC", "name": "FaChai", "vendorId": "awcv2_fc", "hot": true },
+    { "code": "PP", "name": "Pragmatic Play", "vendorId": "awcv2_pp", "hot": true },
+    { "code": "JDB", "name": "JDB", "vendorId": "awcv2_jdb", "hot": true },
+    { "code": "COMBO", "name": "Combo", "vendorId": "awcv2_combo", "hot": true },
+    { "code": "LETSGO", "name": "LetsGo", "vendorId": "awcv2_letsgo", "hot": true },
+    { "code": "MG", "name": "MicroGaming", "vendorId": "awcv2_mg", "hot": true },
+    { "code": "YELLOWBAT", "name": "YellowBat", "vendorId": "awcv2_yellowbat" },
+    { "code": "FASTSPIN", "name": "FastSpin", "vendorId": "awcv2_fastspin" },
+    { "code": "SG", "name": "SG", "vendorId": "awcv2_sg" },
+    { "code": "NEXTSPIN", "name": "NextSpin", "vendorId": "awcv2_nextspin" },
+    { "code": "LUCKY365", "name": "Lucky365", "vendorId": "awcv2_lucky365" },
+    { "code": "FIVEG", "name": "5G Games", "vendorId": "awcv2_fiveg" },
+    { "code": "RICH88", "name": "Rich88", "vendorId": "awcv2_rich88" },
+    { "code": "ACEWIN", "name": "AceWin", "vendorId": "awcv2_acewin" },
+    { "code": "BTG", "name": "Big Time Gaming", "vendorId": "awcv2_btg" },
+    { "code": "CG", "name": "CG", "vendorId": "awcv2_cg" },
+    { "code": "CQ9", "name": "CQ9", "vendorId": "awcv2_cq9" },
+    { "code": "DRAGOONSOFT", "name": "DragoonSoft", "vendorId": "awcv2_dragoonsoft" },
+    { "code": "GTF", "name": "GTF", "vendorId": "awcv2_gtf" },
+    { "code": "HABANERO", "name": "Habanero", "vendorId": "awcv2_habanero" },
+    { "code": "HACKSAW", "name": "Hacksaw Gaming", "vendorId": "awcv2_hacksaw" },
+    { "code": "IDN", "name": "IDN", "vendorId": "awcv2_idn" },
+    { "code": "KM", "name": "KM", "vendorId": "awcv2_km" },
+    { "code": "MICROSLOT", "name": "MicroSlot", "vendorId": "awcv2_microslot" },
+    { "code": "MIMINETENT", "name": "MimiNetEnt", "vendorId": "awcv2_miminetent" },
+    { "code": "NLC", "name": "NLC", "vendorId": "awcv2_nlc" },
+    { "code": "OCTOPLAY", "name": "Octoplay", "vendorId": "awcv2_octoplay" },
+    { "code": "P8", "name": "P8", "vendorId": "awcv2_p8" },
+    { "code": "PLAYSTAR", "name": "PlayStar", "vendorId": "awcv2_playstar" },
+    { "code": "PLAYTECH", "name": "Playtech", "vendorId": "awcv2_playtech" },
+    { "code": "RELAX", "name": "Relax Gaming", "vendorId": "awcv2_relax" },
+    { "code": "RT", "name": "RT", "vendorId": "awcv2_rt" },
+    { "code": "YGGDRASIL", "name": "Yggdrasil", "vendorId": "awcv2_yggdrasil" },
+    { "code": "YL", "name": "YL", "vendorId": "awcv2_yl" },
+    { "code": "INJOY", "name": "InJoy", "vendorId": "awcv2_injoy" },
+    { "code": "Joker", "name": "Joker", "vendorId": "awcv2_joker" },
+    { "code": "KA", "name": "KA", "vendorId": "awcv2_ka" },
+    { "code": "WorldMatch", "name": "WorldMatch", "vendorId": "awcv2_worldmatch" },
+    { "code": "MAHA", "name": "Maha", "vendorId": "awcv2_maha" }
+  ]
+}
+
+
+--- FILE: 07_DATA/games.json ---
+{
+  "_comment": "Real game names captured from the live DOM. Order matters. Thumbnails are local placeholders deriving from the name; if a real screenshot crop exists use it. Never invent extra games.",
+  "games": [
+    {
+      "id": "heyvip-super-ace",
+      "name": "HEYVIP Super Ace",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-garuda-500-jackpot",
+      "name": "Fortune Garuda 500 JACKPOT",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-elements-2",
+      "name": "Super Elements 2",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "dj-boom-boom",
+      "name": "DJ Boom Boom",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "chinese-new-year-moreways",
+      "name": "Chinese New Year Moreways",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-vip",
+      "name": "Super VIP",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "pharaoh-fortune",
+      "name": "Pharaoh Fortune",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "cricket-hero-2",
+      "name": "Cricket Hero Ⅱ",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-ace",
+      "name": "Super Ace",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-ace-deluxe",
+      "name": "Super Ace Deluxe",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-garuda-1000",
+      "name": "Fortune Garuda 1000",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "boxing-king",
+      "name": "Boxing King",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "super-ace-2",
+      "name": "Super Ace II",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "circus-joker-4096",
+      "name": "Circus Joker 4096",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-garuda-500",
+      "name": "Fortune Garuda 500",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-gems-500",
+      "name": "Fortune Gems 500",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "match-odds",
+      "name": "Match Odds",
+      "provider": "SBO",
+      "vendorId": "sbo",
+      "category": "sport",
+      "hot": true
+    },
+    {
+      "id": "aviator",
+      "name": "Aviator",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "crash",
+      "hot": true
+    },
+    {
+      "id": "aviax",
+      "name": "AviaX",
+      "provider": "AVIATRIX",
+      "vendorId": "aviatrix",
+      "category": "crash",
+      "hot": true
+    },
+    {
+      "id": "flyx",
+      "name": "FlyX",
+      "provider": "FLYX",
+      "vendorId": "flyx",
+      "category": "crash",
+      "hot": true
+    },
+    {
+      "id": "crazy-time",
+      "name": "Crazy Time",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "casino",
+      "hot": true
+    },
+    {
+      "id": "sexy-baccarat",
+      "name": "Sexy Baccarat",
+      "provider": "SEXY",
+      "vendorId": "sexy",
+      "category": "casino",
+      "hot": true
+    },
+    {
+      "id": "wild-bounty-showdown",
+      "name": "Wild Bounty Showdown",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot",
+      "hot": true,
+      "featured": true,
+      "gameId": "pdpdppm200023125290"
+    },
+    {
+      "id": "magic-ace-wild-lock",
+      "name": "Magic Ace Wild Lock",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "treasures-of-aztec",
+      "name": "Treasures of Aztec",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "heyvip-super-elements",
+      "name": "HEYVIP Super Elements",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "dragon-gems-wilds",
+      "name": "Dragon Gems Wilds",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "anubis-wrath",
+      "name": "Anubis Wrath",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "fortune-gems-3",
+      "name": "Fortune Gems 3",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "money-coming",
+      "name": "Money Coming",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "heyvip-gates-of-super",
+      "name": "HEYVIP Gates of Super",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "sweet-bonanza-pop",
+      "name": "Sweet Bonanza POP",
+      "provider": "PP",
+      "vendorId": "awcv2_pp",
+      "category": "slot",
+      "hot": true
+    },
+    {
+      "id": "pg-lucky-neko",
+      "name": "Lucky Neko",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-asgardian-rising",
+      "name": "Asgardian Rising",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-cocktail-nights",
+      "name": "Cocktail Nights",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-pinata-wins",
+      "name": "Pinata Wins",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-wild-bandito",
+      "name": "Wild Bandito",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-bakery-bonanza",
+      "name": "Bakery Bonanza",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-double-fortune",
+      "name": "Double Fortune",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-fortune-rabbit",
+      "name": "Fortune Rabbit",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-mahjong-ways",
+      "name": "Mahjong Ways",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-wild-ape-3258",
+      "name": "Wild Ape #3258",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-dream-of-macau",
+      "name": "Dream of Macau",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-ganesha-fortune",
+      "name": "Ganesha Fortune",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-gemstones-gold",
+      "name": "Gemstones Gold",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-legend-of-perseus",
+      "name": "Legend of Perseus",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-mahjong-ways-2",
+      "name": "Mahjong Ways 2",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-midas-fortune",
+      "name": "Midas Fortune",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-mystic-potion",
+      "name": "Mystic Potion",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-poker-kingdom",
+      "name": "Poker Kingdom",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-alchemy-gold",
+      "name": "Alchemy Gold",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-alibabas-cave",
+      "name": "Alibaba's Cave",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-battleground-royale",
+      "name": "Battleground Royale",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-bikini-paradise",
+      "name": "Bikini Paradise",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-buffalo-win",
+      "name": "Buffalo Win",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-butterfly-blossom",
+      "name": "Butterfly Blossom",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-cash-mania",
+      "name": "Cash Mania",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-captains-bounty",
+      "name": "Captains Bounty",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-dragon-hatch",
+      "name": "Dragon Hatch",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-fortune-ox",
+      "name": "Fortune Ox",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-fortune-tiger",
+      "name": "Fortune Tiger",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-fruity-candy",
+      "name": "Fruity Candy",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "pg-ganesha-gold",
+      "name": "Ganesha Gold",
+      "provider": "PG",
+      "vendorId": "awcv2_pg",
+      "category": "slot"
+    },
+    {
+      "id": "mines",
+      "name": "Mines",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "plinko",
+      "name": "Plinko",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "dice",
+      "name": "Dice",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "keno",
+      "name": "Keno",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "limbo",
+      "name": "Limbo",
+      "provider": "SPRIBE",
+      "vendorId": "spribe",
+      "category": "arcade"
+    },
+    {
+      "id": "roulette",
+      "name": "Roulette",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "table"
+    },
+    {
+      "id": "blackjack",
+      "name": "Blackjack",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "table"
+    },
+    {
+      "id": "baccarat",
+      "name": "Baccarat",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "table"
+    },
+    {
+      "id": "poker",
+      "name": "Poker",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "table"
+    },
+    {
+      "id": "fishing-war",
+      "name": "Fishing War",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "fishing"
+    },
+    {
+      "id": "jackpot-fishing",
+      "name": "Jackpot Fishing",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "fishing"
+    },
+    {
+      "id": "dragon-fortune",
+      "name": "Dragon Fortune",
+      "provider": "JILI",
+      "vendorId": "awcv2_jili",
+      "category": "fishing"
+    },
+    {
+      "id": "monopoly-live",
+      "name": "Monopoly Live",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "casino"
+    },
+    {
+      "id": "dream-catcher",
+      "name": "Dream Catcher",
+      "provider": "EVOLUTION",
+      "vendorId": "evolution",
+      "category": "casino"
+    }
+  ],
+  "thumbnailRule": {
+    "pattern": "/assets/desktop/game-{order}-{id}.png",
+    "patternMobile": "/assets/mobile/game-{order}-{id}.png",
+    "patternIpad": "/assets/ipad/game-{order}-{id}.png",
+    "lookup": "07_DATA/asset_manifest.json",
+    "fallback": "solid var(--card-bg) tile + provider code watermark + centered game initials",
+    "aspect": "193 / 115",
+    "note": "order = 2-digit homeHot position (01-32). If the id is not in the manifest, use fallback."
+  }
+}
+
+
+--- FILE: 07_DATA/home_sections.json ---
+{
+  "_comment": "Home block order. Matches 01 - Home screenshots exactly. Heroes use banner images; if crop not available keep the screenshot crop as placeholder and mark data-placeholder=true.",
+  "blocks": [
+    { "type": "hero", "id": "hero", "autoplayMs": 5000 },
+    { "type": "marquee", "id": "marquee" },
+    { "type": "categoryBar", "id": "categories" },
+    {
+      "type": "gameGrid",
+      "id": "hot-games",
+      "title": "হট গেম",
+      "columns": { "desktop": 8, "tablet": 4, "mobile": 4 },
+      "rows": 4,
+      "source": "homeHot"
+    },
+    {
+      "type": "matchCards",
+      "id": "favourite",
+      "title": "প্রিয়",
+      "items": [
+        { "teamA": "SOUTH AFRICA", "teamB": "BANGLADESH", "tournament": "Test Series", "date": "18/02", "time": "10:00 AM" },
+        { "teamA": "NEPAL", "teamB": "INDIA", "tournament": "T20 Series", "date": "19/02", "time": "2:00 PM" },
+        { "teamA": "Melbourne", "teamB": "Perth", "tournament": "BBL", "date": "20/02", "time": "4:15 PM" }
+      ]
+    },
+    {
+      "type": "gameGridLarge",
+      "id": "popular",
+      "title": "জনপ্রিয় গেমসমূহ",
+      "items": ["Lucky Jaguar 500", "Super Ace Speed", "Fortune Gems 500", "Super Ace Speed", "Gates of Olympus", "Fortune Ace"],
+      "columns": { "desktop": 3, "tablet": 2, "mobile": 2 }
+    },
+    { "type": "footer", "id": "footer" }
+  ],
+  "homeHot": [
+    "HEYVIP Super Ace", "Fortune Garuda 500 JACKPOT", "Super Elements 2", "DJ Boom Boom",
+    "Chinese New Year Moreways", "Super VIP", "Pharaoh Fortune", "Cricket Hero Ⅱ",
+    "Super Ace", "Super Ace Deluxe", "Fortune Garuda 1000", "Boxing King",
+    "Super Ace II", "Circus Joker 4096", "Fortune Garuda 500", "Fortune Gems 500",
+    "Match Odds", "Aviator", "AviaX", "FlyX",
+    "Crazy Time", "Sexy Baccarat", "Wild Bounty Showdown", "Magic Ace Wild Lock",
+    "Treasures of Aztec", "HEYVIP Super Elements", "Dragon Gems Wilds", "Anubis Wrath",
+    "Fortune Gems 3", "Money Coming", "HEYVIP Gates of Super", "Sweet Bonanza POP"
+  ],
+  "jackpot": { "mini": 2796.23, "grand": 1017498.04, "major": 77046.46, "currency": "৳" }
+}
+
+
+--- FILE: 07_DATA/promotion.json ---
+{
+  "_comment": "Promotion page (desktop D11, mobile M11). Titles/body are best-effort from the screenshot; banner art is part of the screenshot. Where a string is uncertain it is marked verified:false. Never invent an amount that is not in the screenshot.",
+  "title": "প্রমোশন",
+  "tabs": [
+    {
+      "id": "all",
+      "label": "সব"
+    },
+    {
+      "id": "promotion",
+      "label": "প্রমোশন"
+    },
+    {
+      "id": "slots",
+      "label": "Slots"
+    },
+    {
+      "id": "live-casino",
+      "label": "Live Casino"
+    },
+    {
+      "id": "sports",
+      "label": "Sports"
+    },
+    {
+      "id": "fishing",
+      "label": "Fishing"
+    },
+    {
+      "id": "card",
+      "label": "Card"
+    },
+    {
+      "id": "lottery",
+      "label": "Lottery"
+    },
+    {
+      "id": "table",
+      "label": "Table"
+    },
+    {
+      "id": "arcade",
+      "label": "Arcade"
+    },
+    {
+      "id": "crash",
+      "label": "Crash"
+    }
+  ],
+  "grid": {
+    "desktopColumns": 3,
+    "mobileColumns": 1,
+    "gap": 12,
+    "cardRadius": 4
+  },
+  "cta": {
+    "register": "এখনই নিবন্ধন করুন",
+    "details": "বিস্তারিত"
+  },
+  "cards": [
+    {
+      "id": "deposit-7-unlimited",
+      "kind": "Deposit",
+      "title": "৭% আনলিমিটেড ডিপোজিট বোনাস",
+      "body": "প্রতিদিন আপনার ডিপোজিটে ৭% বোনাস",
+      "art": "/assets/promotions/promo-01.png",
+      "verified": false
+    },
+    {
+      "id": "deposit-5-plus-2",
+      "kind": "Promotion",
+      "title": "৫% প্লাস ২টি আনলিমিটেড ডিপোজিট বোনাস",
+      "body": "প্রতিদিন প্রথম ডিপোজিটে ৫% বোনাস",
+      "art": "/assets/promotions/promo-02.png",
+      "verified": false
+    },
+    {
+      "id": "heyvip-month-3",
+      "kind": "Promotion",
+      "title": "HEYVIP এর ৩য় মাসের সেরা অ্যাওয়ার্ড",
+      "body": "HEYVIP এর ৩য় মাসের সেরা অ্যাওয়ার্ড",
+      "art": "/assets/promotions/promo-03.png",
+      "verified": false
+    },
+    {
+      "id": "deposit-7-bkash",
+      "kind": "Deposit",
+      "title": "৭% বিকাশ আনলিমিটেড ডিপোজিট বোনাস",
+      "body": "প্রতিদিন আপনার ডিপোজিটে ৭% বোনাস",
+      "art": "/assets/promotions/promo-04.png",
+      "verified": false
+    },
+    {
+      "id": "sports-18-rebate",
+      "kind": "Promotion",
+      "title": "১৮% ডেইলি রিবেট বোনাস স্পোর্টস",
+      "body": "প্রতিদিন স্পোর্টসে ১৮% রিবেট",
+      "art": "/assets/promotions/promo-05.png",
+      "verified": false
+    },
+    {
+      "id": "slots-8000",
+      "kind": "Promotion",
+      "title": "৳৮,০০০ সেরা জেতা",
+      "body": "সকল স্লটে ইনস্ট্যান্ট ক্যাশ",
+      "art": "/assets/promotions/promo-06.png",
+      "verified": false
+    },
+    {
+      "id": "jili-600",
+      "kind": "Deposit",
+      "title": "JILI ৳৬০০ সেরা জেতা",
+      "body": "HEYVIP এর ৩য় মাসের সেরা গেম",
+      "art": "/assets/promotions/promo-07.png",
+      "verified": false
+    },
+    {
+      "id": "winner-board-8000",
+      "kind": "Promotion",
+      "title": "৳৮,০০০ সেরা জেতা",
+      "body": "JILI & FC স্লটসহ বিজয়ী বোর্ড",
+      "art": "/assets/promotions/promo-08.png",
+      "verified": false
+    },
+    {
+      "id": "combo-3-rebate",
+      "kind": "Promotion",
+      "title": "৩% রিবেট COMBO স্লট গেমস",
+      "body": "প্রতিদিন ৩% রিবেট",
+      "art": "/assets/promotions/promo-09.png",
+      "verified": false
+    },
+    {
+      "id": "pp-3-rebate",
+      "kind": "Promotion",
+      "title": "৩% রিবেট PP স্লট গেমস",
+      "body": "প্রতিদিন ৩% রিবেট",
+      "art": "/assets/promotions/promo-10.png",
+      "verified": false
+    }
+  ],
+  "rules": [
+    "Read every amount from the screenshot before rendering; do not substitute a different number.",
+    "Banner art is licensed; use the captured screenshot crop or a same-aspect placeholder.",
+    "Buttons: details = outline grey; register = solid green."
+  ],
+  "artSource": {
+    "file": "Screenshot Desktop View/11 - Promotion.jpeg",
+    "rects": "390x102 at x=390/795/1200, y=220/497/774/1051",
+    "note": "crop_assets.js regenerates these"
+  }
+}
+
+
+--- FILE: 07_DATA/winners.json ---
+{
+  "_comment": "Winner board modal (desktop D12, mobile M12). Visible labels are copied; the numeric rows are SAMPLE data only (the live board changes). Mark them as demo in the UI.",
+  "modal": {
+    "title": "বিজয়ীদের তালিকা",
+    "close": true,
+    "widthDesktop": 375,
+    "heightDesktop": 700,
+    "fullScreenMobile": true
+  },
+  "tabs": [
+    { "id": "hero", "label": "বীর তালিকা", "active": true },
+    { "id": "first", "label": "প্রথম যে পৌঁছাবে" }
+  ],
+  "leaderboard": {
+    "selectLabel": "All Slots - DailyLeaderboard",
+    "sectionTitle": "শেষ তালিকা",
+    "dateRange": "2026/10/11 - 2026/12/31",
+    "countdown": { "days": 0, "hours": 21, "minutes": 52, "seconds": 16, "labels": ["day", "hr", "min", "sec"] },
+    "columns": ["rank", "user", "score", "prize"],
+    "topThree": [
+      { "rank": 2, "user": "na***22", "score": 334740, "prize": 1000, "medal": "silver" },
+      { "rank": 1, "user": "ar***on", "score": 374966, "prize": 1500, "medal": "gold" },
+      { "rank": 3, "user": "uj***3s", "score": 307376, "prize": 500, "medal": "bronze" }
+    ],
+    "rows": [
+      { "rank": 4, "user": "ha***11", "score": 0, "prize": 0 }
+    ]
+  },
+  "buttons": {
+    "copy": "কপি",
+    "close": "বন্ধ করুন"
+  },
+  "rules": [
+    "Use the screenshot for exact avatar art; do not generate fake faces.",
+    "Numbers are demo-only; label the modal 'ডেমো' if the backend is not connected.",
+    "Tabs switch without closing the modal; keep scroll position at top."
+  ]
+}
+
+
+--- FILE: 07_DATA/vip.json ---
+{
+  "_comment": "VIP page (desktop D13). Long static guide page. Headings and tier minimums are copied from the screenshot; micro-copy marked verified:false should be read from D13 before shipping.",
+  "title": "দারাজপ্লে ভিআইপি লেভেল প্রোগ্রাম",
+  "hero": {
+    "eyebrow": "দারাজপ্লে",
+    "headline": "ভিআইপি লেভেল প্রোগ্রাম",
+    "subline": "না প্রিমিয়াম ভিআইপি এক্সক্লুসিভ",
+    "background": "D13 hero (green + two presenters)",
+    "verified": false
+  },
+  "sections": [
+    { "id": "about", "title": "ভিআইপি লেভেল সম্পর্কে", "type": "paragraph" },
+    { "id": "join", "title": "কিভাবে যোগদান করবেন?", "type": "paragraph" },
+    { "id": "guidelines", "title": "ভিআইপি গাইডলাইন", "type": "list" },
+    { "id": "levels", "title": "ভিআইপি লেভেল ও মিনিমাম ডিপোজিট", "type": "table" },
+    { "id": "benefits", "title": "সুবিধা ও পুরস্কার", "type": "matrix" },
+    { "id": "redeem", "title": "ভিআইপি পয়েন্ট রিডিম", "type": "paragraph" },
+    { "id": "upgrade", "title": "কিভাবে ভিআইপি পয়েন্ট (লেভেল) বাড়াবেন?", "type": "list" },
+    { "id": "upgrade-table", "title": "ভিআইপি লেভেল আপগ্রেড", "type": "table" }
+  ],
+  "levels": [
+    { "id": "bronze", "name": "ব্রোঞ্জ", "minDeposit": 0 },
+    { "id": "silver", "name": "সিলভার", "minDeposit": 50000 },
+    { "id": "gold", "name": "গোল্ড", "minDeposit": 150000 },
+    { "id": "platinum", "name": "প্লাটিনাম", "minDeposit": 300000 },
+    { "id": "diamond", "name": "ডায়মন্ড", "minDeposit": 800000 },
+    { "id": "master", "name": "মাস্টার", "minDeposit": 2000000 },
+    { "id": "grand", "name": "গ্র্যান্ড", "minDeposit": 5000000 },
+    { "id": "prestige", "name": "প্রেস্টিজ", "minDeposit": 10000000 }
+  ],
+  "benefits": {
+    "columns": ["লেভেল", "ডেইলি বোনাস", "উইকলি বোনাস", "মান্থলি বোনাস", "বার্থডে বোনাস", "ক্যাশব্যাক", "VIP সাপোর্ট"],
+    "rows": "8 levels; read each check/cross from D13",
+    "verified": false
+  },
+  "redemption": {
+    "headline": "Exchange your VIP Points for cash without any limits!",
+    "pointsLabel": "ভিআইপি পয়েন্ট",
+    "cashLabel": "ক্যাশ",
+    "cta": "রিডিম করুন",
+    "verified": false
+  },
+  "cta": { "label": "এখনই যোগ দিন", "href": "/register" },
+  "rules": [
+    "This is a static guide page; no wallet mutation.",
+    "All numbers must be read from D13; do not calculate or invent tiers.",
+    "Use the screenshot's green/gold styling; do not redesign the tables."
+  ]
+}
+
+
+--- FILE: 07_DATA/referral.json ---
+{
+  "_comment": "Referral page (desktop D14). Long static guide + calculator. Headings are copied; commission numbers are small in the screenshot and MUST be read from D14 before shipping. Do not invent percentages.",
+  "title": "রেফারেল বোনাস",
+  "hero": {
+    "eyebrow": "রেফারেল বোনাস",
+    "headline": "আয়ের সীমা নেই, অসীম আয়",
+    "subline": "বন্ধুকে রেফার করুন, কমিশন নিন",
+    "verified": false
+  },
+  "howTo": {
+    "title": "আপনার বন্ধুকে রেফার করুন",
+    "steps": [
+      { "n": 1, "title": "লিংক কপি করুন", "body": "আপনার রেফারেল লিংক কপি করুন", "art": "D14 step 1" },
+      { "n": 2, "title": "বন্ধুকে পাঠান", "body": "WhatsApp/Telegram-এ শেয়ার করুন", "art": "D14 step 2" },
+      { "n": 3, "title": "বন্ধু রেজিস্টার করবে", "body": "সে আপনার লিংক দিয়ে সাইন আপ করবে", "art": "D14 step 3" },
+      { "n": 4, "title": "আপনি কমিশন পাবেন", "body": "তার খেলা থেকে আপনি কমিশন পাবেন", "art": "D14 step 4" }
+    ],
+    "verified": false
+  },
+  "programs": [
+    {
+      "id": "program-1",
+      "title": "রেফারেল প্রোগ্রাম নং ১",
+      "subtitle": "আয়ের সীমা নেই, অসীম আয়",
+      "network": { "levels": 3, "labels": ["A", "B", "C"] },
+      "commissionTable": "see D14; columns: লেভেল | ডিপোজিট | রেফারেল | কমিশন",
+      "calculator": {
+        "title": "রেফারেল কমিশন ক্যালকুলেটর",
+        "inputs": ["আপনার লেভেল", "রেফারেল সংখ্যা"],
+        "cta": "ক্যালকুলেট করুন",
+        "output": "commission"
+      },
+      "verified": false
+    },
+    {
+      "id": "program-2",
+      "title": "রেফারেল প্রোগ্রাম নং ২",
+      "subtitle": "৳৫০০০ রেফারেল বোনাস",
+      "body": "নতুন ইউজারকে রেফার করলে ৳৫,০০০ পর্যন্ত বোনাস",
+      "verified": false
+    },
+    {
+      "id": "program-3",
+      "title": "রেফারেল প্রোগ্রাম নং ৩",
+      "subtitle": "সাপ্তাহিক রেফারেল বোনাস",
+      "body": "সাপ্তাহিক অ্যাক্টিভ রেফারেল অনুযায়ী বোনাস",
+      "table": "see D14; columns: সাপ্তাহিক অ্যাক্টিভ | বোনাস",
+      "verified": false
+    }
+  ],
+  "network": {
+    "title": "আপনার নেটওয়ার্ক",
+    "sample": [
+      { "id": "04", "label": "আপনি", "amount": 5000 },
+      { "id": "05", "label": "আপনি", "amount": 5000 }
+    ],
+    "verified": false
+  },
+  "terms": {
+    "title": "শর্তাবলী",
+    "items": "read verbatim from D14 bottom block",
+    "verified": false
+  },
+  "cta": { "label": "এখনই রেফার করুন", "action": "copy-link" },
+  "rules": [
+    "Copy link button uses navigator.clipboard; fallback select-all.",
+    "Calculator must use the exact table from D14, not assumed percentages.",
+    "No fake earning numbers in production; label demo data."
+  ]
+}

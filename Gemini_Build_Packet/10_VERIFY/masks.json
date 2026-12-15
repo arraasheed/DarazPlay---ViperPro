@@ -1,0 +1,43 @@
+{
+  "_comment": "Areas excluded from pixel diff, as percent of the compared image. Calibrated against the real reference screenshots (desktop 1915 px wide, mobile 780, iPad 1640). mask.y/mask.h use the compared page height; globalMasks.y is relative to the viewport height because fixed widgets sit at the first viewport in a full-page capture. Measured with crop_assets.js rects + row scans; safe to over-cover by a few px.",
+  "referenceWidths": { "desktop": 1915, "mobile": 780, "ipad": 1640 },
+  "viewportPixelHeights": { "desktop": 1080, "mobile": 1688, "ipad": 2360 },
+  "screens": {
+    "home__desktop": [
+      { "x": 20.47, "y": 4.63, "w": 62.66, "h": 18.09, "reason": "hero banner art rotates" }
+    ],
+    "home__mobile": [
+      { "x": 0, "y": 4.26, "w": 100, "h": 4.60, "reason": "hero banner art" }
+    ],
+    "home__ipad": [
+      { "x": 0, "y": 4.37, "w": 100, "h": 1.95, "reason": "hero banner art (top clipped in capture)" }
+    ],
+    "slots__desktop": [
+      { "x": 20.47, "y": 3.34, "w": 62.66, "h": 18.70, "reason": "hero banner art rotates" }
+    ],
+    "slots__mobile": [
+      { "x": 0, "y": 1.90, "w": 100, "h": 4.17, "reason": "hero banner art" }
+    ],
+    "slots__ipad": [
+      { "x": 0, "y": 1.18, "w": 100, "h": 3.86, "reason": "jackpot banner art" }
+    ],
+    "provider-pg__desktop": [
+      { "x": 20.47, "y": 3.58, "w": 62.66, "h": 17.63, "reason": "jackpot counters are live" }
+    ],
+    "provider-pg__mobile": [
+      { "x": 0, "y": 1.43, "w": 100, "h": 2.41, "reason": "jackpot counters are live" }
+    ],
+    "provider-pg__ipad": [
+      { "x": 0, "y": 1.18, "w": 100, "h": 3.86, "reason": "jackpot counters are live" }
+    ]
+  },
+  "globalMasks": [
+    { "selectorHint": "chat widget", "x": 92, "y": 86, "w": 8, "h": 14, "relativeTo": "viewport" },
+    { "selectorHint": "PWA download banner", "x": 82, "y": 78, "w": 18, "h": 14, "relativeTo": "viewport" }
+  ],
+  "notes": [
+    "promotion / vip / referral / 404 pages are static: no masks, they must diff at <2%.",
+    "Game thumbnails are NOT masked: the clone ships the cropped real art, so they must match.",
+    "Winner board and chat popups are modals, not routes: capture them in flows.js instead."
+  ]
+}

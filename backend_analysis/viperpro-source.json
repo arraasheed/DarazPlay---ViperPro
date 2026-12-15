@@ -1,0 +1,5627 @@
+{
+  "generatedAt": "2026-12-12T01:20:12.080Z",
+  "name": "viperpro-source",
+  "root": "D:\\ONLINE CASINO PLATFROM___SOURCE CODE\\REAL_LATEST_PREMIUM_SCRIPT___FROM---M\\Viper_Pro_Download_12-12-26\\ViperPro_Casino\\codigo fonte",
+  "framework": "Laravel ^10.10",
+  "php": "^8.1",
+  "composer": {
+    "name": "laravel/laravel",
+    "description": "The skeleton application for the Laravel framework.",
+    "require": {
+      "php": "^8.1",
+      "ext-curl": "*",
+      "ext-intl": "*",
+      "ext-libxml": "*",
+      "ext-simplexml": "*",
+      "althinect/filament-spatie-roles-permissions": "^2.2",
+      "aymanalhattami/filament-page-with-sidebar": "*",
+      "beyondcode/laravel-websockets": "^1.14",
+      "creagia/filament-code-field": "^2.0",
+      "filament/filament": "^3.1",
+      "filament/widgets": "^3.1",
+      "guzzlehttp/guzzle": "^7.2",
+      "jackiedo/dotenv-editor": "^2.1",
+      "laravel/framework": "^10.10",
+      "laravel/sanctum": "^3.2",
+      "laravel/socialite": "^5.10",
+      "laravel/tinker": "^2.8",
+      "laravellegends/pt-br-validator": "^10.0",
+      "nwidart/laravel-modules": "^10.0",
+      "pusher/pusher-php-server": "^7.2",
+      "ramsey/uuid": "^4.7",
+      "spatie/laravel-permission": "^6.1",
+      "stripe/stripe-php": "^13.6",
+      "tymon/jwt-auth": "^2.0",
+      "ext-zip": "*"
+    },
+    "requireDev": {
+      "fakerphp/faker": "^1.9.1",
+      "laravel/pint": "^1.0",
+      "laravel/sail": "^1.18",
+      "mockery/mockery": "^1.4.4",
+      "nunomaduro/collision": "^7.0",
+      "phpunit/phpunit": "^10.1",
+      "spatie/laravel-ignition": "^2.0"
+    }
+  },
+  "counts": {
+    "files": 581,
+    "php": 467,
+    "blade": 28,
+    "vue": 84,
+    "migrations": 51,
+    "sqlDumps": 0,
+    "controllers": 103,
+    "models": 39,
+    "routes": 72,
+    "tests": 4
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/{view}",
+      "file": "routes/groups/layouts/app.php",
+      "line": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/casinos/games",
+      "file": "routes/groups/api/games/index.php",
+      "line": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/categories",
+      "file": "routes/groups/api/categories/index.php",
+      "line": 6
+    },
+    {
+      "method": "ANY",
+      "path": "/api/featured/games",
+      "file": "routes/groups/api/games/index.php",
+      "line": 18
+    },
+    {
+      "method": "POST",
+      "path": "/api/forget-password",
+      "file": "routes/groups/api/auth/auth.php",
+      "line": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/games/all",
+      "file": "routes/groups/api/games/index.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/games/favorite/{id}",
+      "file": "routes/groups/api/games/index.php",
+      "line": 11
+    },
+    {
+      "method": "POST",
+      "path": "/api/games/like/{id}",
+      "file": "routes/groups/api/games/index.php",
+      "line": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/games/single/{id}",
+      "file": "routes/groups/api/games/index.php",
+      "line": 10
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "file": "routes/groups/api/auth/auth.php",
+      "line": 8
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "file": "routes/groups/api/auth/auth.php",
+      "line": 17
+    },
+    {
+      "method": "POST",
+      "path": "/api/me",
+      "file": "routes/groups/api/auth/auth.php",
+      "line": 18
+    },
+    {
+      "method": "APIRESOURCE",
+      "path": "/api/missions",
+      "file": "routes/groups/api/missions/mission.php",
+      "line": 6
+    },
+    {
+      "method": "APIRESOURCE",
+      "path": "/api/missionsusers",
+      "file": "routes/groups/api/missions/missionuser.php",
+      "line": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "file": "routes/groups/api/profile/profile.php",
+      "line": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/affiliates",
+      "file": "routes/groups/api/profile/affiliates.php",
+      "line": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/affiliates/generate",
+      "file": "routes/groups/api/profile/affiliates.php",
+      "line": 10
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile/affiliates/request",
+      "file": "routes/groups/api/profile/affiliates.php",
+      "line": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/favorites",
+      "file": "routes/groups/api/profile/favorites.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile/getLanguage",
+      "file": "routes/api.php",
+      "line": 74
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile/like/{user}",
+      "file": "routes/groups/api/profile/likes.php",
+      "line": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/mywallet",
+      "file": "routes/groups/api/profile/wallet.php",
+      "line": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile/mywallet/{id}",
+      "file": "routes/groups/api/profile/wallet.php",
+      "line": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/recents",
+      "file": "routes/groups/api/profile/recents.php",
+      "line": 9
+    },
+    {
+      "method": "PUT",
+      "path": "/api/profile/updateLanguage",
+      "file": "routes/api.php",
+      "line": 75
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile/updateName",
+      "file": "routes/groups/api/profile/profile.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile/upload-avatar",
+      "file": "routes/groups/api/profile/profile.php",
+      "line": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/vip",
+      "file": "routes/groups/api/profile/vip.php",
+      "line": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/wallet",
+      "file": "routes/groups/api/profile/wallet.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/refresh",
+      "file": "routes/groups/api/auth/auth.php",
+      "line": 16
+    },
+    {
+      "method": "POST",
+      "path": "/api/register",
+      "file": "routes/groups/api/auth/auth.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/reset-password/{token}",
+      "file": "routes/groups/api/auth/auth.php",
+      "line": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/search/games",
+      "file": "routes/groups/api/search/search.php",
+      "line": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/banners",
+      "file": "routes/groups/api/settings/banners.php",
+      "line": 10
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/bonus",
+      "file": "routes/groups/api/settings/bonus.php",
+      "line": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/currency",
+      "file": "routes/groups/api/settings/currency.php",
+      "line": 10
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/data",
+      "file": "routes/groups/api/settings/settings.php",
+      "line": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/spin/prizes",
+      "file": "routes/groups/api/spin/index.php",
+      "line": 7
+    },
+    {
+      "method": "POST",
+      "path": "/api/spin/result",
+      "file": "routes/groups/api/spin/index.php",
+      "line": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/spin/winners",
+      "file": "routes/groups/api/spin/index.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/suitpay/consult-status-transaction",
+      "file": "routes/groups/api/gateways/suitpay.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/suitpay/qrcode-pix",
+      "file": "routes/groups/api/gateways/suitpay.php",
+      "line": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/verify",
+      "file": "routes/groups/api/auth/auth.php",
+      "line": 15
+    },
+    {
+      "method": "ANY",
+      "path": "/api/vgames/{token}/{action}",
+      "file": "routes/groups/api/games/index.php",
+      "line": 24
+    },
+    {
+      "method": "GET",
+      "path": "/api/wallet/deposit",
+      "file": "routes/groups/api/wallet/deposit.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/wallet/deposit/payment",
+      "file": "routes/groups/api/wallet/deposit.php",
+      "line": 10
+    },
+    {
+      "method": "GET",
+      "path": "/api/wallet/withdraw",
+      "file": "routes/groups/api/wallet/withdraw.php",
+      "line": 10
+    },
+    {
+      "method": "POST",
+      "path": "/api/wallet/withdraw/request",
+      "file": "routes/groups/api/wallet/withdraw.php",
+      "line": 11
+    },
+    {
+      "method": "GET",
+      "path": "/auth/callback/{driver}",
+      "file": "routes/groups/auth/social.php",
+      "line": 11
+    },
+    {
+      "method": "GET",
+      "path": "/auth/redirect/{driver}",
+      "file": "routes/groups/auth/social.php",
+      "line": 10
+    },
+    {
+      "method": "ANY",
+      "path": "/bspay/callback",
+      "file": "routes/groups/gateways/bspay.php",
+      "line": 10
+    },
+    {
+      "method": "GET",
+      "path": "/bspay/cancelwithdrawal/{id}",
+      "file": "routes/groups/gateways/bspay.php",
+      "line": 14
+    },
+    {
+      "method": "POST",
+      "path": "/bspay/consult-status-transaction",
+      "file": "routes/groups/gateways/bspay.php",
+      "line": 11
+    },
+    {
+      "method": "POST",
+      "path": "/bspay/qrcode-pix",
+      "file": "routes/groups/gateways/bspay.php",
+      "line": 9
+    },
+    {
+      "method": "GET",
+      "path": "/bspay/withdrawal/{id}",
+      "file": "routes/groups/gateways/bspay.php",
+      "line": 13
+    },
+    {
+      "method": "GET",
+      "path": "/clear",
+      "file": "routes/web.php",
+      "line": 22
+    },
+    {
+      "method": "POST",
+      "path": "/cron/salsa/webhook",
+      "file": "routes/groups/provider/salsa.php",
+      "line": 10
+    },
+    {
+      "method": "POST",
+      "path": "/gold_api",
+      "file": "routes/groups/provider/games.php",
+      "line": 6
+    },
+    {
+      "method": "POST",
+      "path": "/gold_api/game_callback",
+      "file": "routes/groups/provider/games.php",
+      "line": 8
+    },
+    {
+      "method": "POST",
+      "path": "/gold_api/money_callback",
+      "file": "routes/groups/provider/games.php",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/gold_api/user_balance",
+      "file": "routes/groups/provider/games.php",
+      "line": 7
+    },
+    {
+      "method": "GET",
+      "path": "/kagaming/webhooks",
+      "file": "routes/groups/provider/kagaming.php",
+      "line": 11
+    },
+    {
+      "method": "GET",
+      "path": "/loadinggame",
+      "file": "routes/web.php",
+      "line": 17
+    },
+    {
+      "method": "POST",
+      "path": "/stripe/publickey",
+      "file": "routes/groups/api/gateways/stripe.php",
+      "line": 7
+    },
+    {
+      "method": "POST",
+      "path": "/stripe/session",
+      "file": "routes/groups/api/gateways/stripe.php",
+      "line": 6
+    },
+    {
+      "method": "POST",
+      "path": "/suitpay/callback",
+      "file": "routes/groups/gateways/suitpay.php",
+      "line": 11
+    },
+    {
+      "method": "GET",
+      "path": "/suitpay/cancelwithdrawal/{id}",
+      "file": "routes/groups/gateways/suitpay.php",
+      "line": 14
+    },
+    {
+      "method": "POST",
+      "path": "/suitpay/payment",
+      "file": "routes/groups/gateways/suitpay.php",
+      "line": 12
+    },
+    {
+      "method": "GET",
+      "path": "/suitpay/withdrawal/{id}",
+      "file": "routes/groups/gateways/suitpay.php",
+      "line": 13
+    },
+    {
+      "method": "GET",
+      "path": "/test",
+      "file": "routes/web.php",
+      "line": 21
+    },
+    {
+      "method": "GET",
+      "path": "/vibra/webhooks/{parameters?}",
+      "file": "routes/groups/provider/vibra.php",
+      "line": 10
+    },
+    {
+      "method": "POST",
+      "path": "/webhooks/stripe",
+      "file": "routes/groups/gateways/stripe.php",
+      "line": 10
+    }
+  ],
+  "controllers": [
+    {
+      "class": "AuthController",
+      "file": "app/Http/Controllers/Api/Auth/AuthController.php",
+      "methods": [
+        "verify",
+        "login",
+        "register",
+        "createWallet",
+        "me",
+        "logout",
+        "refresh",
+        "submitForgetPassword",
+        "submitResetPassword",
+        "respondWithToken"
+      ],
+      "lines": 275
+    },
+    {
+      "class": "CategoryController",
+      "file": "app/Http/Controllers/Api/Categories/CategoryController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 68
+    },
+    {
+      "class": "GameController",
+      "file": "app/Http/Controllers/Api/Games/GameController.php",
+      "methods": [
+        "index",
+        "featured",
+        "sourceProvider",
+        "toggleFavorite",
+        "toggleLike",
+        "show",
+        "allGames",
+        "webhookGoldApiMethod",
+        "webhookUserBalanceMethod",
+        "webhookGameCallbackMethod",
+        "webhookMoneyCallbackMethod",
+        "webhookVibraMethod",
+        "webhookKaGamingMethod",
+        "webhookSalsaMethod",
+        "destroy"
+      ],
+      "lines": 334
+    },
+    {
+      "class": "StripeController",
+      "file": "app/Http/Controllers/Api/Gateways/StripeController.php",
+      "methods": [
+        "getSessionRequest",
+        "checkout",
+        "stripePayment",
+        "getPublicKey",
+        "webhooks",
+        "generateDeposit",
+        "generateTransaction"
+      ],
+      "lines": 188
+    },
+    {
+      "class": "LandingSpinController",
+      "file": "app/Http/Controllers/Api/Landing/LandingSpinController.php",
+      "methods": [
+        "Index",
+        "Spin",
+        "Winners",
+        "Prizes"
+      ],
+      "lines": 113
+    },
+    {
+      "class": "MissionController",
+      "file": "app/Http/Controllers/Api/Missions/MissionController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 84
+    },
+    {
+      "class": "MissionUserController",
+      "file": "app/Http/Controllers/Api/Missions/MissionUserController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 86
+    },
+    {
+      "class": "AffiliateController",
+      "file": "app/Http/Controllers/Api/Profile/AffiliateController.php",
+      "methods": [
+        "index",
+        "generateCode",
+        "gencode",
+        "makeRequest",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 157
+    },
+    {
+      "class": "FavoriteController",
+      "file": "app/Http/Controllers/Api/Profile/FavoriteController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 77
+    },
+    {
+      "class": "LikeController",
+      "file": "app/Http/Controllers/Api/Profile/LikeController.php",
+      "methods": [
+        "likeUser",
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 92
+    },
+    {
+      "class": "ProfileController",
+      "file": "app/Http/Controllers/Api/Profile/ProfileController.php",
+      "methods": [
+        "index",
+        "updateName",
+        "uploadAvatar",
+        "updateLanguage",
+        "getLanguage"
+      ],
+      "lines": 103
+    },
+    {
+      "class": "RecentsController",
+      "file": "app/Http/Controllers/Api/Profile/RecentsController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "VipController",
+      "file": "app/Http/Controllers/Api/Profile/VipController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 86
+    },
+    {
+      "class": "WalletController",
+      "file": "app/Http/Controllers/Api/Profile/WalletController.php",
+      "methods": [
+        "index",
+        "myWallet",
+        "setWalletActive",
+        "requestWithdrawal",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 239
+    },
+    {
+      "class": "SearchGameController",
+      "file": "app/Http/Controllers/Api/Search/SearchGameController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 79
+    },
+    {
+      "class": "BannerController",
+      "file": "app/Http/Controllers/Api/Settings/BannerController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 67
+    },
+    {
+      "class": "BonusController",
+      "file": "app/Http/Controllers/Api/Settings/BonusController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 66
+    },
+    {
+      "class": "CurrencyController",
+      "file": "app/Http/Controllers/Api/Settings/CurrencyController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 78
+    },
+    {
+      "class": "SettingController",
+      "file": "app/Http/Controllers/Api/Settings/SettingController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 66
+    },
+    {
+      "class": "DepositController",
+      "file": "app/Http/Controllers/Api/Wallet/DepositController.php",
+      "methods": [
+        "submitPayment",
+        "consultStatusTransactionPix",
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 91
+    },
+    {
+      "class": "WithdrawController",
+      "file": "app/Http/Controllers/Api/Wallet/WithdrawController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 68
+    },
+    {
+      "class": "SocialAuthController",
+      "file": "app/Http/Controllers/Auth/SocialAuthController.php",
+      "methods": [
+        "redirectToProvider",
+        "handleProviderCallback"
+      ],
+      "lines": 76
+    },
+    {
+      "class": "Controller",
+      "file": "app/Http/Controllers/Controller.php",
+      "methods": [],
+      "lines": 13
+    },
+    {
+      "class": "BikiniparadiseController",
+      "file": "app/Http/Controllers/Games/BikiniparadiseController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 151
+    },
+    {
+      "class": "FortunemouseController",
+      "file": "app/Http/Controllers/Games/FortunemouseController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 148
+    },
+    {
+      "class": "FortuneoxController",
+      "file": "app/Http/Controllers/Games/FortuneoxController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 163
+    },
+    {
+      "class": "FortunepandaController",
+      "file": "app/Http/Controllers/Games/FortunepandaController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "FortunerabbitController",
+      "file": "app/Http/Controllers/Games/FortunerabbitController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "FortunetigerController",
+      "file": "app/Http/Controllers/Games/FortunetigerController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 158
+    },
+    {
+      "class": "HoodvswoolfController",
+      "file": "app/Http/Controllers/Games/HoodvswoolfController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "JackfrostController",
+      "file": "app/Http/Controllers/Games/JackfrostController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "PhoenixrisesController",
+      "file": "app/Http/Controllers/Games/PhoenixrisesController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "QueenofbountyController",
+      "file": "app/Http/Controllers/Games/QueenofbountyController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 268
+    },
+    {
+      "class": "SongkranpartyController",
+      "file": "app/Http/Controllers/Games/SongkranpartyController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "BikiniParadiseBonus",
+      "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 3256
+    },
+    {
+      "class": "BikiniParadiseDemo",
+      "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 195
+    },
+    {
+      "class": "BikiniParadiseIcons",
+      "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 141
+    },
+    {
+      "class": "BikiniParadiseLose",
+      "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 73
+    },
+    {
+      "class": "BikiniParadiseWin",
+      "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 201
+    },
+    {
+      "class": "FortuneMouseBonus",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortuneMouseDemo",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortuneMouseIcons",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 140
+    },
+    {
+      "class": "FortuneMouseLose",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 130
+    },
+    {
+      "class": "FortuneMouseWin",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 375
+    },
+    {
+      "class": "FortuneOXBonus",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortuneOXDemo",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 170
+    },
+    {
+      "class": "FortuneOXIcons",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 141
+    },
+    {
+      "class": "FortuneOXLose",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "FortuneOXWin",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 204
+    },
+    {
+      "class": "FortunePandaBonus",
+      "file": "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortunePandaDemo",
+      "file": "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortunePandaIcons",
+      "file": "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 141
+    },
+    {
+      "class": "FortunePandaLose",
+      "file": "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "FortunePandaWin",
+      "file": "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 204
+    },
+    {
+      "class": "FortuneRabbitBonus",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortuneRabbitDemo",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortuneRabbitIcons",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 140
+    },
+    {
+      "class": "FortuneRabbitLose",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "FortuneRabbitWin",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 375
+    },
+    {
+      "class": "FortuneTigerBonus",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortuneTigerDemo",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "FortuneTigerIcons",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 140
+    },
+    {
+      "class": "FortuneTigerLose",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "FortuneTigerWin",
+      "file": "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 375
+    },
+    {
+      "class": "HoodVsWoolfBonus",
+      "file": "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "HoodVsWoolfDemo",
+      "file": "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "HoodVsWoolfIcons",
+      "file": "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 140
+    },
+    {
+      "class": "HoodVsWoolfLose",
+      "file": "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "HoodVsWoolfWin",
+      "file": "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 375
+    },
+    {
+      "class": "JackFrostBonus",
+      "file": "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "JackFrostDemo",
+      "file": "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "JackFrostIcons",
+      "file": "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 140
+    },
+    {
+      "class": "JackFrostLose",
+      "file": "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "JackFrostWin",
+      "file": "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 375
+    },
+    {
+      "class": "PhoenixRisesBonus",
+      "file": "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "PhoenixRisesDemo",
+      "file": "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "PhoenixRisesIcons",
+      "file": "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 140
+    },
+    {
+      "class": "PhoenixRisesLose",
+      "file": "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "PhoenixRisesWin",
+      "file": "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 375
+    },
+    {
+      "class": "QueenOfBountyBonus",
+      "file": "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 3256
+    },
+    {
+      "class": "QueenOfBountyDemo",
+      "file": "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "QueenOfBountyIcons",
+      "file": "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 141
+    },
+    {
+      "class": "QueenOfBountyLose",
+      "file": "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 14248
+    },
+    {
+      "class": "QueenOfBountyWin",
+      "file": "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 74605
+    },
+    {
+      "class": "SongKranPartyBonus",
+      "file": "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 3256
+    },
+    {
+      "class": "SongKranPartyDemo",
+      "file": "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "SongKranPartyIcons",
+      "file": "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 140
+    },
+    {
+      "class": "SongKranPartyLose",
+      "file": "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 74
+    },
+    {
+      "class": "SongKranPartyWin",
+      "file": "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 195
+    },
+    {
+      "class": "TreasuresOfAztecBonus",
+      "file": "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecBonus.php",
+      "methods": [
+        "getBonus"
+      ],
+      "lines": 3256
+    },
+    {
+      "class": "TreasuresOfAztecDemo",
+      "file": "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecDemo.php",
+      "methods": [
+        "getDemo"
+      ],
+      "lines": 15
+    },
+    {
+      "class": "TreasuresOfAztecIcons",
+      "file": "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecIcons.php",
+      "methods": [
+        "getIcons"
+      ],
+      "lines": 140
+    },
+    {
+      "class": "TreasuresOfAztecLose",
+      "file": "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecLose.php",
+      "methods": [
+        "getLose"
+      ],
+      "lines": 14248
+    },
+    {
+      "class": "TreasuresOfAztecWin",
+      "file": "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecWin.php",
+      "methods": [
+        "getWin"
+      ],
+      "lines": 74605
+    },
+    {
+      "class": "TreasuresofaztecController",
+      "file": "app/Http/Controllers/Games/TreasuresofaztecController.php",
+      "methods": [
+        "session",
+        "spin",
+        "freenum",
+        "icons"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "BsPayController",
+      "file": "app/Http/Controllers/Gateway/BsPayController.php",
+      "methods": [
+        "getQRCodePix",
+        "callbackMethod",
+        "consultStatusTransactionPix",
+        "withdrawalFromModal"
+      ],
+      "lines": 115
+    },
+    {
+      "class": "SuitPayController",
+      "file": "app/Http/Controllers/Gateway/SuitPayController.php",
+      "methods": [
+        "callbackMethodPayment",
+        "callbackMethod",
+        "getQRCodePix",
+        "consultStatusTransactionPix",
+        "withdrawalFromModal",
+        "cancelWithdrawalFromModal"
+      ],
+      "lines": 144
+    },
+    {
+      "class": "ApplicationController",
+      "file": "app/Http/Controllers/Layouts/ApplicationController.php",
+      "methods": [
+        "index",
+        "create",
+        "store",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 72
+    },
+    {
+      "class": "SalsaController",
+      "file": "app/Http/Controllers/Provider/SalsaController.php",
+      "methods": [
+        "webhookMethod"
+      ],
+      "lines": 21
+    },
+    {
+      "class": "SlotegratorController",
+      "file": "app/Http/Controllers/Provider/SlotegratorController.php",
+      "methods": [
+        "index",
+        "selfValidationMethod",
+        "webhookMethod",
+        "limitMethod",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 116
+    },
+    {
+      "class": "VibraController",
+      "file": "app/Http/Controllers/Provider/VibraController.php",
+      "methods": [
+        "start",
+        "show",
+        "edit",
+        "update",
+        "destroy"
+      ],
+      "lines": 54
+    },
+    {
+      "class": "SystemWalletController",
+      "file": "app/Http/Controllers/SystemWalletController.php",
+      "methods": [
+        "Bet",
+        "Pay",
+        "Balance",
+        "CanPay",
+        "Config"
+      ],
+      "lines": 72
+    },
+    {
+      "class": "TestController",
+      "file": "app/Http/Controllers/TestController.php",
+      "methods": [
+        "test"
+      ],
+      "lines": 15
+    }
+  ],
+  "models": [
+    {
+      "class": "AffiliateHistory",
+      "file": "app/Models/AffiliateHistory.php",
+      "table": "affiliate_histories",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "AffiliateWithdraw",
+      "file": "app/Models/AffiliateWithdraw.php",
+      "table": "affiliate_withdraws",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "Banner",
+      "file": "app/Models/Banner.php",
+      "table": "banners",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Category",
+      "file": "app/Models/Category.php",
+      "table": "categories",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "hasMany:Game"
+      ]
+    },
+    {
+      "class": "CategoryGame",
+      "file": "app/Models/CategoryGame.php",
+      "table": null,
+      "fillable": false,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Currency",
+      "file": "app/Models/Currency.php",
+      "table": "currencies",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "CurrencyAllowed",
+      "file": "app/Models/CurrencyAllowed.php",
+      "table": "currency_alloweds",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "CustomLayout",
+      "file": "app/Models/CustomLayout.php",
+      "table": "custom_layouts",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Deposit",
+      "file": "app/Models/Deposit.php",
+      "table": "deposits",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User",
+        "belongsToMany:User"
+      ]
+    },
+    {
+      "class": "Game",
+      "file": "app/Models/Game.php",
+      "table": "games",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:Provider",
+        "belongsToMany:Category",
+        "hasMany:GameFavorite",
+        "hasMany:GameLike",
+        "hasMany:GameReview"
+      ]
+    },
+    {
+      "class": "GameFavorite",
+      "file": "app/Models/GameFavorite.php",
+      "table": "game_favorites",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User",
+        "belongsTo:Game"
+      ]
+    },
+    {
+      "class": "GameLike",
+      "file": "app/Models/GameLike.php",
+      "table": "game_likes",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User",
+        "belongsTo:Game"
+      ]
+    },
+    {
+      "class": "GameReview",
+      "file": "app/Models/GameReview.php",
+      "table": "game_reviews",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User",
+        "belongsTo:Game"
+      ]
+    },
+    {
+      "class": "GamesKey",
+      "file": "app/Models/GamesKey.php",
+      "table": "games_keys",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Gateway",
+      "file": "app/Models/Gateway.php",
+      "table": "gateways",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "GGRGamesFiver",
+      "file": "app/Models/GGRGamesFiver.php",
+      "table": "ggr_games_fivers",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "GgrGamesWorldSlot",
+      "file": "app/Models/GgrGamesWorldSlot.php",
+      "table": "ggr_games_world_slots",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "Like",
+      "file": "app/Models/Like.php",
+      "table": "likes",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "Mission",
+      "file": "app/Models/Mission.php",
+      "table": "missions",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "hasMany:MissionUser"
+      ]
+    },
+    {
+      "class": "MissionUser",
+      "file": "app/Models/MissionUser.php",
+      "table": "mission_users",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User",
+        "belongsTo:Mission"
+      ]
+    },
+    {
+      "class": "Order",
+      "file": "app/Models/Order.php",
+      "table": "orders",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "Permission",
+      "file": "app/Models/Permission.php",
+      "table": null,
+      "fillable": false,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Provider",
+      "file": "app/Models/Provider.php",
+      "table": "providers",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "hasMany:Game"
+      ]
+    },
+    {
+      "class": "Role",
+      "file": "app/Models/Role.php",
+      "table": null,
+      "fillable": false,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Setting",
+      "file": "app/Models/Setting.php",
+      "table": "settings",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "SettingMail",
+      "file": "app/Models/SettingMail.php",
+      "table": "setting_mails",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "SpinConfigs",
+      "file": "app/Models/SpinConfigs.php",
+      "table": "ggds_spin_config",
+      "fillable": true,
+      "guarded": false,
+      "casts": true,
+      "relations": []
+    },
+    {
+      "class": "SpinRuns",
+      "file": "app/Models/SpinRuns.php",
+      "table": "ggds_spin_runs",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "SubAffiliate",
+      "file": "app/Models/SubAffiliate.php",
+      "table": "sub_affiliates",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "SuitPayPayment",
+      "file": "app/Models/SuitPayPayment.php",
+      "table": "suit_pay_payments",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "SystemWallet",
+      "file": "app/Models/SystemWallet.php",
+      "table": "system_wallets",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Transaction",
+      "file": "app/Models/Transaction.php",
+      "table": "transactions",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "User",
+      "file": "app/Models/User.php",
+      "table": null,
+      "fillable": true,
+      "guarded": false,
+      "casts": true,
+      "relations": [
+        "hasMany:GameFavorite",
+        "hasMany:Like",
+        "belongsTo:User",
+        "hasOne:Wallet",
+        "belongsToMany:Role"
+      ]
+    },
+    {
+      "class": "VibraCasinoGame",
+      "file": "app/Models/VibraCasinoGame.php",
+      "table": "vibra_casino_games",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Vip",
+      "file": "app/Models/Vip.php",
+      "table": "vips",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "VipUser",
+      "file": "app/Models/VipUser.php",
+      "table": "vip_users",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Wallet",
+      "file": "app/Models/Wallet.php",
+      "table": "wallets",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    },
+    {
+      "class": "WalletChange",
+      "file": "app/Models/WalletChange.php",
+      "table": "wallet_changes",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": []
+    },
+    {
+      "class": "Withdrawal",
+      "file": "app/Models/Withdrawal.php",
+      "table": "withdrawals",
+      "fillable": true,
+      "guarded": false,
+      "casts": false,
+      "relations": [
+        "belongsTo:User"
+      ]
+    }
+  ],
+  "migrations": [
+    {
+      "file": "database/migrations/0000_00_00_000000_create_websockets_statistics_entries_table.php",
+      "table": "websockets_statistics_entries",
+      "columns": [
+        "increments:id",
+        "string:app_id",
+        "integer:peak_connection_count",
+        "integer:websocket_message_count",
+        "integer:api_message_count"
+      ]
+    },
+    {
+      "file": "database/migrations/2014_10_12_000000_create_users_table.php",
+      "table": "users",
+      "columns": [
+        "string:name",
+        "string:email",
+        "timestamp:email_verified_at",
+        "string:password",
+        "string:avatar",
+        "tinyInteger:role_id"
+      ]
+    },
+    {
+      "file": "database/migrations/2014_10_12_100000_create_password_reset_tokens_table.php",
+      "table": "password_reset_tokens",
+      "columns": [
+        "string:email",
+        "string:token",
+        "timestamp:created_at"
+      ]
+    },
+    {
+      "file": "database/migrations/2019_08_19_000000_create_failed_jobs_table.php",
+      "table": "failed_jobs",
+      "columns": [
+        "string:uuid",
+        "text:connection",
+        "text:queue",
+        "longText:payload",
+        "longText:exception",
+        "timestamp:failed_at"
+      ]
+    },
+    {
+      "file": "database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php",
+      "table": "personal_access_tokens",
+      "columns": [
+        "morphs:tokenable",
+        "string:name",
+        "string:token",
+        "text:abilities",
+        "timestamp:last_used_at",
+        "timestamp:expires_at"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_09_27_214903_create_wallet_changes_table.php",
+      "table": "wallet_changes",
+      "columns": [
+        "string:reason",
+        "string:change",
+        "decimal:value_bonus",
+        "decimal:value_total",
+        "decimal:value_roi",
+        "decimal:value_entry",
+        "decimal:refer_rewards",
+        "string:game",
+        "foreignId:user_id"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_10_07_183920_create_categories_table.php",
+      "table": "categories",
+      "columns": [
+        "string:name",
+        "string:description",
+        "string:image",
+        "string:slug"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_10_07_183921_create_providers_table.php",
+      "table": "providers",
+      "columns": [
+        "string:code",
+        "string:name",
+        "bigInteger:rtp",
+        "tinyInteger:status",
+        "bigInteger:views"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_10_07_183922_create_games_table.php",
+      "table": "games",
+      "columns": [
+        "integer:provider_id",
+        "foreign:provider_id",
+        "string:game_server_url",
+        "string:game_id",
+        "string:game_name",
+        "string:game_code",
+        "string:game_type",
+        "string:description",
+        "string:cover",
+        "string:status",
+        "string:technology",
+        "tinyInteger:has_lobby",
+        "tinyInteger:is_mobile",
+        "tinyInteger:has_freespins",
+        "tinyInteger:has_tables",
+        "tinyInteger:only_demo",
+        "bigInteger:rtp",
+        "string:distribution",
+        "bigInteger:views",
+        "boolean:is_featured",
+        "boolean:show_home"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_10_08_111755_add_fields_to_game_exclusives_table.php",
+      "table": "game_exclusives",
+      "columns": [
+        "text:loseResults",
+        "text:demoWinResults",
+        "text:winResults",
+        "text:iconsJson",
+        "dropColumn:loseResults",
+        "dropColumn:demoWinResults",
+        "dropColumn:winResults",
+        "dropColumn:iconsJson"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_10_11_144956_create_system_wallets_table.php",
+      "table": "system_wallets",
+      "columns": [
+        "char:label",
+        "decimal:balance",
+        "decimal:balance_min",
+        "decimal:pay_upto_percentage",
+        "enum:mode"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_10_30_034921_create_settings_table.php",
+      "table": "settings",
+      "columns": [
+        "string:software_name",
+        "string:software_description",
+        "string:software_favicon",
+        "string:software_logo_white",
+        "string:software_logo_black",
+        "string:currency_code",
+        "string:prefix",
+        "string:decimal_format",
+        "string:currency_position",
+        "string:storage",
+        "decimal:min_deposit",
+        "decimal:max_deposit",
+        "decimal:min_withdrawal",
+        "decimal:max_withdrawal",
+        "bigInteger:bonus_vip",
+        "boolean:activate_vip_bonus",
+        "bigInteger:ngr_percent",
+        "bigInteger:revshare_percentage",
+        "bigInteger:soccer_percentage",
+        "bigInteger:initial_bonus",
+        "bigInteger:rollover",
+        "bigInteger:rollover_deposit",
+        "boolean:suitpay_is_enable",
+        "boolean:stripe_is_enable",
+        "boolean:bspay_is_enable"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_04_213841_add_fields_to_users_table.php",
+      "table": "users",
+      "columns": [
+        "string:oauth_id",
+        "string:oauth_type",
+        "string:avatar",
+        "string:last_name",
+        "string:cpf",
+        "string:phone",
+        "tinyInteger:logged_in",
+        "tinyInteger:banned",
+        "integer:inviter",
+        "string:inviter_code",
+        "bigInteger:affiliate_revenue_share",
+        "decimal:affiliate_cpa",
+        "decimal:affiliate_baseline",
+        "tinyInteger:is_demo_agent",
+        "string:status",
+        "dropColumn:oauth_id",
+        "dropColumn:oauth_type",
+        "dropColumn:avatar",
+        "dropColumn:last_name",
+        "dropColumn:cpf",
+        "dropColumn:phone",
+        "dropColumn:logged_in",
+        "dropColumn:banned",
+        "dropColumn:inviter",
+        "dropColumn:affiliate_revenue_share",
+        "dropColumn:affiliate_cpa",
+        "dropColumn:affiliate_baseline",
+        "dropColumn:is_agent",
+        "dropColumn:status"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_07_202919_create_currencies_table.php",
+      "table": "currencies",
+      "columns": [
+        "string:name",
+        "string:code",
+        "string:symbol"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_07_202919_create_currency_alloweds_table.php",
+      "table": "currency_alloweds",
+      "columns": [
+        "foreignId:currency_id",
+        "boolean:active"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_07_210310_create_wallets_table.php",
+      "table": "wallets",
+      "columns": [
+        "integer:user_id",
+        "foreign:user_id",
+        "string:currency",
+        "string:symbol",
+        "decimal:balance",
+        "decimal:balance_withdrawal",
+        "decimal:balance_bonus_rollover",
+        "decimal:balance_deposit_rollover",
+        "decimal:balance_bonus",
+        "decimal:balance_cryptocurrency",
+        "decimal:balance_demo",
+        "decimal:refer_rewards",
+        "boolean:hide_balance",
+        "boolean:active"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_07_214236_create_withdrawals_table.php",
+      "table": "withdrawals",
+      "columns": [
+        "string:payment_id",
+        "foreignId:user_id",
+        "decimal:amount",
+        "string:proof",
+        "tinyInteger:status",
+        "string:pix_key",
+        "string:pix_type",
+        "string:type",
+        "text:bank_info",
+        "string:currency",
+        "string:symbol"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_07_214240_create_deposits_table.php",
+      "table": "deposits",
+      "columns": [
+        "string:payment_id",
+        "foreignId:user_id",
+        "decimal:amount",
+        "string:type",
+        "string:proof",
+        "tinyInteger:status",
+        "string:currency",
+        "string:symbol"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_07_214244_create_orders_table.php",
+      "table": "orders",
+      "columns": [
+        "foreignId:user_id",
+        "string:session_id",
+        "string:transaction_id",
+        "string:game",
+        "string:game_uuid",
+        "string:type",
+        "string:type_money",
+        "decimal:amount",
+        "string:providers",
+        "tinyInteger:refunded",
+        "tinyInteger:status",
+        "string:round_id"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_07_215204_create_notifications_table.php",
+      "table": "notifications",
+      "columns": [
+        "uuid:id",
+        "string:type",
+        "morphs:notifiable",
+        "text:data",
+        "timestamp:read_at"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_12_225424_create_transactions_table.php",
+      "table": "transactions",
+      "columns": [
+        "string:payment_id",
+        "integer:user_id",
+        "foreign:user_id",
+        "string:payment_method",
+        "decimal:price",
+        "string:currency",
+        "tinyInteger:status"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_12_225431_create_affiliate_histories_table.php",
+      "table": "affiliate_histories",
+      "columns": [
+        "integer:user_id",
+        "foreign:user_id",
+        "integer:inviter",
+        "foreign:inviter",
+        "decimal:commission",
+        "string:commission_type",
+        "tinyInteger:status",
+        "tinyInteger:deposited",
+        "decimal:deposited_amount",
+        "bigInteger:losses",
+        "decimal:losses_amount",
+        "decimal:commission_paid"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_12_234643_add_field_to_wallet_table.php",
+      "table": "wallets",
+      "columns": [
+        "decimal:total_bet",
+        "bigInteger:total_won",
+        "bigInteger:total_lose",
+        "bigInteger:last_won",
+        "bigInteger:last_lose",
+        "dropColumn:total_bet",
+        "dropColumn:total_won",
+        "dropColumn:total_lose",
+        "dropColumn:last_won",
+        "dropColumn:last_lose"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_14_203632_create_likes_table.php",
+      "table": "likes",
+      "columns": [
+        "unsignedBigInteger:user_id",
+        "unsignedBigInteger:liked_user_id",
+        "foreign:user_id",
+        "foreign:liked_user_id"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_16_155140_create_permission_tables.php",
+      "table": null,
+      "columns": [
+        "bigIncrements:id",
+        "string:name",
+        "string:guard_name",
+        "string:model_type"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_17_012533_add_language_to_users_table.php",
+      "table": "users",
+      "columns": [
+        "string:language",
+        "dropColumn:language"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_30_195548_create_gateways_table.php",
+      "table": "gateways",
+      "columns": [
+        "string:suitpay_uri",
+        "string:suitpay_cliente_id",
+        "string:suitpay_cliente_secret",
+        "tinyInteger:stripe_production",
+        "string:stripe_public_key",
+        "string:stripe_secret_key",
+        "string:stripe_webhook_key"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_30_195557_create_games_keys_table.php",
+      "table": "games_keys",
+      "columns": [
+        "string:merchant_url",
+        "string:merchant_id",
+        "string:merchant_key",
+        "string:agent_code",
+        "string:agent_token",
+        "string:agent_secret_key",
+        "string:api_endpoint",
+        "string:salsa_base_uri",
+        "string:salsa_pn",
+        "string:salsa_key"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_11_30_195609_create_setting_mails_table.php",
+      "table": "setting_mails",
+      "columns": [
+        "string:software_smtp_type",
+        "string:software_smtp_mail_host",
+        "string:software_smtp_mail_port",
+        "string:software_smtp_mail_username",
+        "string:software_smtp_mail_password",
+        "string:software_smtp_mail_encryption",
+        "string:software_smtp_mail_from_address",
+        "string:software_smtp_mail_from_name"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_12_18_172721_create_banners_table.php",
+      "table": "banners",
+      "columns": [
+        "string:link",
+        "string:image",
+        "string:type",
+        "text:description"
+      ]
+    },
+    {
+      "file": "database/migrations/2023_12_31_121453_create_custom_layouts_table.php",
+      "table": "custom_layouts",
+      "columns": [
+        "string:font_family_default",
+        "string:primary_color",
+        "string:primary_opacity_color",
+        "string:secundary_color",
+        "string:gray_dark_color",
+        "string:gray_light_color",
+        "string:gray_medium_color",
+        "string:gray_over_color",
+        "string:title_color",
+        "string:text_color",
+        "string:sub_text_color",
+        "string:placeholder_color",
+        "string:background_color",
+        "string:border_radius",
+        "string:background_base",
+        "string:input_primary_dark",
+        "string:input_primary",
+        "string:background_base_dark",
+        "string:carousel_banners",
+        "string:carousel_banners_dark",
+        "string:sidebar_color",
+        "string:sidebar_color_dark",
+        "string:navtop_color",
+        "string:navtop_color_dark",
+        "string:side_menu",
+        "string:side_menu_dark",
+        "string:card_color",
+        "string:card_color_dark",
+        "string:footer_color",
+        "string:footer_color_dark",
+        "text:custom_css",
+        "text:custom_js"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_01_193712_create_g_g_r_games_fivers_table.php",
+      "table": "ggr_games_fivers",
+      "columns": [
+        "integer:user_id",
+        "foreign:user_id",
+        "string:provider",
+        "string:game",
+        "decimal:balance_bet",
+        "decimal:balance_win",
+        "string:currency"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_10_001705_create_sub_affiliates_table.php",
+      "table": "sub_affiliates",
+      "columns": [
+        "integer:affiliate_id",
+        "foreign:affiliate_id",
+        "integer:user_id",
+        "foreign:user_id",
+        "tinyInteger:status"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_11_231932_create_vibra_casino_games_table.php",
+      "table": "vibra_casino_games",
+      "columns": [
+        "string:game_name",
+        "string:game_id",
+        "string:game_cover",
+        "boolean:status"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_14_155144_create_missions_table.php",
+      "table": "missions",
+      "columns": [
+        "string:challenge_name",
+        "text:challenge_description",
+        "text:challenge_rules",
+        "string:challenge_type",
+        "string:challenge_link",
+        "dateTime:challenge_start_date",
+        "dateTime:challenge_end_date",
+        "decimal:challenge_bonus",
+        "bigInteger:challenge_total",
+        "string:challenge_currency",
+        "string:challenge_provider",
+        "string:challenge_gameid"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_14_155150_create_mission_users_table.php",
+      "table": "mission_users",
+      "columns": [
+        "integer:user_id",
+        "foreign:user_id",
+        "integer:mission_id",
+        "foreign:mission_id",
+        "bigInteger:rounds",
+        "decimal:rewards",
+        "tinyInteger:status"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_20_144529_create_category_games_table.php",
+      "table": "category_game",
+      "columns": [
+        "foreignId:category_id",
+        "foreignId:game_id"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_20_182155_add_vibra_to_games_keys_table.php",
+      "table": "games_keys",
+      "columns": [
+        "string:vibra_site_id",
+        "string:vibra_game_mode",
+        "dropColumn:vibra_site_id",
+        "dropColumn:vibra_game_mode"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_21_173742_create_game_favorites_table.php",
+      "table": "game_favorites",
+      "columns": [
+        "unsignedBigInteger:user_id",
+        "unsignedBigInteger:game_id",
+        "foreign:user_id",
+        "foreign:game_id"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_21_173752_create_game_likes_table.php",
+      "table": "game_likes",
+      "columns": [
+        "unsignedBigInteger:user_id",
+        "unsignedBigInteger:game_id",
+        "foreign:user_id",
+        "foreign:game_id"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_21_173803_create_game_reviews_table.php",
+      "table": "game_reviews",
+      "columns": [
+        "unsignedBigInteger:user_id",
+        "unsignedBigInteger:game_id",
+        "foreign:user_id",
+        "foreign:game_id",
+        "string:description",
+        "integer:rating"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_28_194456_add_vip_to_wallet_table.php",
+      "table": "wallets",
+      "columns": [
+        "bigInteger:vip_level",
+        "bigInteger:vip_points",
+        "dropColumn:vip_level",
+        "dropColumn:vip_points"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_28_194645_create_vips_table.php",
+      "table": "vips",
+      "columns": [
+        "string:bet_symbol",
+        "bigInteger:bet_level",
+        "bigInteger:bet_required",
+        "string:bet_period",
+        "bigInteger:bet_bonus"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_28_231843_create_vip_users_table.php",
+      "table": "vip_users",
+      "columns": [
+        "integer:user_id",
+        "foreign:user_id",
+        "integer:vip_id",
+        "foreign:vip_id",
+        "bigInteger:level",
+        "bigInteger:points",
+        "tinyInteger:status"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_29_102939_add_paid_to_limits_table.php",
+      "table": "settings",
+      "columns": [
+        "bigInteger:withdrawal_limit",
+        "string:withdrawal_period",
+        "dropColumn:withdrawal_limit",
+        "dropColumn:withdrawal_period"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_01_30_120547_create_affiliate_withdraws_table.php",
+      "table": "affiliate_withdraws",
+      "columns": [
+        "string:payment_id",
+        "foreignId:user_id",
+        "decimal:amount",
+        "string:proof",
+        "tinyInteger:status",
+        "string:pix_key",
+        "string:pix_type",
+        "string:type",
+        "text:bank_info",
+        "string:currency",
+        "string:symbol"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_02_09_233936_add_worldslot_to_games_keys_table.php",
+      "table": "games_keys",
+      "columns": [
+        "string:worldslot_agent_code",
+        "string:worldslot_agent_token",
+        "string:worldslot_agent_secret_key",
+        "string:worldslot_api_endpoint",
+        "dropColumn:worldslot_agent_code",
+        "dropColumn:worldslot_agent_token",
+        "dropColumn:worldslot_agent_secret_key",
+        "dropColumn:worldslot_api_endpoint"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_02_10_191215_add_disable_spin_to_settings_table.php",
+      "table": "settings",
+      "columns": [
+        "boolean:disable_spin",
+        "dropColumn:disable_spin"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_02_17_210822_add_games2_to_games_keys_table.php",
+      "table": "games_keys",
+      "columns": [
+        "string:games2_agent_code",
+        "string:games2_agent_token",
+        "string:games2_agent_secret_key",
+        "string:games2_api_endpoint",
+        "dropColumn:games2_agent_code",
+        "dropColumn:games2_agent_token",
+        "dropColumn:games2_agent_secret_key",
+        "dropColumn:games2_api_endpoint"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_02_20_004853_add_sub_to_settings_table.php",
+      "table": "settings",
+      "columns": [
+        "bigInteger:perc_sub_lv1",
+        "bigInteger:perc_sub_lv2",
+        "bigInteger:perc_sub_lv3",
+        "dropColumn:perc_sub_lv1",
+        "dropColumn:perc_sub_lv2",
+        "dropColumn:perc_sub_lv3"
+      ]
+    },
+    {
+      "file": "database/migrations/2024_02_26_144235_create_ggr_games_world_slots_table.php",
+      "table": "ggr_games_world_slots",
+      "columns": [
+        "foreignId:user_id",
+        "string:provider",
+        "string:game",
+        "decimal:balance_bet",
+        "decimal:balance_win",
+        "string:currency"
+      ]
+    }
+  ],
+  "sqlTables": [],
+  "jobs": [],
+  "commands": [
+    "app/Console/Commands/Games/FiversGamesList.php",
+    "app/Console/Commands/Games/FiversProviderList.php",
+    "app/Console/Commands/Games/Games2ApiList.php",
+    "app/Console/Commands/Games/Games2ApiProviderList.php",
+    "app/Console/Commands/Games/SalsaGameList.php",
+    "app/Console/Commands/Games/WorldSlotGamesList.php",
+    "app/Console/Commands/Games/WorldSlotProviderList.php"
+  ],
+  "schedule": [
+    {
+      "file": "app/Console/Kernel.php",
+      "line": 13,
+      "text": "protected function schedule(Schedule $schedule): void"
+    }
+  ],
+  "events": [
+    "app/Events/GameWinEvent.php",
+    "app/Events/NotificationEvent.php",
+    "app/Events/SportBetEvent.php",
+    "app/Events/SportFixtureEvent.php",
+    "app/Events/SportOddsEvent.php",
+    "app/Events/TestWebSocketEvent.php"
+  ],
+  "listeners": [],
+  "notifications": [
+    "app/Notifications/NewDepositNotification.php",
+    "app/Notifications/NewWithdrawalNotification.php"
+  ],
+  "features": {
+    "auth": {
+      "count": 118,
+      "evidence": [
+        {
+          "file": "app/Console/Kernel.php",
+          "sample": "Register"
+        },
+        {
+          "file": "app/Exceptions/Handler.php",
+          "sample": "password"
+        },
+        {
+          "file": "app/Filament/Pages/AdvancedPage.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Pages/DashboardAdmin.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Pages/GamesKeyPage.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Pages/GatewayPage.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Pages/LayoutCssCustom.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Pages/SettingMailPage.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Pages/SettingSpin.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Pages/SuitPayPaymentPage.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/GameResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/ProviderResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/BonusSetting.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/DefaultSetting.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/DetailSetting.php",
+          "sample": "auth()"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/FeeSetting.php",
+          "sample": "auth()"
+        }
+      ]
+    },
+    "jwt": {
+      "count": 12,
+      "evidence": [
+        {
+          "file": "app/Http/Controllers/Api/Auth/AuthController.php",
+          "sample": "Tymon"
+        },
+        {
+          "file": "app/Http/Kernel.php",
+          "sample": "jwt"
+        },
+        {
+          "file": "app/Http/Middleware/JwtMiddleWare.php",
+          "sample": "JWT"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "Tymon"
+        },
+        {
+          "file": "bootstrap/cache/packages.php",
+          "sample": "tymon"
+        },
+        {
+          "file": "bootstrap/cache/services.php",
+          "sample": "Tymon"
+        },
+        {
+          "file": "composer.json",
+          "sample": "tymon"
+        },
+        {
+          "file": "config/app.php",
+          "sample": "Tymon"
+        },
+        {
+          "file": "config/auth.php",
+          "sample": "jwt"
+        },
+        {
+          "file": "config/jwt.php",
+          "sample": "jwt"
+        },
+        {
+          "file": "routes/api.php",
+          "sample": "JWT"
+        },
+        {
+          "file": "routes/groups/api/auth/auth.php",
+          "sample": "jwt"
+        }
+      ]
+    },
+    "sanctum": {
+      "count": 7,
+      "evidence": [
+        {
+          "file": "app/Models/User.php",
+          "sample": "Sanctum"
+        },
+        {
+          "file": "bootstrap/cache/packages.php",
+          "sample": "sanctum"
+        },
+        {
+          "file": "bootstrap/cache/services.php",
+          "sample": "Sanctum"
+        },
+        {
+          "file": "composer.json",
+          "sample": "sanctum"
+        },
+        {
+          "file": "config/cors.php",
+          "sample": "sanctum"
+        },
+        {
+          "file": "config/sanctum.php",
+          "sample": "Sanctum"
+        },
+        {
+          "file": "routes/api.php",
+          "sample": "sanctum"
+        }
+      ]
+    },
+    "twofa": {
+      "count": 0,
+      "evidence": []
+    },
+    "wallet": {
+      "count": 78,
+      "evidence": [
+        {
+          "file": "app/Enums/Games2ApiErrorsEnum.php",
+          "sample": "saldo"
+        },
+        {
+          "file": "app/Filament/Pages/DashboardAdmin.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "saldo"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/FeeSetting.php",
+          "sample": "saldo"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource.php",
+          "sample": "wallet"
+        },
+        {
+          "file": "app/Filament/Resources/WalletResource.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Filament/Resources/WalletResource/Pages/CreateWallet.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Filament/Resources/WalletResource/Pages/EditWallet.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Filament/Resources/WalletResource/Pages/ListWallets.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Filament/Widgets/GGROverview.php",
+          "sample": "balance"
+        },
+        {
+          "file": "app/Filament/Widgets/GgrTableWidget.php",
+          "sample": "balance"
+        },
+        {
+          "file": "app/Filament/Widgets/StatsOverview.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Auth/AuthController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Games/GameController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Gateways/StripeController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/AffiliateController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/VipController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/WalletController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Wallet/DepositController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Wallet/WithdrawController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Auth/SocialAuthController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/BsPayController.php",
+          "sample": "Wallet"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/SuitPayController.php",
+          "sample": "Wallet"
+        }
+      ]
+    },
+    "ledger": {
+      "count": 30,
+      "evidence": [
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Gateways/StripeController.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Wallet/DepositController.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/BsPayController.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/SuitPayController.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Models/Order.php",
+          "sample": "transaction"
+        },
+        {
+          "file": "app/Models/Transaction.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Models/WalletChange.php",
+          "sample": "WalletChange"
+        },
+        {
+          "file": "app/Traits/Gateways/BsPayTrait.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Traits/Gateways/SuitpayTrait.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Traits/Providers/FiversTrait.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Traits/Providers/Games2ApiTrait.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Traits/Providers/PrivateGamesTrait.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Traits/Providers/SalsaGamesTrait.php",
+          "sample": "transaction"
+        },
+        {
+          "file": "app/Traits/Providers/SlotegratorTrait.php",
+          "sample": "WalletChange"
+        },
+        {
+          "file": "app/Traits/Providers/VibraTrait.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "app/Traits/Providers/WorldSlotTrait.php",
+          "sample": "Transaction"
+        },
+        {
+          "file": "database/migrations/2023_09_27_214903_create_wallet_changes_table.php",
+          "sample": "wallet_change"
+        },
+        {
+          "file": "database/migrations/2023_11_07_214244_create_orders_table.php",
+          "sample": "transaction"
+        },
+        {
+          "file": "database/migrations/2023_11_12_225424_create_transactions_table.php",
+          "sample": "transaction"
+        },
+        {
+          "file": "lang/en.json",
+          "sample": "Transaction"
+        },
+        {
+          "file": "lang/es.json",
+          "sample": "Transaction"
+        },
+        {
+          "file": "lang/pt_BR.json",
+          "sample": "Transaction"
+        },
+        {
+          "file": "resources/js/Components/Widgets/DepositWidget.vue",
+          "sample": "Transaction"
+        },
+        {
+          "file": "resources/js/Pages/Gateway/StripeCancel.vue",
+          "sample": "Transaction"
+        }
+      ]
+    },
+    "deposit": {
+      "count": 53,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/CreateDeposit.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/EditDeposit.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/ListDeposits.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/BonusSetting.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/PaymentSetting.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/RolloverSetting.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Games/GameController.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Gateways/StripeController.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/ProfileController.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Wallet/DepositController.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Livewire/WalletOverview.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Models/AffiliateHistory.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Models/Deposit.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Models/Setting.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Models/Wallet.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Notifications/NewDepositNotification.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Providers/Filament/AdminPanelProvider.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Traits/Affiliates/AffiliateHistoryTrait.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Traits/Affiliates/EarningTrait.php",
+          "sample": "deposit"
+        },
+        {
+          "file": "app/Traits/Gateways/BsPayTrait.php",
+          "sample": "Deposit"
+        },
+        {
+          "file": "app/Traits/Gateways/SuitpayTrait.php",
+          "sample": "Deposit"
+        }
+      ]
+    },
+    "withdraw": {
+      "count": 55,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "Saque"
+        },
+        {
+          "file": "app/Filament/Pages/SuitPayPaymentPage.php",
+          "sample": "Saque"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/CreateAffiliateWithdraw.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/EditAffiliateWithdraw.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/ListAffiliateWithdraws.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/LimitSetting.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/PaymentSetting.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/WalletResource.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/WithdrawalResource.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/WithdrawalResource/Pages/CreateWithdrawal.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/WithdrawalResource/Pages/EditWithdrawal.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Filament/Resources/WithdrawalResource/Pages/ListWithdrawals.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/AffiliateController.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/WalletController.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Wallet/WithdrawController.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/BsPayController.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/SuitPayController.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Livewire/AffiliateWidgets.php",
+          "sample": "saque"
+        },
+        {
+          "file": "app/Livewire/WalletOverview.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Models/AffiliateWithdraw.php",
+          "sample": "Withdraw"
+        },
+        {
+          "file": "app/Models/Setting.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "app/Models/SuitPayPayment.php",
+          "sample": "withdraw"
+        },
+        {
+          "file": "app/Models/Wallet.php",
+          "sample": "withdraw"
+        }
+      ]
+    },
+    "kyc": {
+      "count": 74,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/AdvancedPage.php",
+          "sample": "document"
+        },
+        {
+          "file": "app/Filament/Pages/GamesKeyPage.php",
+          "sample": "document"
+        },
+        {
+          "file": "app/Filament/Pages/GatewayPage.php",
+          "sample": "document"
+        },
+        {
+          "file": "app/Filament/Pages/LayoutCssCustom.php",
+          "sample": "document"
+        },
+        {
+          "file": "app/Filament/Pages/SettingMailPage.php",
+          "sample": "document"
+        },
+        {
+          "file": "app/Filament/Pages/SettingSpin.php",
+          "sample": "document"
+        },
+        {
+          "file": "app/Filament/Pages/SuitPayPaymentPage.php",
+          "sample": "document"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource.php",
+          "sample": "cpf"
+        },
+        {
+          "file": "app/Filament/Resources/WithdrawalResource.php",
+          "sample": "cpf"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "verifica"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Auth/AuthController.php",
+          "sample": "cpf"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Gateways/StripeController.php",
+          "sample": "verifica"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/AffiliateController.php",
+          "sample": "document"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/LikeController.php",
+          "sample": "Verifica"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/WalletController.php",
+          "sample": "Verifica"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/BsPayController.php",
+          "sample": "nId"
+        },
+        {
+          "file": "app/Http/Controllers/Provider/SlotegratorController.php",
+          "sample": "NID"
+        },
+        {
+          "file": "app/Http/Middleware/VerifyCsrfToken.php",
+          "sample": "verification"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "cpf"
+        },
+        {
+          "file": "app/Providers/EventServiceProvider.php",
+          "sample": "Verification"
+        },
+        {
+          "file": "app/Traits/Gateways/BsPayTrait.php",
+          "sample": "cpf"
+        },
+        {
+          "file": "app/Traits/Gateways/SuitpayTrait.php",
+          "sample": "cpf"
+        },
+        {
+          "file": "app/Traits/Missions/MissionTrait.php",
+          "sample": "Verifica"
+        },
+        {
+          "file": "app/Traits/Providers/FiversTrait.php",
+          "sample": "verifica"
+        },
+        {
+          "file": "app/Traits/Providers/Games2ApiTrait.php",
+          "sample": "verifica"
+        }
+      ]
+    },
+    "bonus": {
+      "count": 74,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "rollover"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource.php",
+          "sample": "Bônus"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/BonusSetting.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/PaymentSetting.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/RolloverSetting.php",
+          "sample": "Rollover"
+        },
+        {
+          "file": "app/Filament/Resources/VipResource.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Filament/Resources/WalletResource.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Auth/AuthController.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Landing/LandingSpinController.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Settings/BonusController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Auth/SocialAuthController.php",
+          "sample": "bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/BikiniparadiseController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunemouseController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortuneoxController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunepandaController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunerabbitController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunetigerController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/HoodvswoolfController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/JackfrostController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/PhoenixrisesController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SongkranpartyController.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseBonus.php",
+          "sample": "Bonus"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseBonus.php",
+          "sample": "Bonus"
+        }
+      ]
+    },
+    "affiliate": {
+      "count": 52,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/DashboardAdmin.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/CreateAffiliateWithdraw.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/EditAffiliateWithdraw.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/ListAffiliateWithdraws.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource.php",
+          "sample": "affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/SubAffiliateResource.php",
+          "sample": "SubAffiliate"
+        },
+        {
+          "file": "app/Filament/Resources/SubAffiliateResource/Pages/CreateSubAffiliate.php",
+          "sample": "SubAffiliate"
+        },
+        {
+          "file": "app/Filament/Resources/SubAffiliateResource/Pages/EditSubAffiliate.php",
+          "sample": "SubAffiliate"
+        },
+        {
+          "file": "app/Filament/Resources/SubAffiliateResource/Pages/ListSubAffiliates.php",
+          "sample": "SubAffiliate"
+        },
+        {
+          "file": "app/Filament/Resources/SubAffiliateResource/Widgets/SubAffiliateOverview.php",
+          "sample": "SubAffiliate"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource.php",
+          "sample": "affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource/Pages/EditUser.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource/Pages/ListUsers.php",
+          "sample": "affiliate"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource/Widgets/IndicationsTableWidget.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Filament/Widgets/AffiliateChart.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Filament/Widgets/StatsUserDetailOverview.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Auth/AuthController.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/AffiliateController.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Http/Controllers/Auth/SocialAuthController.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/BsPayController.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Livewire/AdminWidgets.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Livewire/AffiliateWidgets.php",
+          "sample": "Affiliate"
+        },
+        {
+          "file": "app/Livewire/LatestAdminComissions.php",
+          "sample": "Affiliate"
+        }
+      ]
+    },
+    "vip": {
+      "count": 14,
+      "evidence": [
+        {
+          "file": "app/Filament/Resources/SettingResource.php",
+          "sample": "Vip"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/BonusSetting.php",
+          "sample": "Vip"
+        },
+        {
+          "file": "app/Filament/Resources/VipResource.php",
+          "sample": "Vip"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "Vip"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/VipController.php",
+          "sample": "Vip"
+        },
+        {
+          "file": "app/Models/Setting.php",
+          "sample": "vip"
+        },
+        {
+          "file": "app/Models/Vip.php",
+          "sample": "Vip"
+        },
+        {
+          "file": "database/factories/VipFactory.php",
+          "sample": "Vip"
+        },
+        {
+          "file": "resources/js/Components/Nav/SideBarComponent.vue",
+          "sample": "vip"
+        },
+        {
+          "file": "resources/js/Pages/Home/Vip/TableVip.vue",
+          "sample": "vip"
+        },
+        {
+          "file": "resources/js/Pages/Home/VipPage.vue",
+          "sample": "Vip"
+        },
+        {
+          "file": "resources/js/Router/index.js",
+          "sample": "vip"
+        },
+        {
+          "file": "routes/api.php",
+          "sample": "vip"
+        },
+        {
+          "file": "routes/groups/api/profile/vip.php",
+          "sample": "vip"
+        }
+      ]
+    },
+    "mission": {
+      "count": 72,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/DashboardAdmin.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "missão"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource.php",
+          "sample": "Mission"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource/Pages/CreateMission.php",
+          "sample": "Mission"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource/Pages/EditMission.php",
+          "sample": "Mission"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource/Pages/ListMissions.php",
+          "sample": "Mission"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource/RelationManagers/UsersRelationManager.php",
+          "sample": "Mission"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource/Pages/CreatePermission.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource/Pages/EditPermission.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource/Pages/ListPermissions.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource/Pages/ViewPermission.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource/RelationManager/RoleRelationManager.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/Pages/CreateRole.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/Pages/EditRole.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/Pages/ListRoles.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/Pages/ViewRole.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/RelationManager/PermissionRelationManager.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/RelationManager/UserRelationManager.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/SubAffiliateResource/Widgets/SubAffiliateOverview.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource/Widgets/IndicationsTableWidget.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Widgets/AffiliateChart.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Filament/Widgets/StatsUserDetailOverview.php",
+          "sample": "mission"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "mission"
+        }
+      ]
+    },
+    "spin": {
+      "count": 112,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "spin"
+        },
+        {
+          "file": "app/Filament/Pages/SettingSpin.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Filament/Resources/GameResource.php",
+          "sample": "spin"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/PaymentSetting.php",
+          "sample": "spin"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Auth/AuthController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Games/GameController.php",
+          "sample": "spin"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Landing/LandingSpinController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/BikiniparadiseController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunemouseController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortuneoxController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunepandaController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunerabbitController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunetigerController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/HoodvswoolfController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/JackfrostController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/PhoenixrisesController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/QueenofbountyController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SongkranpartyController.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseBonus.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseDemo.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseIcons.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseLose.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseWin.php",
+          "sample": "Spin"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseBonus.php",
+          "sample": "Spin"
+        }
+      ]
+    },
+    "sports": {
+      "count": 36,
+      "evidence": [
+        {
+          "file": "app/Events/SportBetEvent.php",
+          "sample": "Sport"
+        },
+        {
+          "file": "app/Events/SportFixtureEvent.php",
+          "sample": "Sport"
+        },
+        {
+          "file": "app/Events/SportOddsEvent.php",
+          "sample": "Sport"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "odds"
+        },
+        {
+          "file": "app/Models/Mission.php",
+          "sample": "Sport"
+        },
+        {
+          "file": "app/Models/MissionUser.php",
+          "sample": "Sport"
+        },
+        {
+          "file": "app/Traits/Providers/VibraTrait.php",
+          "sample": "sport"
+        },
+        {
+          "file": "config/mail.php",
+          "sample": "sport"
+        },
+        {
+          "file": "config/permission.php",
+          "sample": "sport"
+        },
+        {
+          "file": "config/session.php",
+          "sample": "odds"
+        },
+        {
+          "file": "lang/en.json",
+          "sample": "Odds"
+        },
+        {
+          "file": "lang/es.json",
+          "sample": "Odds"
+        },
+        {
+          "file": "lang/pt_BR.json",
+          "sample": "Odds"
+        },
+        {
+          "file": "resources/js/bootstrap.js",
+          "sample": "sPort"
+        },
+        {
+          "file": "resources/js/Components/Nav/BottomNavComponent.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Components/Nav/SideBarComponent.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Components/UI/BettingBulletinComponent.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Components/Widgets/FootballGameWidget.vue",
+          "sample": "api-football"
+        },
+        {
+          "file": "resources/js/Pages/ApiData/DataPage.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Pages/Profile/AffiliatePage.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Pages/Sport/Components/HeaderNav.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Pages/Sport/Components/HeaderOptions.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Pages/Sport/Components/SportCard.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Pages/Sport/Components/SportCardList.vue",
+          "sample": "sport"
+        },
+        {
+          "file": "resources/js/Pages/Sport/Components/SportCardLive.vue",
+          "sample": "sport"
+        }
+      ]
+    },
+    "livecasino": {
+      "count": 1,
+      "evidence": [
+        {
+          "file": "app/Traits/Providers/WorldSlotTrait.php",
+          "sample": "PRAGMATIC"
+        }
+      ]
+    },
+    "gameLaunch": {
+      "count": 64,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/GamesKeyPage.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Auth/AuthController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Games/GameController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/BikiniparadiseController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunemouseController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortuneoxController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunepandaController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunerabbitController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/FortunetigerController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/HoodvswoolfController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/JackfrostController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/PhoenixrisesController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/QueenofbountyController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/SongkranpartyController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Games/TreasuresofaztecController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Controllers/Provider/SlotegratorController.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Http/Kernel.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Http/Middleware/VerifyCsrfToken.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Models/GamesKey.php",
+          "sample": "token"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Providers/Filament/AdminPanelProvider.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Traits/Commands/Games/FiversGamesCommandTrait.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Traits/Commands/Games/WorldSlotGamesCommandTrait.php",
+          "sample": "Token"
+        },
+        {
+          "file": "app/Traits/Gateways/BsPayTrait.php",
+          "sample": "token"
+        }
+      ]
+    },
+    "providers": {
+      "count": 111,
+      "evidence": [
+        {
+          "file": "app/Console/Commands/Games/FiversGamesList.php",
+          "sample": "Fivers"
+        },
+        {
+          "file": "app/Console/Commands/Games/FiversProviderList.php",
+          "sample": "Fivers"
+        },
+        {
+          "file": "app/Console/Commands/Games/Games2ApiList.php",
+          "sample": "Fivers"
+        },
+        {
+          "file": "app/Console/Commands/Games/Games2ApiProviderList.php",
+          "sample": "Fivers"
+        },
+        {
+          "file": "app/Console/Commands/Games/SalsaGameList.php",
+          "sample": "Salsa"
+        },
+        {
+          "file": "app/Console/Commands/Games/WorldSlotGamesList.php",
+          "sample": "Fivers"
+        },
+        {
+          "file": "app/Console/Commands/Games/WorldSlotProviderList.php",
+          "sample": "Fivers"
+        },
+        {
+          "file": "app/Enums/Games2ApiErrorsEnum.php",
+          "sample": "PROVIDER"
+        },
+        {
+          "file": "app/Filament/Pages/AdvancedPage.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Pages/GamesKeyPage.php",
+          "sample": "worldslot"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/EditDeposit.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Resources/GameResource.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Resources/GameResource/Pages/ListGames.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Resources/MissionResource.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Resources/ProviderResource.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Resources/ProviderResource/Pages/CreateProvider.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Resources/ProviderResource/Pages/EditProvider.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Resources/ProviderResource/Pages/ListProviders.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource/Widgets/MyBetsTableWidget.php",
+          "sample": "provider"
+        },
+        {
+          "file": "app/Filament/Widgets/GGROverview.php",
+          "sample": "WorldSlot"
+        },
+        {
+          "file": "app/Filament/Widgets/GgrTableWidget.php",
+          "sample": "WorldSlot"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "slotegrator"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Games/GameController.php",
+          "sample": "Provider"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Search/SearchGameController.php",
+          "sample": "provider"
+        },
+        {
+          "file": "app/Http/Controllers/Auth/SocialAuthController.php",
+          "sample": "Provider"
+        }
+      ]
+    },
+    "gateway": {
+      "count": 48,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/GatewayPage.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Filament/Pages/SuitPayPaymentPage.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource.php",
+          "sample": "payment"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource.php",
+          "sample": "Pagamento"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/PaymentSetting.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Filament/Resources/WithdrawalResource.php",
+          "sample": "payment"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Games/GameController.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Gateways/StripeController.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Wallet/DepositController.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/BsPayController.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/SuitPayController.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Livewire/LatestPixPayments.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Models/AffiliateWithdraw.php",
+          "sample": "payment"
+        },
+        {
+          "file": "app/Models/Deposit.php",
+          "sample": "payment"
+        },
+        {
+          "file": "app/Models/Gateway.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Models/SuitPayPayment.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "app/Models/Transaction.php",
+          "sample": "payment"
+        },
+        {
+          "file": "app/Models/Withdrawal.php",
+          "sample": "payment"
+        },
+        {
+          "file": "app/Providers/Filament/AdminPanelProvider.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Services/Gateways/StripeService.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Traits/Gateways/BsPayTrait.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Traits/Gateways/StripeTrait.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "app/Traits/Gateways/SuitpayTrait.php",
+          "sample": "Gateway"
+        },
+        {
+          "file": "config/services.php",
+          "sample": "Payment"
+        },
+        {
+          "file": "database/migrations/2023_10_30_034921_create_settings_table.php",
+          "sample": "gateway"
+        }
+      ]
+    },
+    "pix": {
+      "count": 14,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/SuitPayPaymentPage.php",
+          "sample": "Pix"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource.php",
+          "sample": "Pix"
+        },
+        {
+          "file": "app/Filament/Resources/WithdrawalResource.php",
+          "sample": "Pix"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/WalletController.php",
+          "sample": "pix"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/SuitPayController.php",
+          "sample": "PIX"
+        },
+        {
+          "file": "app/Livewire/LatestPixPayments.php",
+          "sample": "Pix"
+        },
+        {
+          "file": "app/Traits/Gateways/BsPayTrait.php",
+          "sample": "PIX"
+        },
+        {
+          "file": "app/Traits/Gateways/SuitpayTrait.php",
+          "sample": "PIX"
+        },
+        {
+          "file": "resources/js/Components/Widgets/DepositWidget.vue",
+          "sample": "pix"
+        },
+        {
+          "file": "resources/js/Pages/Home/HomePage.vue",
+          "sample": "pix"
+        },
+        {
+          "file": "resources/js/Pages/Profile/AffiliatePage.vue",
+          "sample": "Pix"
+        },
+        {
+          "file": "resources/js/Pages/Profile/WithdrawPage.vue",
+          "sample": "pix"
+        },
+        {
+          "file": "routes/groups/api/gateways/suitpay.php",
+          "sample": "pix"
+        },
+        {
+          "file": "routes/groups/gateways/bspay.php",
+          "sample": "pix"
+        }
+      ]
+    },
+    "crypto": {
+      "count": 17,
+      "evidence": [
+        {
+          "file": "app/Models/Wallet.php",
+          "sample": "crypto"
+        },
+        {
+          "file": "database/migrations/2023_11_07_210310_create_wallets_table.php",
+          "sample": "crypto"
+        },
+        {
+          "file": "package-lock.json",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Components/Nav/NavTopComponent.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Components/UI/FooterComponent.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Components/UI/WalletBalance.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Components/Widgets/DepositWidget.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Pages/Auth/LoginPage.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Pages/Cassino/CassinoListPage.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Pages/Profile/AffiliatePage.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Pages/Profile/FavoritePage.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Pages/Profile/RecentsPage.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Pages/Sport/Components/SportCard.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Pages/Sport/Components/SportCardLive.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/js/Pages/Sport/SportBetsPage.vue",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/views/emails/new-deposit.blade.php",
+          "sample": "tron"
+        },
+        {
+          "file": "resources/views/emails/new-withdrawal.blade.php",
+          "sample": "tron"
+        }
+      ]
+    },
+    "webhook": {
+      "count": 32,
+      "evidence": [
+        {
+          "file": "app/Exceptions/Handler.php",
+          "sample": "callback"
+        },
+        {
+          "file": "app/Filament/Pages/GatewayPage.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Games/GameController.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Gateways/StripeController.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/WalletController.php",
+          "sample": "notify"
+        },
+        {
+          "file": "app/Http/Controllers/Auth/SocialAuthController.php",
+          "sample": "Callback"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/BsPayController.php",
+          "sample": "callback"
+        },
+        {
+          "file": "app/Http/Controllers/Gateway/SuitPayController.php",
+          "sample": "callback"
+        },
+        {
+          "file": "app/Http/Controllers/Provider/SalsaController.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Http/Controllers/Provider/SlotegratorController.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Http/Middleware/VerifyCsrfToken.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Models/Gateway.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Traits/Gateways/SuitpayTrait.php",
+          "sample": "callback"
+        },
+        {
+          "file": "app/Traits/Providers/FiversTrait.php",
+          "sample": "Webhook"
+        },
+        {
+          "file": "app/Traits/Providers/Games2ApiTrait.php",
+          "sample": "Webhook"
+        },
+        {
+          "file": "app/Traits/Providers/KaGamingTrait.php",
+          "sample": "Webhook"
+        },
+        {
+          "file": "app/Traits/Providers/SalsaGamesTrait.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Traits/Providers/SlotegratorTrait.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "app/Traits/Providers/VibraTrait.php",
+          "sample": "Webhook"
+        },
+        {
+          "file": "app/Traits/Providers/WorldSlotTrait.php",
+          "sample": "Webhook"
+        },
+        {
+          "file": "config/logging.php",
+          "sample": "WEBHOOK"
+        },
+        {
+          "file": "config/services.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "database/migrations/2023_11_30_195548_create_gateways_table.php",
+          "sample": "webhook"
+        },
+        {
+          "file": "routes/channels.php",
+          "sample": "callback"
+        },
+        {
+          "file": "routes/groups/auth/social.php",
+          "sample": "callback"
+        }
+      ]
+    },
+    "queue": {
+      "count": 2,
+      "evidence": [
+        {
+          "file": "app/Notifications/NewDepositNotification.php",
+          "sample": "ShouldQueue"
+        },
+        {
+          "file": "app/Notifications/NewWithdrawalNotification.php",
+          "sample": "ShouldQueue"
+        }
+      ]
+    },
+    "scheduler": {
+      "count": 1,
+      "evidence": [
+        {
+          "file": "app/Console/Kernel.php",
+          "sample": "schedule("
+        }
+      ]
+    },
+    "admin": {
+      "count": 140,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/AdvancedPage.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Pages/DashboardAdmin.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Pages/GamesKeyPage.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Pages/GatewayPage.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Pages/LayoutCssCustom.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Pages/SettingMailPage.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Pages/SettingSpin.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Pages/SuitPayPaymentPage.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/CreateAffiliateWithdraw.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/EditAffiliateWithdraw.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/ListAffiliateWithdraws.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource/Pages/CreateBanner.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource/Pages/EditBanner.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource/Pages/ListBanners.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource/Pages/CreateCategory.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource/Pages/EditCategory.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource/Pages/ListCategories.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/CreateDeposit.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/EditDeposit.php",
+          "sample": "Filament"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/ListDeposits.php",
+          "sample": "Filament"
+        }
+      ]
+    },
+    "cms": {
+      "count": 159,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/AdvancedPage.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Pages/DashboardAdmin.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Pages/GamesKeyPage.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Pages/GatewayPage.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Pages/LayoutCssCustom.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Pages/SettingMailPage.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Pages/SettingSpin.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Pages/SuitPayPaymentPage.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/CreateAffiliateWithdraw.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/EditAffiliateWithdraw.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/AffiliateWithdrawResource/Pages/ListAffiliateWithdraws.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource.php",
+          "sample": "Banner"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource/Pages/CreateBanner.php",
+          "sample": "Banner"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource/Pages/EditBanner.php",
+          "sample": "Banner"
+        },
+        {
+          "file": "app/Filament/Resources/BannerResource/Pages/ListBanners.php",
+          "sample": "Banner"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource/Pages/CreateCategory.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource/Pages/EditCategory.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource/Pages/ListCategories.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/CreateDeposit.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/EditDeposit.php",
+          "sample": "Page"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/ListDeposits.php",
+          "sample": "Page"
+        }
+      ]
+    },
+    "tournament": {
+      "count": 4,
+      "evidence": [
+        {
+          "file": "config/app.php",
+          "sample": "race"
+        },
+        {
+          "file": "config/jwt.php",
+          "sample": "race"
+        },
+        {
+          "file": "config/logging.php",
+          "sample": "race"
+        },
+        {
+          "file": "package-lock.json",
+          "sample": "race"
+        }
+      ]
+    },
+    "chatbot": {
+      "count": 161,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/AdvancedPage.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Pages/DashboardAdmin.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Pages/GamesKeyPage.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Pages/GatewayPage.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Pages/LayoutCssCustom.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Pages/SettingMailPage.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Pages/Settings.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Pages/SettingSpin.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource/Pages/CreateCategory.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/CategoryResource/Pages/EditCategory.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/CreateDeposit.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/DepositResource/Pages/EditDeposit.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource/RelationManager/RoleRelationManager.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/RelationManager/PermissionRelationManager.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/RelationManager/UserRelationManager.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/BonusSetting.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/DefaultSetting.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/FeeSetting.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/LimitSetting.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/PaymentSetting.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/SettingResource/Pages/RolloverSetting.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/SubAffiliateResource/Pages/CreateSubAffiliate.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/SubAffiliateResource/Widgets/SubAffiliateOverview.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Filament/Resources/UserResource/Pages/ChangePasswordUser.php",
+          "sample": "Support"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "Support"
+        }
+      ]
+    },
+    "i18n": {
+      "count": 38,
+      "evidence": [
+        {
+          "file": "app/Filament/Pages/LayoutCssCustom.php",
+          "sample": "Language"
+        },
+        {
+          "file": "app/Filament/Resources/PermissionResource/RelationManager/RoleRelationManager.php",
+          "sample": "translation"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/RelationManager/PermissionRelationManager.php",
+          "sample": "translation"
+        },
+        {
+          "file": "app/Filament/Resources/RoleResource/RelationManager/UserRelationManager.php",
+          "sample": "translation"
+        },
+        {
+          "file": "app/Helpers/Core.php",
+          "sample": "Locale"
+        },
+        {
+          "file": "app/Http/Controllers/Api/Profile/ProfileController.php",
+          "sample": "Language"
+        },
+        {
+          "file": "app/Http/Kernel.php",
+          "sample": "Language"
+        },
+        {
+          "file": "app/Http/Middleware/SetDefaultLanguage.php",
+          "sample": "Language"
+        },
+        {
+          "file": "app/Models/User.php",
+          "sample": "language"
+        },
+        {
+          "file": "app/Traits/Providers/KaGamingTrait.php",
+          "sample": "language"
+        },
+        {
+          "file": "app/Traits/Providers/SlotegratorTrait.php",
+          "sample": "language"
+        },
+        {
+          "file": "app/Traits/Providers/VibraTrait.php",
+          "sample": "locale"
+        },
+        {
+          "file": "bootstrap/cache/services.php",
+          "sample": "Translation"
+        },
+        {
+          "file": "config/app.php",
+          "sample": "Locale"
+        },
+        {
+          "file": "config/filament-spatie-roles-permissions.php",
+          "sample": "language"
+        },
+        {
+          "file": "config/modules.php",
+          "sample": "Translation"
+        },
+        {
+          "file": "database/migrations/2023_11_17_012533_add_language_to_users_table.php",
+          "sample": "language"
+        },
+        {
+          "file": "lang/en.json",
+          "sample": "language"
+        },
+        {
+          "file": "lang/en/auth.php",
+          "sample": "Language"
+        },
+        {
+          "file": "lang/en/pagination.php",
+          "sample": "Language"
+        },
+        {
+          "file": "lang/en/passwords.php",
+          "sample": "Language"
+        },
+        {
+          "file": "lang/en/validation.php",
+          "sample": "Language"
+        },
+        {
+          "file": "lang/es.json",
+          "sample": "language"
+        },
+        {
+          "file": "lang/es/auth.php",
+          "sample": "Language"
+        },
+        {
+          "file": "lang/es/pagination.php",
+          "sample": "Language"
+        }
+      ]
+    },
+    "bengali": {
+      "count": 0,
+      "evidence": []
+    }
+  },
+  "integrationFiles": [
+    "app/Console/Commands/Games/FiversGamesList.php",
+    "app/Console/Commands/Games/FiversProviderList.php",
+    "app/Console/Commands/Games/Games2ApiList.php",
+    "app/Console/Commands/Games/Games2ApiProviderList.php",
+    "app/Console/Commands/Games/SalsaGameList.php",
+    "app/Console/Commands/Games/WorldSlotGamesList.php",
+    "app/Console/Commands/Games/WorldSlotProviderList.php",
+    "app/Http/Controllers/Api/Games/GameController.php",
+    "app/Http/Controllers/Games/BikiniparadiseController.php",
+    "app/Http/Controllers/Games/FortunemouseController.php",
+    "app/Http/Controllers/Games/FortuneoxController.php",
+    "app/Http/Controllers/Games/FortunepandaController.php",
+    "app/Http/Controllers/Games/FortunerabbitController.php",
+    "app/Http/Controllers/Games/FortunetigerController.php",
+    "app/Http/Controllers/Games/HoodvswoolfController.php",
+    "app/Http/Controllers/Games/JackfrostController.php",
+    "app/Http/Controllers/Games/PhoenixrisesController.php",
+    "app/Http/Controllers/Games/QueenofbountyController.php",
+    "app/Http/Controllers/Games/SongkranpartyController.php",
+    "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseBonus.php",
+    "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseDemo.php",
+    "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseIcons.php",
+    "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseLose.php",
+    "app/Http/Controllers/Games/SpinData/BikiniParadise/BikiniParadiseWin.php",
+    "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseBonus.php",
+    "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseDemo.php",
+    "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseIcons.php",
+    "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseLose.php",
+    "app/Http/Controllers/Games/SpinData/FortuneMouse/FortuneMouseWin.php",
+    "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXBonus.php",
+    "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXDemo.php",
+    "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXIcons.php",
+    "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXLose.php",
+    "app/Http/Controllers/Games/SpinData/FortuneOX/FortuneOXWin.php",
+    "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaBonus.php",
+    "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaDemo.php",
+    "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaIcons.php",
+    "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaLose.php",
+    "app/Http/Controllers/Games/SpinData/FortunePanda/FortunePandaWin.php",
+    "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitBonus.php",
+    "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitDemo.php",
+    "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitIcons.php",
+    "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitLose.php",
+    "app/Http/Controllers/Games/SpinData/FortuneRabbit/FortuneRabbitWin.php",
+    "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerBonus.php",
+    "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerDemo.php",
+    "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerIcons.php",
+    "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerLose.php",
+    "app/Http/Controllers/Games/SpinData/FortuneTiger/FortuneTigerWin.php",
+    "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfBonus.php",
+    "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfDemo.php",
+    "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfIcons.php",
+    "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfLose.php",
+    "app/Http/Controllers/Games/SpinData/HoodVsWoolf/HoodVsWoolfWin.php",
+    "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostBonus.php",
+    "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostDemo.php",
+    "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostIcons.php",
+    "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostLose.php",
+    "app/Http/Controllers/Games/SpinData/JackFrost/JackFrostWin.php",
+    "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesBonus.php",
+    "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesDemo.php",
+    "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesIcons.php",
+    "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesLose.php",
+    "app/Http/Controllers/Games/SpinData/PhoenixRises/PhoenixRisesWin.php",
+    "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyBonus.php",
+    "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyDemo.php",
+    "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyIcons.php",
+    "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyLose.php",
+    "app/Http/Controllers/Games/SpinData/QueenOfBounty/QueenOfBountyWin.php",
+    "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyBonus.php",
+    "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyDemo.php",
+    "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyIcons.php",
+    "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyLose.php",
+    "app/Http/Controllers/Games/SpinData/SongKranParty/SongKranPartyWin.php",
+    "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecBonus.php",
+    "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecDemo.php",
+    "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecIcons.php",
+    "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecLose.php",
+    "app/Http/Controllers/Games/SpinData/TreasuresOfAztec/TreasuresOfAztecWin.php",
+    "app/Http/Controllers/Games/TreasuresofaztecController.php",
+    "app/Providers/AppServiceProvider.php",
+    "app/Providers/AuthServiceProvider.php",
+    "app/Providers/BroadcastServiceProvider.php",
+    "app/Providers/EventServiceProvider.php",
+    "app/Providers/Filament/AdminPanelProvider.php",
+    "app/Providers/FilamentServiceProvider.php",
+    "app/Providers/RouteServiceProvider.php",
+    "app/Services/Gateways/StripeService.php",
+    "app/Traits/Commands/Games/FiversGamesCommandTrait.php",
+    "app/Traits/Commands/Games/SalsaGamesCommandTrait.php",
+    "app/Traits/Commands/Games/WorldSlotGamesCommandTrait.php",
+    "app/Traits/Gateways/BsPayTrait.php",
+    "app/Traits/Gateways/StripeTrait.php",
+    "app/Traits/Gateways/SuitpayTrait.php",
+    "app/Traits/Providers/FiversTrait.php",
+    "app/Traits/Providers/Games2ApiTrait.php",
+    "app/Traits/Providers/KaGamingTrait.php",
+    "app/Traits/Providers/PrivateGamesTrait.php",
+    "app/Traits/Providers/SalsaGamesTrait.php",
+    "app/Traits/Providers/SlotegratorTrait.php",
+    "app/Traits/Providers/VibraTrait.php",
+    "app/Traits/Providers/WorldSlotTrait.php",
+    "resources/js/Services/HttpApi.js",
+    "routes/groups/api/games/index.php"
+  ],
+  "providerNames": [
+    "AppServiceProvider",
+    "AuthServiceProvider",
+    "BroadcastServiceProvider",
+    "EventServiceProvider",
+    "Filament",
+    "FilamentServiceProvider",
+    "RouteServiceProvider",
+    "StripeService",
+    "BsPayTrait",
+    "StripeTrait",
+    "SuitpayTrait",
+    "FiversTrait",
+    "Games2ApiTrait",
+    "KaGamingTrait",
+    "PrivateGamesTrait",
+    "SalsaGamesTrait",
+    "SlotegratorTrait",
+    "VibraTrait",
+    "WorldSlotTrait"
+  ],
+  "envKeys": [
+    {
+      "key": "APP_NAME",
+      "value": "ViperPRO"
+    },
+    {
+      "key": "APP_ENV",
+      "value": "local"
+    },
+    {
+      "key": "APP_KEY",
+      "value": "***"
+    },
+    {
+      "key": "APP_DEBUG",
+      "value": "true"
+    },
+    {
+      "key": "APP_DEMO",
+      "value": "false"
+    },
+    {
+      "key": "APP_URL",
+      "value": "https://viperpro.cloud"
+    },
+    {
+      "key": "VITE_BASE_URL",
+      "value": "/"
+    },
+    {
+      "key": "LOG_CHANNEL",
+      "value": "stack"
+    },
+    {
+      "key": "LOG_DEPRECATIONS_CHANNEL",
+      "value": "null"
+    },
+    {
+      "key": "LOG_LEVEL",
+      "value": "debug"
+    },
+    {
+      "key": "DB_CONNECTION",
+      "value": "mysql"
+    },
+    {
+      "key": "DB_HOST",
+      "value": "localhost"
+    },
+    {
+      "key": "DB_PORT",
+      "value": "3306"
+    },
+    {
+      "key": "DB_DATABASE",
+      "value": "seu-bandodados"
+    },
+    {
+      "key": "DB_USERNAME",
+      "value": "seu-usuario"
+    },
+    {
+      "key": "DB_PASSWORD",
+      "value": "***"
+    },
+    {
+      "key": "BROADCAST_DRIVER",
+      "value": "pusher"
+    },
+    {
+      "key": "CACHE_DRIVER",
+      "value": "file"
+    },
+    {
+      "key": "FILESYSTEM_DISK",
+      "value": "local"
+    },
+    {
+      "key": "QUEUE_CONNECTION",
+      "value": "sync"
+    },
+    {
+      "key": "SESSION_DRIVER",
+      "value": "file"
+    },
+    {
+      "key": "SESSION_LIFETIME",
+      "value": "120"
+    },
+    {
+      "key": "MEMCACHED_HOST",
+      "value": "127.0.0.1"
+    },
+    {
+      "key": "REDIS_HOST",
+      "value": "127.0.0.1"
+    },
+    {
+      "key": "REDIS_PASSWORD",
+      "value": "***"
+    },
+    {
+      "key": "REDIS_PORT",
+      "value": "6379"
+    },
+    {
+      "key": "MAIL_MAILER",
+      "value": "smtp"
+    },
+    {
+      "key": "MAIL_HOST",
+      "value": "sandbox.smtp.mailtrap.io"
+    },
+    {
+      "key": "MAIL_PORT",
+      "value": "2525"
+    },
+    {
+      "key": "MAIL_USERNAME",
+      "value": "cd7e378cb24f2d"
+    },
+    {
+      "key": "MAIL_PASSWORD",
+      "value": "***"
+    },
+    {
+      "key": "MAIL_ENCRYPTION",
+      "value": "tls"
+    },
+    {
+      "key": "MAIL_FROM_ADDRESS",
+      "value": "hello@example.com"
+    },
+    {
+      "key": "MAIL_FROM_NAME",
+      "value": "\"${APP_NAME}\""
+    },
+    {
+      "key": "AWS_ACCESS_KEY_ID",
+      "value": "***"
+    },
+    {
+      "key": "AWS_SECRET_ACCESS_KEY",
+      "value": "***"
+    },
+    {
+      "key": "AWS_DEFAULT_REGION",
+      "value": "us-east-1"
+    },
+    {
+      "key": "AWS_BUCKET",
+      "value": ""
+    },
+    {
+      "key": "AWS_USE_PATH_STYLE_ENDPOINT",
+      "value": "false"
+    },
+    {
+      "key": "PUSHER_APP_ID",
+      "value": "6138611"
+    },
+    {
+      "key": "PUSHER_APP_KEY",
+      "value": "***"
+    },
+    {
+      "key": "PUSHER_APP_SECRET",
+      "value": "***"
+    },
+    {
+      "key": "PUSHER_HOST",
+      "value": "credkbet.local"
+    },
+    {
+      "key": "PUSHER_PORT",
+      "value": "6001"
+    },
+    {
+      "key": "PUSHER_SCHEME",
+      "value": "http"
+    },
+    {
+      "key": "PUSHER_APP_CLUSTER",
+      "value": "mt1"
+    },
+    {
+      "key": "VITE_APP_NAME",
+      "value": "\"${APP_NAME}\""
+    },
+    {
+      "key": "VITE_PUSHER_APP_KEY",
+      "value": "***"
+    },
+    {
+      "key": "VITE_PUSHER_HOST",
+      "value": "\"${PUSHER_HOST}\""
+    },
+    {
+      "key": "VITE_PUSHER_PORT",
+      "value": "\"${PUSHER_PORT}\""
+    },
+    {
+      "key": "VITE_PUSHER_SCHEME",
+      "value": "\"${PUSHER_SCHEME}\""
+    },
+    {
+      "key": "VITE_PUSHER_APP_CLUSTER",
+      "value": "\"${PUSHER_APP_CLUSTER}\""
+    },
+    {
+      "key": "VITE_STRIPE_KEY",
+      "value": "***"
+    },
+    {
+      "key": "JWT_SECRET",
+      "value": "***"
+    },
+    {
+      "key": "JWT_TTL",
+      "value": "6000000"
+    },
+    {
+      "key": "GOOGLE_RECAPTCHA_ENABLE",
+      "value": ""
+    },
+    {
+      "key": "GOOGLE_RECAPTCHA_SITE_KEY",
+      "value": "***"
+    },
+    {
+      "key": "GOOGLE_RECAPTCHA_SECRET_KEY",
+      "value": "***"
+    },
+    {
+      "key": "GOOGLE_MAPS_ENABLE",
+      "value": ""
+    },
+    {
+      "key": "GOOGLE_MAPS_KEY",
+      "value": "***"
+    },
+    {
+      "key": "GOOGLE_ANALYTICS_ENABLE",
+      "value": ""
+    },
+    {
+      "key": "GOOGLE_ANALYTICS_ID",
+      "value": ""
+    },
+    {
+      "key": "TWITTER_API_KEY",
+      "value": "***"
+    },
+    {
+      "key": "TWITTER_API_SECRET",
+      "value": "***"
+    },
+    {
+      "key": "TWITTER_REDIRECT",
+      "value": "\"${APP_URL}/auth/callback/twitter\""
+    },
+    {
+      "key": "LINKEDIN_API_KEY",
+      "value": "***"
+    },
+    {
+      "key": "LINKEDIN_API_SECRET",
+      "value": "***"
+    },
+    {
+      "key": "LINKEDIN_REDIRECT",
+      "value": "\"${APP_URL}/auth/callback/linkedin\""
+    },
+    {
+      "key": "FACEBOOK_API_KEY",
+      "value": "***"
+    },
+    {
+      "key": "FACEBOOK_API_SECRET",
+      "value": "***"
+    },
+    {
+      "key": "FACEBOOK_REDIRECT",
+      "value": "\"${APP_URL}/auth/callback/facebook\""
+    },
+    {
+      "key": "GOOGLE_API_KEY",
+      "value": "***"
+    },
+    {
+      "key": "GOOGLE_API_SECRET",
+      "value": "***"
+    },
+    {
+      "key": "GOOGLE_REDIRECT",
+      "value": "\"${APP_URL}/auth/callback/google\""
+    },
+    {
+      "key": "STRIPE_ENABLED",
+      "value": "on"
+    },
+    {
+      "key": "STRIPE_SUBSCRIPTION_ENABLED",
+      "value": "on"
+    },
+    {
+      "key": "STRIPE_BASE_URI",
+      "value": "https://api.stripe.com"
+    },
+    {
+      "key": "STRIPE_WEBHOOK_URI",
+      "value": "\"${APP_URL}//webhooks/stripe\""
+    },
+    {
+      "key": "STRIPE_WEBHOOK_SECRET",
+      "value": "***"
+    },
+    {
+      "key": "STRIPE_KEY",
+      "value": "***"
+    },
+    {
+      "key": "STRIPE_SECRET",
+      "value": "***"
+    }
+  ],
+  "risk": {
+    "eval": [
+      "app/Filament/Resources/PermissionResource.php"
+    ],
+    "base64": [
+      "app/Helpers/Core.php",
+      "app/Http/Controllers/Api/Auth/AuthController.php",
+      "app/Traits/Providers/SalsaGamesTrait.php"
+    ],
+    "gzinflate": [],
+    "ioncube": [],
+    "hardcodedSecrets": [
+      "resources/js/Components/Nav/NavTopComponent.vue",
+      "resources/js/Pages/ApiData/DataPage.vue",
+      "resources/js/Pages/Auth/LoginPage.vue",
+      "resources/js/Pages/Auth/RegisterPage.vue",
+      "resources/js/Pages/Auth/ResetPassword.vue",
+      "resources/js/Pages/Sport/SportLiveGamesPage.vue"
+    ],
+    "externalDomains": [
+      "viperpro.cloud",
+      "api.stripe.com",
+      "salsatechnology.com",
+      "vibragaming.com",
+      "www.googleapis.com",
+      "rmpstage.kaga88.com",
+      "assets.mick.vsslots.com",
+      "docs.guzzlephp.org",
+      "developer.mozilla.org",
+      "sqs.us-east-1.amazonaws.com",
+      "api.worldslotgame.com",
+      "registry.npmjs.org",
+      "opencollective.com",
+      "tidelift.com",
+      "paulmillr.com",
+      "www.patreon.com",
+      "feross.org",
+      "raw.githubusercontent.com",
+      "img.shields.io",
+      "bootcamp.laravel.com",
+      "laracasts.com",
+      "patreon.com",
+      "vehikl.com",
+      "tighten.co",
+      "kirschbaumdevelopment.com",
+      "64robots.com",
+      "cubettech.com",
+      "cyber-duck.co.uk",
+      "www.many.co.uk",
+      "www.webdock.io",
+      "devsquad.com",
+      "www.curotec.com",
+      "op.gg",
+      "webreinvent.com",
+      "lendio.com",
+      "opensource.org",
+      "fonts.gstatic.com",
+      "www.instagram.com",
+      "widgets.api-sports.io",
+      "www.gstatic.com",
+      "v3.football.api-sports.io",
+      "magnata-f9cda-default-rtdb.firebaseio.com",
+      "footballapi-77676-default-rtdb.firebaseio.com"
+    ],
+    "missingMigrations": false
+  },
+  "tests": [
+    "tests/CreatesApplication.php",
+    "tests/Feature/ExampleTest.php",
+    "tests/TestCase.php",
+    "tests/Unit/ExampleTest.php"
+  ],
+  "views": {
+    "bladeSample": [
+      "resources/views/emails/forget-password.blade.php",
+      "resources/views/emails/join-affiliate.blade.php",
+      "resources/views/emails/new-deposit.blade.php",
+      "resources/views/emails/new-withdrawal.blade.php",
+      "resources/views/emails/reset-password.blade.php",
+      "resources/views/filament/components/convite.blade.php",
+      "resources/views/filament/components/logo.blade.php",
+      "resources/views/filament/pages/advanced-page.blade.php",
+      "resources/views/filament/pages/detail-info.blade.php",
+      "resources/views/filament/pages/detail-user.blade.php",
+      "resources/views/filament/pages/games-key-page.blade.php",
+      "resources/views/filament/pages/gateway-page.blade.php",
+      "resources/views/filament/pages/layout-css-custom.blade.php",
+      "resources/views/filament/pages/setting-mail-page.blade.php",
+      "resources/views/filament/pages/setting-spin.blade.php",
+      "resources/views/filament/pages/settings.blade.php",
+      "resources/views/filament/pages/suit-pay-payment-page.blade.php",
+      "resources/views/filament/resources/setting-resource/pages/bonus-setting.blade.php",
+      "resources/views/filament/resources/setting-resource/pages/default-setting.blade.php",
+      "resources/views/filament/resources/setting-resource/pages/detail-setting.blade.php",
+      "resources/views/filament/resources/setting-resource/pages/fee-setting.blade.php",
+      "resources/views/filament/resources/setting-resource/pages/limit-setting.blade.php",
+      "resources/views/filament/resources/setting-resource/pages/payment-setting.blade.php",
+      "resources/views/filament/resources/setting-resource/pages/rollover-setting.blade.php",
+      "resources/views/filament/resources/user-resource/pages/change-password-user.blade.php",
+      "resources/views/filament/resources/user-resource/pages/detail-user.blade.php",
+      "resources/views/filament/resources/user-resource/pages/view-user.blade.php",
+      "resources/views/layouts/app.blade.php"
+    ],
+    "vueSample": [
+      "resources/js/App.vue",
+      "resources/js/Components/LandingSpin/Congrats.vue",
+      "resources/js/Components/LandingSpin/LandingModal.vue",
+      "resources/js/Components/LandingSpin/LastWinner.vue",
+      "resources/js/Components/LandingSpin/LastWinners.vue",
+      "resources/js/Components/LandingSpin/Spinner.vue",
+      "resources/js/Components/Missions/MissionModal.vue",
+      "resources/js/Components/Nav/BottomNavComponent.vue",
+      "resources/js/Components/Nav/NavTopComponent.vue",
+      "resources/js/Components/Nav/SideBarComponent.vue",
+      "resources/js/Components/UI/BettingBulletinComponent.vue",
+      "resources/js/Components/UI/CookiesComponent.vue",
+      "resources/js/Components/UI/CounterComponent.vue",
+      "resources/js/Components/UI/CustomPagination.vue",
+      "resources/js/Components/UI/DropdownDarkLight.vue",
+      "resources/js/Components/UI/FooterComponent.vue",
+      "resources/js/Components/UI/HeaderComponent.vue",
+      "resources/js/Components/UI/LanguageSelector.vue",
+      "resources/js/Components/UI/LoadingComponent.vue",
+      "resources/js/Components/UI/MakeDeposit.vue",
+      "resources/js/Components/UI/WalletBalance.vue",
+      "resources/js/Components/Widgets/DepositWidget.vue",
+      "resources/js/Components/Widgets/FootballGameWidget.vue",
+      "resources/js/Layouts/AuthLayout.vue",
+      "resources/js/Layouts/BaseLayout.vue",
+      "resources/js/Layouts/GameLayout.vue",
+      "resources/js/Layouts/LandingLayout.vue",
+      "resources/js/Pages/ApiData/DataPage.vue",
+      "resources/js/Pages/Auth/ForgotPassword.vue",
+      "resources/js/Pages/Auth/LoginPage.vue",
+      "resources/js/Pages/Auth/RegisterPage.vue",
+      "resources/js/Pages/Auth/ResetPassword.vue",
+      "resources/js/Pages/Cassino/CasinoPlayPage.vue",
+      "resources/js/Pages/Cassino/CassinoListPage.vue",
+      "resources/js/Pages/Cassino/CassinoSearch.vue",
+      "resources/js/Pages/Cassino/Components/CassinoGameCard.vue",
+      "resources/js/Pages/Gateway/StripeCancel.vue",
+      "resources/js/Pages/Gateway/StripeSuccess.vue",
+      "resources/js/Pages/Home/AwardsPage.vue",
+      "resources/js/Pages/Home/BonusPage.vue",
+      "resources/js/Pages/Home/Components/MissionCard.vue",
+      "resources/js/Pages/Home/Components/MissionDaily.vue",
+      "resources/js/Pages/Home/Components/MissionWeekly.vue",
+      "resources/js/Pages/Home/Components/ShowCarousel.vue",
+      "resources/js/Pages/Home/Components/ShowProviders.vue",
+      "resources/js/Pages/Home/EventsPage.vue",
+      "resources/js/Pages/Home/HomePage.vue",
+      "resources/js/Pages/Home/PromotionPage.vue",
+      "resources/js/Pages/Home/SupportCenterPage.vue",
+      "resources/js/Pages/Home/SupportPage.vue",
+      "resources/js/Pages/Home/Vip/TableVip.vue",
+      "resources/js/Pages/Home/VipPage.vue",
+      "resources/js/Pages/Landing/LandingPage.vue",
+      "resources/js/Pages/Profile/AffiliatePage.vue",
+      "resources/js/Pages/Profile/Components/WalletSideMenu.vue",
+      "resources/js/Pages/Profile/DepositPage.vue",
+      "resources/js/Pages/Profile/FavoritePage.vue",
+      "resources/js/Pages/Profile/ProfilePage.vue",
+      "resources/js/Pages/Profile/RecentsPage.vue",
+      "resources/js/Pages/Profile/RecordPage.vue"
+    ]
+  }
+}
